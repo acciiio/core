@@ -24,20 +24,20 @@ const FilterPanel = ({ initialKeyword, onKeywordChange }: FilterPanelProps) => {
 
   return (
     <ModalLayout
-      title="화주 검색"
-      description="입력한 이름으로 주문을 검색합니다."
+      title="Search shippers"
+      description="Find orders by shipper name."
       position="top-right"
       className="sm:max-w-sm"
-      footer={<Button onClick={() => modal.close(undefined)}>닫기</Button>}
+      footer={<Button onClick={() => modal.close(undefined)}>Close</Button>}
     >
       <Field>
-        <FieldLabel htmlFor="lab-modal-keyword">화주</FieldLabel>
+        <FieldLabel htmlFor="lab-modal-keyword">Shipper</FieldLabel>
         <Input
           id="lab-modal-keyword"
           value={keyword}
           onChange={(event) => handleChange(event.target.value)}
         />
-        <FieldDescription>화주명 입력</FieldDescription>
+        <FieldDescription>Enter a shipper name</FieldDescription>
       </Field>
     </ModalLayout>
   );
@@ -55,11 +55,11 @@ export const LabModalLive = () => {
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-2">
         <Button variant="outline" onClick={handleOpen}>
-          화주 검색
+          Search shippers
         </Button>
         <span className="text-sm text-muted-foreground">
-          검색어: <span className="font-medium text-foreground">{keyword || "-"}</span> ·{" "}
-          {filtered.length}건
+          Search term <span className="font-medium text-foreground">{keyword || "-"}</span> ·{" "}
+          Matches {filtered.length}
         </span>
       </div>
       <ul className="divide-y rounded-md border">
@@ -71,7 +71,7 @@ export const LabModalLive = () => {
         ))}
         {filtered.length === 0 && (
           <li className="px-4 py-6 text-center text-sm text-muted-foreground">
-            일치하는 주문이 없습니다.
+            No matching orders.
           </li>
         )}
       </ul>

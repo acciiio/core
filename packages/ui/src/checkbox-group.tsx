@@ -48,7 +48,7 @@ export const CheckboxGroup = <T extends CheckboxOption>({
   orientation = "vertical",
   variant = "default",
   showSelectAll = false,
-  selectAllLabel = "전체",
+  selectAllLabel = "Select all",
   renderOption,
   ref,
   className,

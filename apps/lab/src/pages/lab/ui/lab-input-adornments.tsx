@@ -13,13 +13,13 @@ import { useState } from "react";
 const MEMO_MAX_LENGTH = 30;
 
 export const LabInputAdornments = () => {
-  const [keyword, setKeyword] = useState("서울역");
+  const [keyword, setKeyword] = useState("Seoul Station");
   const [memo, setMemo] = useState("");
 
   return (
     <div className="grid gap-6 @xl/examples:grid-cols-2 @4xl/examples:grid-cols-3">
       <Field>
-        <FieldLabel htmlFor="adorn-prefix">통화 기호</FieldLabel>
+        <FieldLabel htmlFor="adorn-prefix">Currency symbol</FieldLabel>
         <InputGroup>
           <InputGroupInput id="adorn-prefix" inputMode="numeric" placeholder="0" />
           <InputGroupAddon>
@@ -28,25 +28,25 @@ export const LabInputAdornments = () => {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="adorn-suffix">이메일 도메인</FieldLabel>
+        <FieldLabel htmlFor="adorn-suffix">Email domain</FieldLabel>
         <InputGroup>
-          <InputGroupInput id="adorn-suffix" placeholder="아이디" />
+          <InputGroupInput id="adorn-suffix" placeholder="Username" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>@example.com</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="adorn-icon">아이콘</FieldLabel>
+        <FieldLabel htmlFor="adorn-icon">Icon</FieldLabel>
         <InputGroup>
-          <InputGroupInput id="adorn-icon" type="search" placeholder="검색" />
+          <InputGroupInput id="adorn-icon" type="search" placeholder="Search" />
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="adorn-clear">지우기 버튼</FieldLabel>
+        <FieldLabel htmlFor="adorn-clear">Clear button</FieldLabel>
         <InputGroup>
           <InputGroupInput
             id="adorn-clear"
@@ -55,7 +55,7 @@ export const LabInputAdornments = () => {
           />
           {keyword && (
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs" aria-label="지우기" onClick={() => setKeyword("")}>
+              <InputGroupButton size="icon-xs" aria-label="Clear" onClick={() => setKeyword("")}>
                 <XIcon />
               </InputGroupButton>
             </InputGroupAddon>
@@ -63,11 +63,11 @@ export const LabInputAdornments = () => {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="adorn-password">비밀번호</FieldLabel>
+        <FieldLabel htmlFor="adorn-password">Password</FieldLabel>
         <PasswordInput id="adorn-password" defaultValue="secret123" autoComplete="off" />
       </Field>
       <Field>
-        <FieldLabel htmlFor="adorn-count">글자 수</FieldLabel>
+        <FieldLabel htmlFor="adorn-count">Character count</FieldLabel>
         <InputGroup>
           <InputGroupInput
             id="adorn-count"

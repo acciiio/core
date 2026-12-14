@@ -8,18 +8,21 @@ import { LabToastTypes } from "./lab-toast-types";
 
 export const LabToastPage = () => {
   return (
-    <LabPageLayout title="Toast" description="알림은 기본적으로 화면 상단에 표시됩니다.">
-      <LabSection id="types" title="알림 종류">
+    <LabPageLayout
+      title="Toast"
+      description="Notifications appear at the top of the screen by default."
+    >
+      <LabSection id="types" title="Notification types">
         <LabToastTypes />
       </LabSection>
       <LabSection
         id="playground"
-        title="알림 설정"
-        description="여기서 바꾼 설정은 미리보기에만 적용됩니다."
+        title="Notification settings"
+        description="These settings apply only to the preview."
       >
         <LabToastPlayground />
       </LabSection>
-      <LabSection id="recipes" title="활용 예제">
+      <LabSection id="recipes" title="Examples">
         <LabToastRecipes />
       </LabSection>
     </LabPageLayout>

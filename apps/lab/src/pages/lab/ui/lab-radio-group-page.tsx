@@ -10,23 +10,23 @@ import { LabSection } from "./lab-section";
 
 export const LabRadioGroupPage = () => {
   return (
-    <LabPageLayout title="Radio Group" description="여러 항목을 한눈에 비교하고 하나만 선택합니다.">
-      <LabSection id="states" title="기본 상태">
+    <LabPageLayout title="Radio Group" description="Compare all options and choose one.">
+      <LabSection id="states" title="Basic states">
         <LabRadioStates />
       </LabSection>
-      <LabSection id="layouts" title="배치">
+      <LabSection id="layouts" title="Layout">
         <LabRadioLayouts />
       </LabSection>
-      <LabSection id="comparison" title="Select와 비교">
+      <LabSection id="comparison" title="Compare with Select">
         <LabRadioComparison />
       </LabSection>
-      <LabSection id="value-modes" title="선택값 관리">
+      <LabSection id="value-modes" title="Managing selection">
         <LabRadioValueModes />
       </LabSection>
       <LabSection
         id="form"
         title="React Hook Form + Zod"
-        description="방향키로 선택을 바꿀 수 있습니다."
+        description="Use the arrow keys to change the selection."
       >
         <LabRadioForm />
       </LabSection>

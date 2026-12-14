@@ -15,7 +15,7 @@ const GROUPS = [
   { label: "South", options: OPTIONS.slice(1) },
 ];
 
-it("renders custom select groups and values, submits the key, and clears it", async () => {
+it("Accio! renders custom select groups and values, submits the key, and clears it", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(
@@ -39,11 +39,11 @@ it("renders custom select groups and values, submits the key, and clears it", as
   await user.click(screen.getByRole("option", { name: "To Busan" }));
   expect(await screen.findByText("In Busan")).toBeTruthy();
   expect(new FormData(screen.getByRole<HTMLFormElement>("form")).get("city")).toBe("b");
-  await user.click(screen.getByLabelText("선택 지우기"));
+  await user.click(screen.getByLabelText("Clear selection"));
   expect(onChange.mock.calls).toEqual([["b"], [""]]);
   expect(screen.getByText("Choose")).toBeTruthy();
 });
-it("does not mutate a controlled select on keyboard clear", async () => {
+it("Accio! does not mutate a controlled select on keyboard clear", async () => {
   const onChange = vi.fn();
   render(<Select options={OPTIONS} value="s" onChange={onChange} />);
   const trigger = screen.getByRole("combobox");
@@ -55,7 +55,7 @@ it("does not mutate a controlled select on keyboard clear", async () => {
   expect(onChange).toHaveBeenCalledExactlyOnceWith("");
   expect(trigger.textContent).toContain("Seoul");
 });
-it("searches by label, filters out empty groups and handles no results", async () => {
+it("Accio! searches by label, filters out empty groups and handles no results", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(
@@ -68,8 +68,8 @@ it("searches by label, filters out empty groups and handles no results", async (
       onChange={onChange}
     />,
   );
-  await user.click(screen.getByText("선택하세요"));
-  const search = await screen.findByPlaceholderText("검색");
+  await user.click(screen.getByText("Select an option"));
+  const search = await screen.findByPlaceholderText("Search");
   expect(screen.getByText("Area Capital")).toBeTruthy();
   await user.type(search, "zzz");
   expect(await screen.findByText("Nothing here")).toBeTruthy();
@@ -79,10 +79,10 @@ it("searches by label, filters out empty groups and handles no results", async (
   await user.click(await screen.findByText("City Busan"));
   expect(onChange).toHaveBeenCalledExactlyOnceWith("b");
   expect(screen.getByText("Selected Busan")).toBeTruthy();
-  await user.click(screen.getByLabelText("선택 지우기"));
+  await user.click(screen.getByLabelText("Clear selection"));
   expect(onChange).toHaveBeenLastCalledWith("");
 });
-it("retains the first duplicate and skips missing values when rendering grouped chips", () => {
+it("Accio! retains the first duplicate and skips missing values when rendering grouped chips", () => {
   const options = [...GROUPS, { label: "Duplicates", options: [{ value: "s", label: "Other" }] }];
   render(
     <Autocomplete
@@ -95,9 +95,9 @@ it("retains the first duplicate and skips missing values when rendering grouped 
   );
   expect(screen.getByText("Pick Seoul")).toBeTruthy();
   expect(screen.queryByText("Pick Other")).toBeNull();
-  expect(screen.queryByLabelText(/삭제/)).toBeNull();
+  expect(screen.queryByLabelText(/^Remove /)).toBeNull();
 });
-it("supports removal, picking, Backspace and Delete without duplicate events", async () => {
+it("Accio! supports removal, picking, Backspace and Delete without duplicate events", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(
@@ -109,7 +109,7 @@ it("supports removal, picking, Backspace and Delete without duplicate events", a
       aria-label="Cities"
     />,
   );
-  await user.click(screen.getByLabelText("Seoul 삭제"));
+  await user.click(screen.getByLabelText("Remove Seoul"));
   const trigger = screen.getByLabelText("Cities");
   await user.click(trigger);
   await user.click(await screen.findByRole("option", { name: "Seoul" }));
@@ -118,16 +118,16 @@ it("supports removal, picking, Backspace and Delete without duplicate events", a
   for (const key of ["ArrowLeft", "Backspace", "Delete", "Delete"])
     fireEvent.keyDown(trigger, { key });
   expect(onChange.mock.calls.map(([value]) => value)).toEqual([["b"], ["b", "s"], ["b"], []]);
-  expect(screen.queryByLabelText(/삭제/)).toBeNull();
+  expect(screen.queryByLabelText(/^Remove /)).toBeNull();
 });
-it("clears every chip at once", async () => {
+it("Accio! clears every chip at once", async () => {
   const onChange = vi.fn();
   render(<Autocomplete multiple options={OPTIONS} defaultValue={["s"]} onChange={onChange} />);
-  await userEvent.click(screen.getByLabelText("선택 지우기"));
+  await userEvent.click(screen.getByLabelText("Clear selection"));
   expect(onChange).toHaveBeenCalledExactlyOnceWith([]);
 });
 it.each([199, 200])(
-  "navigates and filters %i options across the virtualization boundary",
+  "Accio! navigates and filters %i options across the virtualization boundary",
   async (count) => {
     const options = Array.from({ length: count }, (_, i) => ({
       label: `City ${i}`,
@@ -136,7 +136,7 @@ it.each([199, 200])(
     const user = userEvent.setup();
     const onChange = vi.fn();
     render(<Autocomplete options={options} onChange={onChange} searchPlaceholder="Search" />);
-    await user.click(screen.getByText("선택하세요"));
+    await user.click(screen.getByText("Select an option"));
     const input = await screen.findByPlaceholderText("Search");
     const first = await screen.findByRole("option", { name: "City 0" });
     expect(first.getAttribute("aria-setsize")).toBe(count === 200 ? "200" : null);

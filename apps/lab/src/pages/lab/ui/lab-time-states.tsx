@@ -5,41 +5,39 @@ export const LabTimeStates = () => {
   return (
     <div className="grid gap-6 @2xl/examples:grid-cols-2">
       <Field>
-        <FieldLabel htmlFor="time-default">시간</FieldLabel>
+        <FieldLabel htmlFor="time-default">Time</FieldLabel>
         <TimeInput id="time-default" />
-        <FieldDescription>1430이나 14.30을 입력하면 14:30으로 바뀝니다.</FieldDescription>
+        <FieldDescription>Enter 1430 or 14.30 to get 14:30.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="time-range-default">시간 범위</FieldLabel>
+        <FieldLabel htmlFor="time-range-default">Time range</FieldLabel>
         <TimeRangeInput id="time-range-default" />
-        <FieldDescription>시작과 종료 시각을 따로 선택합니다.</FieldDescription>
+        <FieldDescription>Choose the start and end times separately.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="time-filled">기본값</FieldLabel>
+        <FieldLabel htmlFor="time-filled">Default value</FieldLabel>
         <TimeInput id="time-filled" defaultValue="14:30" />
       </Field>
       <Field>
-        <FieldLabel htmlFor="time-step">30분 간격</FieldLabel>
+        <FieldLabel htmlFor="time-step">30-minute intervals</FieldLabel>
         <TimeInput id="time-step" step={30} defaultValue="09:00" />
-        <FieldDescription>
-          step을 30으로 설정하면 매시 정각과 30분만 선택할 수 있습니다.
-        </FieldDescription>
+        <FieldDescription>Set step to 30 for choices on the hour and half hour.</FieldDescription>
       </Field>
       <Field data-invalid>
-        <FieldLabel htmlFor="time-invalid">오류</FieldLabel>
+        <FieldLabel htmlFor="time-invalid">Error</FieldLabel>
         <TimeInput id="time-invalid" defaultValue="25:00" aria-invalid />
-        <FieldError>00:00부터 23:59까지 입력하세요.</FieldError>
+        <FieldError>Enter a time from 00:00 to 23:59.</FieldError>
       </Field>
       <Field>
-        <FieldLabel htmlFor="time-range-filled">시간 범위 기본값</FieldLabel>
+        <FieldLabel htmlFor="time-range-filled">Default time range</FieldLabel>
         <TimeRangeInput id="time-range-filled" defaultValue={{ from: "09:00", to: "18:00" }} />
       </Field>
       <Field data-disabled>
-        <FieldLabel htmlFor="time-disabled">비활성화</FieldLabel>
+        <FieldLabel htmlFor="time-disabled">Disabled</FieldLabel>
         <TimeInput id="time-disabled" defaultValue="14:30" disabled />
       </Field>
       <Field>
-        <FieldLabel htmlFor="time-range-readonly">읽기 전용</FieldLabel>
+        <FieldLabel htmlFor="time-range-readonly">Read-only</FieldLabel>
         <TimeRangeInput
           id="time-range-readonly"
           defaultValue={{ from: "22:00", to: "06:00" }}

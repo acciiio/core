@@ -35,7 +35,7 @@ export const LabAutocompleteForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  지역
+                  Region
                 </FieldLabel>
                 <Autocomplete
                   {...field}
@@ -53,15 +53,15 @@ export const LabAutocompleteForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>운송사</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Carrier</FieldLabel>
                 <Autocomplete
                   {...field}
                   id={field.name}
                   options={CARRIER_OPTIONS}
-                  searchPlaceholder="운송사명 검색"
+                  searchPlaceholder="Search by carrier name"
                   aria-invalid={fieldState.invalid}
                 />
-                <FieldDescription>영문 이름으로도 검색할 수 있습니다.</FieldDescription>
+                <FieldDescription>Try searching for Blue Line.</FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
@@ -72,7 +72,7 @@ export const LabAutocompleteForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  배송 지역
+                  Delivery regions
                 </FieldLabel>
                 <Autocomplete
                   {...field}
@@ -88,16 +88,16 @@ export const LabAutocompleteForm = () => {
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

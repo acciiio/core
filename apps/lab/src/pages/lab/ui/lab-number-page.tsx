@@ -8,17 +8,17 @@ import { LabSection } from "./lab-section";
 
 export const LabNumberPage = () => {
   return (
-    <LabPageLayout title="Number" description="수량이나 금액을 입력합니다. 빈 값은 null입니다.">
-      <LabSection id="states" title="숫자 표시와 입력">
+    <LabPageLayout title="Number" description="Enter a quantity or amount. Empty values are null.">
+      <LabSection id="states" title="Number display and input">
         <LabNumberStates />
       </LabSection>
-      <LabSection id="value-modes" title="입력값 관리">
+      <LabSection id="value-modes" title="Managing input values">
         <LabNumberValueModes />
       </LabSection>
       <LabSection
         id="form"
         title="React Hook Form + Zod"
-        description="수량은 1 이상의 정수로 입력하세요."
+        description="Enter a whole number of at least 1."
       >
         <LabNumberForm />
       </LabSection>

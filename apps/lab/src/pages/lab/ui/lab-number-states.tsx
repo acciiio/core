@@ -5,30 +5,37 @@ export const LabNumberStates = () => {
   return (
     <div className="grid gap-6 @xl/examples:grid-cols-2 @4xl/examples:grid-cols-3">
       <Field>
-        <FieldLabel htmlFor="num-default">기본</FieldLabel>
-        <NumberInput id="num-default" placeholder="숫자 입력" />
-        <FieldDescription>↑↓로 1씩, Shift와 함께 누르면 10씩 바뀝니다.</FieldDescription>
+        <FieldLabel htmlFor="num-default">Default</FieldLabel>
+        <NumberInput id="num-default" placeholder="Number input" />
+        <FieldDescription>Use ↑ or ↓ to change by 1. Hold Shift to change by 10.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="num-suffix">무게 단위</FieldLabel>
+        <FieldLabel htmlFor="num-suffix">Weight unit</FieldLabel>
         <NumberInput id="num-suffix" suffix="kg" defaultValue={1250} />
       </Field>
       <Field>
-        <FieldLabel htmlFor="num-prefix">통화 기호</FieldLabel>
+        <FieldLabel htmlFor="num-prefix">Currency symbol</FieldLabel>
         <NumberInput id="num-prefix" prefix="₩" defaultValue={35000} />
       </Field>
       <Field>
-        <FieldLabel htmlFor="num-stepper">증감 버튼</FieldLabel>
-        <NumberInput id="num-stepper" showStepper min={0} max={10} defaultValue={1} suffix="개" />
-        <FieldDescription>0부터 10까지 조절할 수 있습니다.</FieldDescription>
+        <FieldLabel htmlFor="num-stepper">Step buttons</FieldLabel>
+        <NumberInput
+          id="num-stepper"
+          showStepper
+          min={0}
+          max={10}
+          defaultValue={1}
+          suffix="units"
+        />
+        <FieldDescription>Choose a value from 0 to 10.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="num-unformatted">연도</FieldLabel>
-        <NumberInput id="num-unformatted" formatted={false} defaultValue={2026} suffix="년" />
-        <FieldDescription>formatted를 끄면 천 단위 쉼표가 사라집니다.</FieldDescription>
+        <FieldLabel htmlFor="num-unformatted">Year</FieldLabel>
+        <NumberInput id="num-unformatted" formatted={false} defaultValue={2026} suffix="year" />
+        <FieldDescription>Turn off formatted to hide thousands separators.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="num-decimal">소수</FieldLabel>
+        <FieldLabel htmlFor="num-decimal">Decimals</FieldLabel>
         <NumberInput
           id="num-decimal"
           format={{ minimumFractionDigits: 1, maximumFractionDigits: 2 }}
@@ -36,19 +43,19 @@ export const LabNumberStates = () => {
           defaultValue={36.5}
           suffix="℃"
         />
-        <FieldDescription>소수점 아래 1~2자리를 표시합니다.</FieldDescription>
+        <FieldDescription>Show one or two decimal places.</FieldDescription>
       </Field>
       <Field data-invalid>
-        <FieldLabel htmlFor="num-invalid">오류</FieldLabel>
-        <NumberInput id="num-invalid" defaultValue={0} suffix="개" aria-invalid />
-        <FieldError>1 이상이어야 합니다.</FieldError>
+        <FieldLabel htmlFor="num-invalid">Error</FieldLabel>
+        <NumberInput id="num-invalid" defaultValue={0} suffix="units" aria-invalid />
+        <FieldError>Enter at least 1.</FieldError>
       </Field>
       <Field data-disabled>
-        <FieldLabel htmlFor="num-disabled">비활성화</FieldLabel>
+        <FieldLabel htmlFor="num-disabled">Disabled</FieldLabel>
         <NumberInput id="num-disabled" defaultValue={500} suffix="kg" showStepper disabled />
       </Field>
       <Field>
-        <FieldLabel htmlFor="num-readonly">읽기 전용</FieldLabel>
+        <FieldLabel htmlFor="num-readonly">Read-only</FieldLabel>
         <NumberInput id="num-readonly" defaultValue={1234567} prefix="₩" readOnly />
       </Field>
     </div>

@@ -112,7 +112,7 @@ const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
   onChange,
   name,
   disabled,
-  placeholder = "선택하세요",
+  placeholder = "Select an option",
   searchPlaceholder,
   emptyText,
   className,
@@ -184,7 +184,7 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
   renderChip,
   name,
   disabled,
-  placeholder = "선택하세요",
+  placeholder = "Select an option",
   searchPlaceholder,
   emptyText,
   className,
@@ -333,7 +333,7 @@ export const AutocompleteChip = ({ className, children, ...props }: Autocomplete
           size="icon-xs"
           tabIndex={-1}
           data-slot="autocomplete-chip-remove"
-          aria-label={`${chip.label} 삭제`}
+          aria-label={`Remove ${chip.label}`}
           onMouseDown={(event) => event.preventDefault()}
           onClick={chip.onRemove}
           className="pointer-events-auto -ml-1 opacity-50 hover:opacity-100"
@@ -391,8 +391,8 @@ const AutocompletePopup = <T extends AutocompleteOption, G extends object>({
   virtualizerRef,
   renderOption,
   renderGroupLabel,
-  searchPlaceholder = "검색",
-  emptyText = "결과가 없습니다.",
+  searchPlaceholder = "Search",
+  emptyText = "No results found.",
 }: AutocompletePopupProps<T, G>) => {
   const renderItem = (option: T) => (
     <ComboboxItem key={option.value} value={option} disabled={option.disabled}>

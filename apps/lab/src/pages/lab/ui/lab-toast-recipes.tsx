@@ -5,28 +5,28 @@ import type { ReactNode } from "react";
 import { wait } from "../lib/wait";
 
 const handleUndo = () => {
-  toast("주문 3건을 삭제했습니다", {
-    action: { label: "실행 취소", onClick: () => toast.success("주문 3건을 복구했습니다") },
+  toast("Deleted 3 orders", {
+    action: { label: "Undo", onClick: () => toast.success("Restored 3 orders") },
   });
 };
 
 const handleSave = (shouldFail: boolean) => {
   toast.promise(wait(1500, shouldFail), {
-    loading: "저장하는 중…",
-    success: "저장했습니다",
-    error: "저장하지 못했습니다",
+    loading: "Saving…",
+    success: "Saved",
+    error: "Save failed",
   });
 };
 
 const handleUpload = () => {
-  const id = toast.loading("파일 올리는 중… (1/3)");
-  setTimeout(() => toast.loading("파일 올리는 중… (2/3)", { id }), 700);
-  setTimeout(() => toast.success("파일 3개를 올렸습니다", { id }), 1400);
+  const id = toast.loading("Uploading files… (1/3)");
+  setTimeout(() => toast.loading("Uploading files… (2/3)", { id }), 700);
+  setTimeout(() => toast.success("Uploaded 3 files", { id }), 1400);
 };
 
 const handlePersistentError = () => {
-  toast.error("서버에 연결할 수 없습니다", {
-    description: "잠시 후 다시 시도하세요.",
+  toast.error("Unable to connect to the server", {
+    description: "Try again in a moment.",
     duration: Number.POSITIVE_INFINITY,
     closeButton: true,
   });
@@ -34,73 +34,87 @@ const handlePersistentError = () => {
 
 // The same id updates one toast instead of stacking a new one on every click.
 const handleSameId = () => {
-  toast.info(`새 배차 요청 (${new Date().toLocaleTimeString("ko-KR")})`, { id: "dispatch" });
+  toast.info(`New dispatch request (${new Date().toLocaleTimeString("en-US")})`, {
+    id: "dispatch",
+  });
 };
 
 const handleCustom = () => {
   toast.custom((id) => (
     <div className="flex w-[356px] items-start gap-3 rounded-md border bg-popover p-4 text-sm text-popover-foreground shadow-md">
       <div className="flex flex-1 flex-col gap-1">
-        <span className="font-medium">김민수 기사님이 배차를 수락했습니다</span>
-        <span className="text-muted-foreground">서울 → 부산 · 5톤 윙바디</span>
+        <span className="font-medium">Minsu Kim accepted the dispatch</span>
+        <span className="text-muted-foreground">Seoul → Busan · 5-ton wing van</span>
       </div>
       <Button size="sm" variant="outline" onClick={() => toast.dismiss(id)}>
-        확인
+        OK
       </Button>
     </div>
   ));
 };
 
 const handlePosition = () => {
-  toast("왼쪽 아래에 표시한 알림입니다", { position: "bottom-left" });
+  toast("This notification appears at the bottom left", { position: "bottom-left" });
 };
 
 export const LabToastRecipes = () => {
   return (
     <div className="grid gap-x-6 gap-y-4 @xl/examples:grid-cols-2 @4xl/examples:grid-cols-3">
-      <Recipe title="실행 취소" description="알림에서 삭제한 주문을 복구할 수 있습니다.">
+      <Recipe title="Undo" description="Restore deleted orders from the notification.">
         <Button variant="outline" onClick={handleUndo}>
-          주문 삭제
+          Delete order
         </Button>
       </Recipe>
-      <Recipe title="저장 결과" description="저장이 끝나면 같은 알림에 결과가 표시됩니다.">
+      <Recipe title="Save result" description="The notification updates when the save finishes.">
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => handleSave(false)}>
-            성공
+            Success
           </Button>
           <Button variant="outline" onClick={() => handleSave(true)}>
-            실패
+            Failure
           </Button>
         </div>
       </Recipe>
-      <Recipe title="업로드 진행률" description="파일을 올릴 때마다 개수가 바뀝니다.">
+      <Recipe title="Upload progress" description="The count updates after each upload.">
         <Button variant="outline" onClick={handleUpload}>
-          파일 올리기
+          Upload files
         </Button>
       </Recipe>
-      <Recipe title="오류 알림 유지" description="직접 닫을 때까지 알림이 남습니다.">
+      <Recipe title="Persistent error" description="The notification stays open until dismissed.">
         <Button variant="outline" onClick={handlePersistentError}>
-          연결 실패
+          Connection failed
         </Button>
       </Recipe>
-      <Recipe title="중복 방지" description="같은 id를 쓰면 알림이 쌓이지 않습니다.">
+      <Recipe
+        title="Prevent duplicates"
+        description="Reuse the same id to update an existing notification."
+      >
         <Button variant="outline" onClick={handleSameId}>
-          배차 요청 알림
+          Dispatch request notification
         </Button>
       </Recipe>
-      <Recipe title="맞춤 알림" description="toast.custom으로 확인 버튼을 넣었습니다.">
+      <Recipe
+        title="Custom notification"
+        description="Use toast.custom to add a confirmation button."
+      >
         <Button variant="outline" onClick={handleCustom}>
-          배차 수락 알림
+          Dispatch acceptance notification
         </Button>
       </Recipe>
-      <Recipe title="위치 변경" description="이 알림에만 다른 위치를 지정합니다.">
+      <Recipe
+        title="Change position"
+        description="Override the position for this notification only."
+      >
         <Button variant="outline" onClick={handlePosition}>
-          왼쪽 아래
+          Bottom left
         </Button>
       </Recipe>
-      <Recipe title="모두 닫기" description="toast.dismiss(id)로 특정 알림만 닫을 수도 있습니다.">
+      <Recipe
+        title="Dismiss all"
+        description="Use toast.dismiss(id) to close a specific notification."
+      >
         <Button variant="outline" onClick={() => toast.dismiss()}>
-          모두 닫기
+          Dismiss all
         </Button>
       </Recipe>
     </div>

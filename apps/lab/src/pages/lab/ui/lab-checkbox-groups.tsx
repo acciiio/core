@@ -7,23 +7,23 @@ export const LabCheckboxGroups = () => {
   return (
     <div className="grid gap-8 lg:grid-cols-2">
       <FieldSet>
-        <FieldLegend variant="label">설명이 있는 목록</FieldLegend>
+        <FieldLegend variant="label">Options with descriptions</FieldLegend>
         <CheckboxGroup options={CHANNEL_OPTIONS} defaultValue={["sms"]} />
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">가로</FieldLegend>
+        <FieldLegend variant="label">Horizontal</FieldLegend>
         <CheckboxGroup options={CARGO_OPTIONS} orientation="horizontal" />
-        <FieldDescription>공간이 부족하면 다음 줄로 넘어갑니다.</FieldDescription>
+        <FieldDescription>Items wrap when space is limited.</FieldDescription>
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">전체 선택</FieldLegend>
+        <FieldLegend variant="label">Select all</FieldLegend>
         <CheckboxGroup options={CARGO_OPTIONS} showSelectAll defaultValue={["general", "frozen"]} />
-        <FieldDescription>일부만 선택하면 ‘전체’에 −가 표시됩니다.</FieldDescription>
+        <FieldDescription>A minus sign indicates a partial selection.</FieldDescription>
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">카드형</FieldLegend>
+        <FieldLegend variant="label">Cards</FieldLegend>
         <CheckboxGroup options={CHANNEL_OPTIONS} variant="card" defaultValue={["email"]} />
-        <FieldDescription>카드 어디를 눌러도 선택됩니다.</FieldDescription>
+        <FieldDescription>Click anywhere on a card to select it.</FieldDescription>
       </FieldSet>
     </div>
   );

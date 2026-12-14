@@ -32,7 +32,7 @@ export const LabSelectForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  상태
+                  Status
                 </FieldLabel>
                 <Select
                   {...field}
@@ -50,7 +50,7 @@ export const LabSelectForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>우선순위 (선택)</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Priority (optional)</FieldLabel>
                 <Select
                   {...field}
                   id={field.name}
@@ -64,16 +64,16 @@ export const LabSelectForm = () => {
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

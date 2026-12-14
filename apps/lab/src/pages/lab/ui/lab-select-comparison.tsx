@@ -11,12 +11,12 @@ export const LabSelectComparison = () => {
       <Field>
         <FieldLabel htmlFor="compare-select">Select</FieldLabel>
         <Select id="compare-select" options={STATUS_OPTIONS} defaultValue="received" />
-        <FieldDescription>항목이 적을 때 쓰기 좋습니다.</FieldDescription>
+        <FieldDescription>Works well for short lists.</FieldDescription>
       </Field>
       <Field>
         <FieldLabel htmlFor="compare-autocomplete">Autocomplete</FieldLabel>
         <Autocomplete id="compare-autocomplete" options={CITY_OPTIONS} defaultValue="seoul" />
-        <FieldDescription>항목이 많으면 검색으로 찾을 수 있습니다.</FieldDescription>
+        <FieldDescription>Search helps you find items in longer lists.</FieldDescription>
       </Field>
     </div>
   );

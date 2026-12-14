@@ -45,13 +45,13 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
   });
   const { isDirty, isSubmitting } = form.formState;
 
-  // Esc, outside click, ✕, or 취소 with unsaved input asks before closing.
+  // Esc, outside click, ✕, or Cancel with unsaved input asks before closing.
   useModalDiscardGuard(isDirty);
 
   const handleSave = async (values: LabModalOrderValues) => {
     await wait(800); // Stands in for the save API call.
     if (shouldFail) {
-      toast.error("저장하지 못했습니다", { description: "입력한 내용은 유지됩니다." });
+      toast.error("Save failed", { description: "Your input has been preserved." });
       return;
     }
     modal.close({ type: "saved", values });
@@ -62,16 +62,16 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
     const isConfirmed = await openModal<boolean>(
       () => (
         <ModalLayout
-          title="주문을 삭제할까요?"
-          description={`${order?.id} · 삭제하면 되돌릴 수 없습니다.`}
+          title="Delete this order?"
+          description={`${order?.id} · This action cannot be undone.`}
           showCloseButton={false}
           footer={
             <>
               <ModalButton variant="outline" data-autofocus>
-                취소
+                Cancel
               </ModalButton>
               <ModalButton variant="destructive" value onClick={() => wait(600)}>
-                삭제
+                Delete
               </ModalButton>
             </>
           }
@@ -86,23 +86,23 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
 
   return (
     <ModalLayout
-      title={order ? `${order.id} 편집` : "주문 추가"}
-      description="변경 사항을 저장하지 않고 닫으면 확인 창이 뜹니다."
+      title={order ? `Edit ${order.id}` : "Add order"}
+      description="Closing with unsaved changes prompts you to confirm."
       // The delete button sits on the left, the rest on the right.
       classNames={{ footer: "sm:*:first:mr-auto" }}
       footer={
         <>
           {order && (
             <Button variant="destructive" disabled={isSubmitting} onClick={handleDelete}>
-              삭제
+              Delete
             </Button>
           )}
           <Button variant="outline" disabled={isSubmitting} onClick={modal.dismiss}>
-            취소
+            Cancel
           </Button>
           <Button type="submit" form={FORM_ID} disabled={isSubmitting} aria-busy={isSubmitting}>
             {isSubmitting && <Spinner />}
-            저장
+            Save
           </Button>
         </>
       }
@@ -115,7 +115,7 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  화주
+                  Shipper
                 </FieldLabel>
                 <Input {...field} id={field.name} aria-invalid={fieldState.invalid} aria-required />
                 <FieldError errors={[fieldState.error]} />
@@ -128,12 +128,12 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  수량
+                  Quantity
                 </FieldLabel>
                 <NumberInput
                   {...field}
                   id={field.name}
-                  suffix="개"
+                  suffix="units"
                   min={0}
                   aria-invalid={fieldState.invalid}
                   aria-required
@@ -147,7 +147,7 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
             control={form.control}
             render={({ field }) => (
               <Field>
-                <FieldLabel htmlFor={field.name}>메모</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Notes</FieldLabel>
                 <Textarea {...field} id={field.name} />
               </Field>
             )}
@@ -158,7 +158,7 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
               checked={shouldFail}
               onCheckedChange={(checked) => setShouldFail(checked)}
             />
-            <FieldLabel htmlFor="lab-modal-fail">저장 실패 테스트</FieldLabel>
+            <FieldLabel htmlFor="lab-modal-fail">Simulate save failure</FieldLabel>
           </Field>
         </FieldGroup>
       </form>

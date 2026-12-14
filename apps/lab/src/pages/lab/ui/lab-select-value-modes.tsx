@@ -27,10 +27,10 @@ export const LabSelectValueModes = () => {
               defaultValue="dispatched"
             />
             <Button type="submit" variant="outline">
-              값 확인
+              Show values
             </Button>
           </div>
-          <FieldDescription>FormData 값: {readValue || "-"}</FieldDescription>
+          <FieldDescription>FormData value {readValue || "-"}</FieldDescription>
         </Field>
       </form>
       <Field>
@@ -43,13 +43,13 @@ export const LabSelectValueModes = () => {
             onChange={setControlledValue}
           />
           <Button variant="outline" onClick={() => setControlledValue("delivered")}>
-            완료 선택
+            Select completed
           </Button>
           <Button variant="outline" onClick={() => setControlledValue("")}>
-            비우기
+            Clear
           </Button>
         </div>
-        <FieldDescription>현재 값: {controlledValue || "-"}</FieldDescription>
+        <FieldDescription>Current value {controlledValue || "-"}</FieldDescription>
       </Field>
     </div>
   );

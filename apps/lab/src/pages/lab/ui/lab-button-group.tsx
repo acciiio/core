@@ -13,9 +13,9 @@ import {
 import { useState } from "react";
 
 const ALIGNS = [
-  { value: "left", label: "왼쪽 정렬", icon: AlignLeftIcon },
-  { value: "center", label: "가운데 정렬", icon: AlignCenterIcon },
-  { value: "right", label: "오른쪽 정렬", icon: AlignRightIcon },
+  { value: "left", label: "Left", icon: AlignLeftIcon },
+  { value: "center", label: "Center", icon: AlignCenterIcon },
+  { value: "right", label: "Align right", icon: AlignRightIcon },
 ];
 
 export const LabButtonGroup = () => {
@@ -25,13 +25,13 @@ export const LabButtonGroup = () => {
     <div className="flex flex-wrap items-start gap-6">
       {/* Joined buttons */}
       <ButtonGroup>
-        <Button variant="outline">일</Button>
-        <Button variant="outline">주</Button>
-        <Button variant="outline">월</Button>
+        <Button variant="outline">Day</Button>
+        <Button variant="outline">Week</Button>
+        <Button variant="outline">Month</Button>
       </ButtonGroup>
 
       {/* One choice out of several: aria-pressed marks the current one */}
-      <ButtonGroup aria-label="정렬">
+      <ButtonGroup aria-label="Alignment">
         {ALIGNS.map(({ value, label, icon: Icon }) => (
           <Button
             key={value}
@@ -48,28 +48,28 @@ export const LabButtonGroup = () => {
 
       {/* Paging with text in between */}
       <ButtonGroup>
-        <Button variant="outline" size="icon" aria-label="이전 페이지">
+        <Button variant="outline" size="icon" aria-label="Previous page">
           <ChevronLeftIcon />
         </Button>
         <ButtonGroupText>3 / 12</ButtonGroupText>
-        <Button variant="outline" size="icon" aria-label="다음 페이지">
+        <Button variant="outline" size="icon" aria-label="Next page">
           <ChevronRightIcon />
         </Button>
       </ButtonGroup>
 
       {/* Split button: the main action and a menu trigger */}
       <ButtonGroup>
-        <Button>저장</Button>
+        <Button>Save</Button>
         <ButtonGroupSeparator />
-        <Button size="icon" aria-label="저장 옵션">
+        <Button size="icon" aria-label="Save options">
           <ChevronDownIcon />
         </Button>
       </ButtonGroup>
 
       {/* Vertical */}
       <ButtonGroup orientation="vertical">
-        <Button variant="outline">위로</Button>
-        <Button variant="outline">아래로</Button>
+        <Button variant="outline">Move up</Button>
+        <Button variant="outline">Move down</Button>
       </ButtonGroup>
     </div>
   );

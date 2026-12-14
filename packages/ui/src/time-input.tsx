@@ -138,7 +138,7 @@ const TimePickerButton = memo(
         >
           <TimeColumn
             ref={hourColumnRef}
-            label="시"
+            label="Hour"
             options={HOUR_OPTIONS}
             selected={hour}
             target={targetHour}
@@ -146,7 +146,7 @@ const TimePickerButton = memo(
           />
           <TimeColumn
             ref={minuteColumnRef}
-            label="분"
+            label="Minute"
             options={minuteOptions}
             selected={minute}
             target={targetMinute}
@@ -199,7 +199,7 @@ export const TimeInput = ({
           value={currentValue}
           step={step}
           disabled={disabled || readOnly}
-          label="시간 선택 열기"
+          label="Open time picker"
           onSelect={handleChange}
         />
       </InputGroupAddon>
@@ -265,7 +265,7 @@ export const TimeRangeInput = ({
           value={currentValue.from}
           step={step}
           disabled={disabled || readOnly}
-          label="시작 시간 선택 열기"
+          label="Open start time picker"
           onSelect={handleFromChange}
         />
       </InputGroupAddon>
@@ -275,7 +275,7 @@ export const TimeRangeInput = ({
         parse={parseTimeText}
         onValueChange={handleToChange}
         {...boxProps}
-        aria-label="종료 시간"
+        aria-label="End time"
         aria-invalid={props["aria-invalid"]}
       />
       <InputGroupAddon align="inline-end">
@@ -283,7 +283,7 @@ export const TimeRangeInput = ({
           value={currentValue.to}
           step={step}
           disabled={disabled || readOnly}
-          label="종료 시간 선택 열기"
+          label="Open end time picker"
           onSelect={handleToChange}
         />
       </InputGroupAddon>

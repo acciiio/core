@@ -41,7 +41,7 @@ export const LabTextareaForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  취소 사유
+                  Reason for cancellation
                 </FieldLabel>
                 <InputGroup>
                   <InputGroupTextarea
@@ -65,25 +65,27 @@ export const LabTextareaForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>비고</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Comments</FieldLabel>
                 <Textarea {...field} id={field.name} aria-invalid={fieldState.invalid} />
-                <FieldDescription>앞뒤 공백은 저장되지 않습니다.</FieldDescription>
+                <FieldDescription>
+                  Leading and trailing spaces are trimmed on save.
+                </FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs whitespace-pre-wrap">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

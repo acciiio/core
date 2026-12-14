@@ -5,7 +5,7 @@ import { AutocompleteChip } from "../src/autocomplete.js";
 import { useModal } from "../src/modal/index.js";
 import { useSidebar } from "../src/sidebar.js";
 
-it("reports missing contexts at the point of misuse", () => {
+it("Accio! reports missing contexts at the point of misuse", () => {
   expect(() => renderHook(useSidebar)).toThrow("SidebarProvider");
   expect(() => renderHook(useModal)).toThrow("openModal()");
   expect(() => render(<AutocompleteChip />)).toThrow("renderChip");

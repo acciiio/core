@@ -29,11 +29,11 @@ export const LabAutocompleteMultiple = () => {
               defaultValue={["seoul", "busan"]}
             />
             <Button type="submit" variant="outline">
-              값 확인
+              Show values
             </Button>
           </div>
           <FieldDescription>
-            Backspace는 마지막 항목을, Delete는 전체를 지웁니다. 선택한 값:{" "}
+            Backspace removes the last item. Delete clears all items. Selected values{" "}
             {readValues.join(", ") || "-"}
           </FieldDescription>
         </Field>
@@ -47,10 +47,10 @@ export const LabAutocompleteMultiple = () => {
           value={controlledValues}
           onChange={setControlledValues}
         />
-        <FieldDescription>현재 값: {JSON.stringify(controlledValues)}</FieldDescription>
+        <FieldDescription>Current value {JSON.stringify(controlledValues)}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="ac-multi-custom">운송사 코드 표시</FieldLabel>
+        <FieldLabel htmlFor="ac-multi-custom">Carrier codes</FieldLabel>
         <Autocomplete
           multiple
           id="ac-multi-custom"
@@ -64,10 +64,12 @@ export const LabAutocompleteMultiple = () => {
             </AutocompleteChip>
           )}
         />
-        <FieldDescription>renderChip으로 운송사명 앞에 코드를 붙였습니다.</FieldDescription>
+        <FieldDescription>
+          Use renderChip to show the code before the carrier name.
+        </FieldDescription>
       </Field>
       <Field data-disabled>
-        <FieldLabel htmlFor="ac-multi-disabled">비활성화</FieldLabel>
+        <FieldLabel htmlFor="ac-multi-disabled">Disabled</FieldLabel>
         <Autocomplete
           multiple
           id="ac-multi-disabled"
@@ -75,7 +77,7 @@ export const LabAutocompleteMultiple = () => {
           defaultValue={["seoul", "incheon"]}
           disabled
         />
-        <FieldDescription>선택한 항목을 지울 수 없습니다.</FieldDescription>
+        <FieldDescription>Selected items cannot be removed.</FieldDescription>
       </Field>
     </div>
   );

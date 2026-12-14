@@ -43,14 +43,14 @@ const buildCode = (settings: PlaygroundSettings) => {
   ].filter(Boolean);
   return `await openModal(({ close }) => (
   <ModalLayout
-    title="운송 약관"
+    title="Shipping terms"
     description="…"${props.map((prop) => `\n    ${prop}`).join("")}
     footer={<>
-      <ModalButton variant="outline">닫기</ModalButton>
-      <ModalButton value>동의</ModalButton>
+      <ModalButton variant="outline">Close</ModalButton>
+      <ModalButton value>Agree</ModalButton>
     </>}
   >
-    {/* 내용 */}
+    {/* Content */}
   </ModalLayout>
 ));`;
 };
@@ -64,8 +64,8 @@ export const LabModalPlayground = () => {
   const handleOpen = () => {
     openModal(() => (
       <ModalLayout
-        title="운송 약관"
-        description="스크롤하면 고정한 영역은 그대로 남습니다."
+        title="Shipping terms"
+        description="Pinned areas stay in place as you scroll."
         position={settings.position}
         fixed={settings.fixed}
         className={settings.widthClass}
@@ -73,9 +73,11 @@ export const LabModalPlayground = () => {
         showCloseButton={settings.showCloseButton}
         footer={
           <>
-            {settings.footerClass === "sm:*:first:mr-auto" && <Button variant="ghost">인쇄</Button>}
-            <ModalButton variant="outline">닫기</ModalButton>
-            <ModalButton value>동의</ModalButton>
+            {settings.footerClass === "sm:*:first:mr-auto" && (
+              <Button variant="ghost">Print</Button>
+            )}
+            <ModalButton variant="outline">Close</ModalButton>
+            <ModalButton value>Agree</ModalButton>
           </>
         }
       >
@@ -92,7 +94,7 @@ export const LabModalPlayground = () => {
     <div className="grid grid-cols-1 gap-8 @5xl/examples:grid-cols-2">
       <div className="grid content-start gap-4 @lg/examples:grid-cols-2">
         <Field>
-          <FieldLabel htmlFor="modal-position">위치</FieldLabel>
+          <FieldLabel htmlFor="modal-position">Position</FieldLabel>
           <Select
             id="modal-position"
             options={MODAL_POSITION_OPTIONS}
@@ -101,7 +103,7 @@ export const LabModalPlayground = () => {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="modal-fixed">스크롤할 때 고정할 영역</FieldLabel>
+          <FieldLabel htmlFor="modal-fixed">Pin while scrolling</FieldLabel>
           <Select
             id="modal-fixed"
             options={MODAL_FIXED_OPTIONS}
@@ -110,7 +112,7 @@ export const LabModalPlayground = () => {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="modal-footer-class">버튼 배치</FieldLabel>
+          <FieldLabel htmlFor="modal-footer-class">Button layout</FieldLabel>
           <Select
             id="modal-footer-class"
             options={MODAL_FOOTER_CLASS_OPTIONS}
@@ -119,7 +121,7 @@ export const LabModalPlayground = () => {
           />
         </Field>
         <Field>
-          <FieldLabel htmlFor="modal-width-class">너비</FieldLabel>
+          <FieldLabel htmlFor="modal-width-class">Width</FieldLabel>
           <Select
             id="modal-width-class"
             options={MODAL_WIDTH_CLASS_OPTIONS}
@@ -133,7 +135,7 @@ export const LabModalPlayground = () => {
             checked={settings.showCloseButton}
             onCheckedChange={(checked) => update("showCloseButton", checked)}
           />
-          <FieldLabel htmlFor="modal-close">닫기 버튼 표시</FieldLabel>
+          <FieldLabel htmlFor="modal-close">Show close button</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Switch
@@ -141,14 +143,14 @@ export const LabModalPlayground = () => {
             checked={settings.isLong}
             onCheckedChange={(checked) => update("isLong", checked)}
           />
-          <FieldLabel htmlFor="modal-long">긴 약관 보기</FieldLabel>
+          <FieldLabel htmlFor="modal-long">Show long terms</FieldLabel>
         </Field>
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
-          <Button onClick={handleOpen}>미리보기</Button>
+          <Button onClick={handleOpen}>Preview</Button>
           <Button variant="outline" onClick={() => setSettings(DEFAULT_SETTINGS)}>
-            설정 초기화
+            Reset settings
           </Button>
         </div>
         <pre className="overflow-auto rounded-md bg-muted p-4 text-xs">{buildCode(settings)}</pre>

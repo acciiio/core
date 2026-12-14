@@ -47,7 +47,7 @@ export const LabSectionNav = ({ sections }: LabSectionNavProps) => {
 
   return (
     <nav
-      aria-label="항목 바로가기"
+      aria-label="Jump to section"
       className="sticky top-0 z-10 mt-4 flex flex-wrap gap-1 border-b bg-background py-2 text-sm @3xl:gap-6 @3xl:py-0"
     >
       {sections.map(({ id, title }) => (

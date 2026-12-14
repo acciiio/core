@@ -9,24 +9,28 @@ import { LabSection } from "./lab-section";
 
 export const LabCheckboxPage = () => {
   return (
-    <LabPageLayout title="Checkbox" description="하나씩 체크하거나 여러 항목을 함께 선택합니다.">
-      <LabSection id="single" title="체크박스" description="라벨을 눌러도 체크됩니다.">
+    <LabPageLayout title="Checkbox" description="Check one box or select multiple items.">
+      <LabSection
+        id="single"
+        title="Single checkbox"
+        description="Clicking the label also toggles the checkbox."
+      >
         <LabCheckboxSingle />
       </LabSection>
-      <LabSection id="groups" title="체크박스 그룹">
+      <LabSection id="groups" title="Checkbox groups">
         <LabCheckboxGroups />
       </LabSection>
       <LabSection
         id="value-modes"
-        title="선택값 관리"
-        description="단일 체크박스는 boolean, 그룹은 string[]을 사용합니다."
+        title="Managing selection"
+        description="A single checkbox uses a boolean. A group uses a string array."
       >
         <LabCheckboxValueModes />
       </LabSection>
       <LabSection
         id="form"
         title="React Hook Form + Zod"
-        description="알림 수단을 하나 이상 고르고 약관에 동의하세요."
+        description="Choose at least one notification method and agree to the terms."
       >
         <LabCheckboxForm />
       </LabSection>

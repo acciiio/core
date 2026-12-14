@@ -10,31 +10,34 @@ import { LabSection } from "./lab-section";
 
 export const LabModalPage = () => {
   return (
-    <LabPageLayout title="Modal" description="openModal()로 창을 열고 await로 결과를 받습니다.">
-      <LabSection id="basics" title="알림과 확인">
+    <LabPageLayout
+      title="Modal"
+      description="Use openModal() to open a dialog and await its result."
+    >
+      <LabSection id="basics" title="Alerts and confirmations">
         <LabModalBasics />
       </LabSection>
       <LabSection
         id="playground"
-        title="모달 설정"
-        description="위치와 너비, 버튼 배치를 바꿔 보세요."
+        title="Modal settings"
+        description="Try different positions, widths and button layouts."
       >
         <LabModalPlayground />
       </LabSection>
       <LabSection
         id="data"
-        title="주문 편집"
-        description="주문을 저장하면 목록이 바뀝니다. 삭제 전에는 한 번 더 확인합니다."
+        title="Edit orders"
+        description="Saving updates the list. Deleting an order requires confirmation."
       >
         <LabModalData />
       </LabSection>
-      <LabSection id="live" title="실시간 검색">
+      <LabSection id="live" title="Live search">
         <LabModalLive />
       </LabSection>
       <LabSection
         id="custom"
-        title="맞춤 모달"
-        description="ModalLayout 없이 만든 차량 선택 창입니다."
+        title="Custom modal"
+        description="This vehicle picker works without ModalLayout."
       >
         <LabModalCustom />
       </LabSection>

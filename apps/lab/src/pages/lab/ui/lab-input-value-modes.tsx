@@ -32,12 +32,12 @@ export const LabInputValueModes = () => {
       <Field>
         <FieldLabel htmlFor="mode-uncontrolled">Uncontrolled</FieldLabel>
         <div className="flex gap-2">
-          <Input id="mode-uncontrolled" ref={inputRef} defaultValue="초기값" />
+          <Input id="mode-uncontrolled" ref={inputRef} defaultValue="Initial value" />
           <Button variant="outline" onClick={() => setReadValue(inputRef.current?.value ?? "")}>
-            값 확인
+            Show values
           </Button>
         </div>
-        <FieldDescription>ref 값: {readValue || "-"}</FieldDescription>
+        <FieldDescription>Ref value {readValue || "-"}</FieldDescription>
       </Field>
       <Field>
         <FieldLabel htmlFor="mode-controlled">Controlled</FieldLabel>
@@ -45,31 +45,31 @@ export const LabInputValueModes = () => {
           id="mode-controlled"
           value={controlledValue}
           onChange={(event) => setControlledValue(event.target.value)}
-          placeholder="내용을 입력하세요"
+          placeholder="Enter text"
         />
-        <FieldDescription>현재 값: {controlledValue || "-"}</FieldDescription>
+        <FieldDescription>Current value {controlledValue || "-"}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="mode-ime-naive">Enter만 확인 (event.key)</FieldLabel>
+        <FieldLabel htmlFor="mode-ime-naive">Enter only (event.key)</FieldLabel>
         <Input
           id="mode-ime-naive"
           value={naiveDraft}
           onChange={(event) => setNaiveDraft(event.target.value)}
           onKeyDown={handleNaiveKeyDown}
-          placeholder="한글 입력 후 Enter"
+          placeholder="Type with an IME and press Enter"
         />
-        <FieldDescription>입력 목록: {naiveItems.join(", ") || "-"}</FieldDescription>
+        <FieldDescription>Entries {naiveItems.join(", ") || "-"}</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="mode-ime-safe">한글 조합 확인 (isEnterKey)</FieldLabel>
+        <FieldLabel htmlFor="mode-ime-safe">Check IME composition (isEnterKey)</FieldLabel>
         <Input
           id="mode-ime-safe"
           value={safeDraft}
           onChange={(event) => setSafeDraft(event.target.value)}
           onKeyDown={handleSafeKeyDown}
-          placeholder="한글 입력 후 Enter"
+          placeholder="Type with an IME and press Enter"
         />
-        <FieldDescription>입력 목록: {safeItems.join(", ") || "-"}</FieldDescription>
+        <FieldDescription>Entries {safeItems.join(", ") || "-"}</FieldDescription>
       </Field>
     </div>
   );

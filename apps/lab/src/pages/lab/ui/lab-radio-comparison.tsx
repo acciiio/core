@@ -10,12 +10,12 @@ export const LabRadioComparison = () => {
       <FieldSet>
         <FieldLegend variant="label">RadioGroup</FieldLegend>
         <RadioGroup options={SERVICE_OPTIONS} orientation="horizontal" defaultValue="standard" />
-        <FieldDescription>항목을 나란히 비교할 수 있습니다.</FieldDescription>
+        <FieldDescription>Compare options side by side.</FieldDescription>
       </FieldSet>
       <Field>
         <FieldLabel htmlFor="radio-compare-select">Select</FieldLabel>
         <Select id="radio-compare-select" options={SERVICE_OPTIONS} defaultValue="standard" />
-        <FieldDescription>선택한 항목만 보여 공간을 아낍니다.</FieldDescription>
+        <FieldDescription>Save space by showing only the selected item.</FieldDescription>
       </Field>
     </div>
   );

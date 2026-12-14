@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const labModalOrderSchema = z.object({
-  customer: z.string().trim().min(1, "화주를 입력하세요."),
+  customer: z.string().trim().min(1, "Enter the shipper’s name."),
   quantity: z
     .number()
     .nullable()
-    .pipe(z.number({ error: "수량을 입력하세요." }).int().min(1, "1 이상이어야 합니다.")),
+    .pipe(z.number({ error: "Enter a quantity." }).int().min(1, "Enter at least 1.")),
   memo: z.string().trim(),
 });
 

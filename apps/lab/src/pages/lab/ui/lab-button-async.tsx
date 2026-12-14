@@ -15,7 +15,7 @@ export const LabButtonAsync = () => {
     setIsSending(true);
     try {
       await sendDispatch();
-      toast.success("배차 요청을 보냈습니다");
+      toast.success("Dispatch request sent");
     } finally {
       setIsSending(false);
     }
@@ -24,7 +24,7 @@ export const LabButtonAsync = () => {
   return (
     <Button disabled={isSending} aria-busy={isSending} onClick={handleSend}>
       {isSending ? <Spinner data-icon="inline-start" /> : <SendIcon data-icon="inline-start" />}
-      {isSending ? "보내는 중" : "배차 요청"}
+      {isSending ? "Sending" : "Request dispatch"}
     </Button>
   );
 };

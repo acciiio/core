@@ -8,14 +8,14 @@ export const LabButtonLink = () => {
       {/* Looks like a button, navigates like a link: render + nativeButton={false} */}
       <Button variant="outline" nativeButton={false} render={<Link href="/lab" />}>
         <ArrowLeftIcon data-icon="inline-start" />
-        Lab 목록으로
+        Back to Lab
       </Button>
       <Button
         variant="link"
         nativeButton={false}
         render={<a href="https://ui.shadcn.com" target="_blank" rel="noreferrer" />}
       >
-        shadcn/ui 문서
+        shadcn/ui docs
         <ExternalLinkIcon data-icon="inline-end" />
       </Button>
     </div>

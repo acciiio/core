@@ -24,21 +24,21 @@ export const LabTimeValueModes = () => {
       <form onSubmit={handleRead} className="flex flex-col gap-4">
         <span className="text-sm font-medium">Uncontrolled</span>
         <Field>
-          <FieldLabel htmlFor="time-mode-uncontrolled">시간</FieldLabel>
+          <FieldLabel htmlFor="time-mode-uncontrolled">Time</FieldLabel>
           <TimeInput id="time-mode-uncontrolled" name="time" defaultValue="14:30" />
         </Field>
         <Field>
-          <FieldLabel htmlFor="time-range-mode-uncontrolled">근무 시간</FieldLabel>
+          <FieldLabel htmlFor="time-range-mode-uncontrolled">Work hours</FieldLabel>
           <TimeRangeInput
             id="time-range-mode-uncontrolled"
             name="shift"
             defaultValue={{ from: "09:00", to: "18:00" }}
           />
-          <FieldDescription>getAll("shift")로 시작과 종료 시각을 함께 읽습니다.</FieldDescription>
+          <FieldDescription>getAll("shift") reads both times.</FieldDescription>
         </Field>
         <div>
           <Button type="submit" variant="outline">
-            값 확인
+            Show values
           </Button>
         </div>
         <pre className="overflow-auto rounded-md bg-muted p-3 text-xs">{readValue || "-"}</pre>
@@ -46,24 +46,24 @@ export const LabTimeValueModes = () => {
       <div className="flex flex-col gap-4">
         <span className="text-sm font-medium">Controlled</span>
         <Field>
-          <FieldLabel htmlFor="time-mode-controlled">시간</FieldLabel>
+          <FieldLabel htmlFor="time-mode-controlled">Time</FieldLabel>
           <div className="flex gap-2 @max-sm/examples:flex-wrap">
             <TimeInput id="time-mode-controlled" value={time} onChange={setTime} />
             <Button variant="outline" onClick={() => setTime("12:00")}>
-              정오
+              Noon
             </Button>
             <Button variant="outline" onClick={() => setTime("")}>
-              비우기
+              Clear
             </Button>
           </div>
-          <FieldDescription>14:30에서 분을 지우면 ‘14:’가 남습니다.</FieldDescription>
+          <FieldDescription>Removing the minutes from 14:30 leaves ‘14:’.</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="time-range-mode-controlled">근무 시간</FieldLabel>
+          <FieldLabel htmlFor="time-range-mode-controlled">Work hours</FieldLabel>
           <div className="flex gap-2 @max-sm/examples:flex-wrap">
             <TimeRangeInput id="time-range-mode-controlled" value={shift} onChange={setShift} />
             <Button variant="outline" onClick={() => setShift(EMPTY_TIME_RANGE)}>
-              비우기
+              Clear
             </Button>
           </div>
         </Field>

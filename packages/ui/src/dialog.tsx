@@ -87,7 +87,7 @@ const DialogCornerClose = ({ className, ...props }: DialogCornerCloseProps) => {
       {...props}
     >
       <XIcon />
-      <span className="sr-only">닫기</span>
+      <span className="sr-only">Close</span>
     </DialogPrimitive.Close>
   );
 };
@@ -200,7 +200,7 @@ export const DialogFooter = ({
       {children}
       {showCloseButton && (
         // Ours: the label is in the language users see.
-        <DialogPrimitive.Close render={<Button variant="outline" />}>닫기</DialogPrimitive.Close>
+        <DialogPrimitive.Close render={<Button variant="outline" />}>Close</DialogPrimitive.Close>
       )}
     </div>
   );

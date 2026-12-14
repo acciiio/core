@@ -5,7 +5,6 @@ import { parseDateText, toDate, toDateValue } from "@acciiio/utils/date";
 import { CalendarIcon } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
 import type { DateRange } from "react-day-picker";
-import { ko } from "react-day-picker/locale";
 
 import { Calendar } from "./calendar.js";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "./input-group.js";
@@ -15,7 +14,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
 const DATE_PLACEHOLDER = "YYYY-MM-DD";
 // The year dropdown otherwise stops at the current year, which rules out due dates next year.
 const CALENDAR_PROPS = {
-  locale: ko,
   captionLayout: "dropdown",
   startMonth: new Date(1900, 0),
   endMonth: new Date(new Date().getFullYear() + 10, 11),
@@ -36,7 +34,9 @@ const CalendarPopover = ({ open, onOpenChange, disabled, children }: CalendarPop
     <InputGroupAddon align="inline-end">
       <Popover open={open} onOpenChange={onOpenChange}>
         <PopoverTrigger
-          render={<InputGroupButton size="icon-xs" aria-label="달력 열기" disabled={disabled} />}
+          render={
+            <InputGroupButton size="icon-xs" aria-label="Open calendar" disabled={disabled} />
+          }
         >
           <CalendarIcon />
         </PopoverTrigger>
@@ -173,7 +173,7 @@ export const DateRangeInput = ({
         parse={parseDateText}
         onValueChange={(to) => handleChange({ ...currentValue, to })}
         {...boxProps}
-        aria-label="종료일"
+        aria-label="End date"
         aria-invalid={props["aria-invalid"]}
       />
       <CalendarPopover

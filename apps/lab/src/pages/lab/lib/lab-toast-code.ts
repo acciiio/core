@@ -31,8 +31,8 @@ export const DEFAULT_TOAST_PLAYGROUND_SETTINGS: ToastPlaygroundSettings = {
   visibleToasts: null,
   gap: null,
   type: "success",
-  title: "저장했습니다",
-  description: "주문 ORD-2026-0142",
+  title: "Saved",
+  description: "Order ORD-2026-0142",
   duration: null,
   isPersistent: false,
   closeButton: false,
@@ -63,8 +63,8 @@ export const buildToastCode = (settings: ToastPlaygroundSettings) => {
   if (settings.richColors) options.push("richColors: true");
   if (settings.invert) options.push("invert: true");
   if (!settings.dismissible) options.push("dismissible: false");
-  if (settings.hasAction) options.push(`action: { label: "실행 취소", onClick: () => {} }`);
-  if (settings.hasCancel) options.push(`cancel: { label: "닫기", onClick: () => {} }`);
+  if (settings.hasAction) options.push(`action: { label: "Undo", onClick: () => {} }`);
+  if (settings.hasCancel) options.push(`cancel: { label: "Close", onClick: () => {} }`);
   const classNames = TOAST_STYLE_CLASSNAMES[settings.stylePreset];
   if (classNames) options.push(`classNames: ${JSON.stringify(classNames)}`);
 

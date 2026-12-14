@@ -26,7 +26,7 @@ afterEach(() => {
     removeModal(entry.id);
   }
 });
-it("settles only the requested modal once and removes it after the closing animation", async () => {
+it("Accio! settles only the requested modal once and removes it after the closing animation", async () => {
   const listen = vi.fn();
   const unsubscribe = subscribeModals(listen);
   const first = openModal<number>(() => null);
@@ -46,7 +46,7 @@ it("settles only the requested modal once and removes it after the closing anima
   expect(await first).toBe(0);
   expect(listen).toHaveBeenCalledTimes(3);
 });
-it("blocks pending dismissals and ignores a stale guard result after explicit close", async () => {
+it("Accio! blocks pending dismissals and ignores a stale guard result after explicit close", async () => {
   const result = openModal<string>(() => null);
   const [{ id }] = getModals();
   const answer = Promise.withResolvers<boolean>();
@@ -64,7 +64,7 @@ it("blocks pending dismissals and ignores a stale guard result after explicit cl
   expect(await result).toBe("saved");
 });
 it.each(["header", "footer", "both", "none"] as const)(
-  "focuses cancel and resolves a typed result with fixed=%s",
+  "Accio! focuses cancel and resolves a typed result with fixed=%s",
   async (fixed) => {
     const result = openModal<boolean>(
       () => (
@@ -92,7 +92,7 @@ it.each(["header", "footer", "both", "none"] as const)(
     await waitFor(() => expect(getModals()).toHaveLength(0));
   },
 );
-it("locks every action while saving, recovers from failure and permits a retry", async () => {
+it("Accio! locks every action while saving, recovers from failure and permits a retry", async () => {
   const deferred = Promise.withResolvers<void>();
   const save = vi.fn().mockReturnValueOnce(deferred.promise).mockResolvedValueOnce(undefined);
   const result = openModal<string>(() => (
@@ -138,16 +138,16 @@ const Form = () => {
   );
 };
 
-it("keeps a dirty form on cancel and dismisses it only after confirmation", async () => {
+it("Accio! keeps a dirty form on cancel and dismisses it only after confirmation", async () => {
   const result = openModal(() => <Form />);
   render(<ModalHost />);
   const user = userEvent.setup();
   await user.click(await screen.findByText("Exit"));
   const guard = await screen.findByRole("alertdialog");
-  await user.click(within(guard).getByText("계속 작성"));
+  await user.click(within(guard).getByText("Keep editing"));
   await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull());
   expect(screen.getByRole("dialog", { name: "Draft" })).toBeTruthy();
   await user.click(screen.getByText("Exit"));
-  await user.click(within(await screen.findByRole("alertdialog")).getByText("닫기"));
+  await user.click(within(await screen.findByRole("alertdialog")).getByText("Close"));
   expect(await result).toBeUndefined();
 });

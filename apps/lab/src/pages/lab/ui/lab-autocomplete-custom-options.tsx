@@ -7,12 +7,12 @@ export const LabAutocompleteCustomOptions = () => {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <Field>
-        <FieldLabel htmlFor="ac-custom-menu">메뉴 그룹과 단축키</FieldLabel>
+        <FieldLabel htmlFor="ac-custom-menu">Menu groups and shortcuts</FieldLabel>
         <Autocomplete
           id="ac-custom-menu"
           options={MENU_GROUPS}
-          placeholder="메뉴 선택"
-          searchPlaceholder="메뉴 검색"
+          placeholder="Select a menu item"
+          searchPlaceholder="Search menu items"
           renderGroupLabel={(group) => (
             <>
               <group.icon />
@@ -37,16 +37,16 @@ export const LabAutocompleteCustomOptions = () => {
             </>
           )}
         />
-        <FieldDescription>검색 결과가 없는 그룹은 숨깁니다.</FieldDescription>
+        <FieldDescription>Groups with no matches are hidden.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="ac-custom-driver">기사 여러 명 선택</FieldLabel>
+        <FieldLabel htmlFor="ac-custom-driver">Select multiple drivers</FieldLabel>
         <Autocomplete
           multiple
           id="ac-custom-driver"
           options={DRIVER_OPTIONS}
-          placeholder="기사 선택"
-          searchPlaceholder="기사 이름 검색"
+          placeholder="Select drivers"
+          searchPlaceholder="Search by driver name"
           renderOption={(option) => (
             <div className="flex flex-col">
               <span>
@@ -64,7 +64,9 @@ export const LabAutocompleteCustomOptions = () => {
             </AutocompleteChip>
           )}
         />
-        <FieldDescription>목록에는 연락처까지, 칩에는 이름과 차종만 표시합니다.</FieldDescription>
+        <FieldDescription>
+          The list includes contact details. Chips show only the name and vehicle type.
+        </FieldDescription>
       </Field>
     </div>
   );

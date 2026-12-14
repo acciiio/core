@@ -22,13 +22,13 @@ export const LabNumberValueModes = () => {
               id="num-mode-uncontrolled"
               name="amount"
               defaultValue={1234567}
-              suffix="원"
+              suffix="KRW"
             />
             <Button type="submit" variant="outline">
-              값 확인
+              Show values
             </Button>
           </div>
-          <FieldDescription>쉼표를 뺀 값: {readValue || "-"}</FieldDescription>
+          <FieldDescription>Value without commas {readValue || "-"}</FieldDescription>
         </Field>
       </form>
       <Field>
@@ -41,14 +41,14 @@ export const LabNumberValueModes = () => {
             suffix="kg"
           />
           <Button variant="outline" onClick={() => setControlledValue(1000)}>
-            1,000 입력
+            Set to 1,000
           </Button>
           <Button variant="outline" onClick={() => setControlledValue(null)}>
-            비우기
+            Clear
           </Button>
         </div>
         <FieldDescription>
-          현재 값: {controlledValue === null ? "null" : `${controlledValue} (number)`}
+          Current value {controlledValue === null ? "null" : `${controlledValue} (number)`}
         </FieldDescription>
       </Field>
     </div>

@@ -18,27 +18,27 @@ export const LabSwitchValueModes = () => {
         <span className="text-sm font-medium">Uncontrolled</span>
         <Field orientation="horizontal">
           <Switch id="sw-mode-uncontrolled" name="darkMap" defaultChecked />
-          <FieldLabel htmlFor="sw-mode-uncontrolled">지도 다크 모드</FieldLabel>
+          <FieldLabel htmlFor="sw-mode-uncontrolled">Dark map mode</FieldLabel>
         </Field>
         <div>
           <Button type="submit" variant="outline">
-            값 확인
+            Show values
           </Button>
         </div>
-        <FieldDescription>폼 값: {readValue || "-"}</FieldDescription>
+        <FieldDescription>Form value {readValue || "-"}</FieldDescription>
       </form>
       <div className="flex flex-col gap-4">
         <span className="text-sm font-medium">Controlled</span>
         <Field orientation="horizontal">
           <Switch id="sw-mode-controlled" checked={isOn} onCheckedChange={setIsOn} />
-          <FieldLabel htmlFor="sw-mode-controlled">지도 다크 모드</FieldLabel>
+          <FieldLabel htmlFor="sw-mode-controlled">Dark map mode</FieldLabel>
         </Field>
         <div>
           <Button variant="outline" onClick={() => setIsOn((prev) => !prev)}>
-            {isOn ? "다크 모드 끄기" : "다크 모드 켜기"}
+            {isOn ? "Turn off dark mode" : "Turn on dark mode"}
           </Button>
         </div>
-        <FieldDescription>현재 값: {String(isOn)}</FieldDescription>
+        <FieldDescription>Current value {String(isOn)}</FieldDescription>
       </div>
     </div>
   );

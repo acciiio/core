@@ -40,7 +40,7 @@ import {
 } from "../src/sheet.js";
 import { Toaster, toast } from "../src/sonner.js";
 
-it("supports button groups, link rendering and disabled actions", async () => {
+it("Accio! supports button groups, link rendering and disabled actions", async () => {
   const onClick = vi.fn();
   render(
     <Card>
@@ -77,7 +77,7 @@ it("supports button groups, link rendering and disabled actions", async () => {
   expect(onClick).toHaveBeenCalledTimes(1);
   expect(screen.getByRole("button", { name: "View team" }).getAttribute("href")).toBe("/team");
 });
-it("labels a popover with its title and closes on Escape", async () => {
+it("Accio! labels a popover with its title and closes on Escape", async () => {
   render(
     <Popover>
       <PopoverTrigger>Help</PopoverTrigger>
@@ -97,7 +97,7 @@ it("labels a popover with its title and closes on Escape", async () => {
   await user.keyboard("{Escape}");
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
-it("forwards the dialog ref and restores focus on close", async () => {
+it("Accio! forwards the dialog ref and restores focus on close", async () => {
   const ref = createRef<HTMLDivElement>();
   render(
     <Dialog>
@@ -114,11 +114,11 @@ it("forwards the dialog ref and restores focus on close", async () => {
   const dialog = await screen.findByRole("dialog", { name: "Details" });
   expect(ref.current).toBe(dialog);
   await waitFor(() => expect(document.activeElement).toBe(dialog));
-  await user.click(screen.getByRole("button", { name: /Close|닫기/ }));
+  await user.click(screen.getByRole("button", { name: "Close" }));
   await waitFor(() => expect(document.activeElement).toBe(trigger));
   expect(ref.current).toBeNull();
 });
-it("clears a callback ref after a custom close action", async () => {
+it("Accio! clears a callback ref after a custom close action", async () => {
   const ref = vi.fn<(element: HTMLDivElement | null) => void>();
   render(
     <Dialog defaultOpen>
@@ -134,7 +134,7 @@ it("clears a callback ref after a custom close action", async () => {
   await waitFor(() => expect(ref).toHaveBeenLastCalledWith(null));
 });
 
-it("opens a sheet and closes it with a custom footer", async () => {
+it("Accio! opens a sheet and closes it with a custom footer", async () => {
   render(
     <Sheet>
       <SheetTrigger>Filters</SheetTrigger>
@@ -152,7 +152,7 @@ it("opens a sheet and closes it with a custom footer", async () => {
   await user.click(screen.getByText("Apply"));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
-it("updates one toast by id and dismisses it", async () => {
+it("Accio! updates one toast by id and dismisses it", async () => {
   render(<Toaster />);
   const id = toast.loading("Saving");
   await screen.findByText("Saving");

@@ -9,7 +9,7 @@ import { LabSection } from "./lab-section";
 
 export const LabPage = () => {
   return (
-    <LabPageLayout title="Lab" description="컴포넌트별 사용 예제">
+    <LabPageLayout title="Lab" description="Component examples">
       {LAB_GROUPS.map((group) => (
         <LabSection key={group.id} id={group.id} title={group.title} isGallery>
           <div

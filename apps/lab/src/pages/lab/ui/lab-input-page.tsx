@@ -10,31 +10,34 @@ import { LabSection } from "./lab-section";
 
 export const LabInputPage = () => {
   return (
-    <LabPageLayout title="Input" description="이름이나 비밀번호를 한 줄로 입력합니다.">
-      <LabSection id="states" title="기본 상태">
+    <LabPageLayout
+      title="Input"
+      description="Enter a single line of text, such as a name or password."
+    >
+      <LabSection id="states" title="Basic states">
         <LabInputStates />
       </LabSection>
       <LabSection
         id="adornments"
-        title="기호와 버튼"
-        description="InputGroup으로 입력칸 앞뒤에 기호나 버튼을 붙일 수 있습니다."
+        title="Symbols and buttons"
+        description="Use InputGroup to add symbols or buttons on either side of the input."
       >
         <LabInputAdornments />
       </LabSection>
-      <LabSection id="layout" title="라벨과 버튼 정렬">
+      <LabSection id="layout" title="Label and button alignment">
         <LabInputLayout />
       </LabSection>
       <LabSection
         id="value-modes"
-        title="입력값 관리"
-        description="한글 조합 중 Enter를 누르면 글자가 중복될 수 있습니다."
+        title="Managing input values"
+        description="Pressing Enter during IME composition can duplicate characters."
       >
         <LabInputValueModes />
       </LabSection>
       <LabSection
         id="form"
         title="React Hook Form + Zod"
-        description="빈 폼을 저장하면 첫 번째 오류 항목으로 이동합니다."
+        description="Submit an empty form to focus the first invalid field."
       >
         <LabInputForm />
       </LabSection>

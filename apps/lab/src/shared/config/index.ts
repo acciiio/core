@@ -9,49 +9,53 @@ interface LabGroup {
 export const LAB_GROUPS = [
   {
     id: "input",
-    title: "텍스트와 숫자",
+    title: "Text and numbers",
     items: [
-      { title: "Input", description: "한 줄 입력과 비밀번호", to: "/lab/input" },
-      { title: "Textarea", description: "여러 줄 입력과 글자 수", to: "/lab/textarea" },
-      { title: "Number", description: "금액과 수량 입력", to: "/lab/number" },
+      { title: "Input", description: "Single-line text and passwords", to: "/lab/input" },
+      { title: "Textarea", description: "Multiline text and character count", to: "/lab/textarea" },
+      { title: "Number", description: "Amounts and quantities", to: "/lab/number" },
     ],
   },
   {
     id: "list",
-    title: "목록 선택",
+    title: "Lists",
     items: [
-      { title: "Select", description: "목록에서 하나 선택", to: "/lab/select" },
-      { title: "Autocomplete", description: "검색과 다중 선택", to: "/lab/autocomplete" },
+      { title: "Select", description: "Choose one item", to: "/lab/select" },
+      {
+        title: "Autocomplete",
+        description: "Search and multiple selection",
+        to: "/lab/autocomplete",
+      },
     ],
   },
   {
     id: "controls",
-    title: "선택과 설정",
+    title: "Choices and settings",
     items: [
-      { title: "Checkbox", description: "약관 동의와 전체 선택", to: "/lab/checkbox" },
+      { title: "Checkbox", description: "Accept terms and select all", to: "/lab/checkbox" },
       {
         title: "Radio Group",
-        description: "한눈에 비교하고 하나 선택",
+        description: "Compare and choose one",
         to: "/lab/radio-group",
       },
-      { title: "Switch", description: "설정 켜기·끄기", to: "/lab/switch" },
+      { title: "Switch", description: "Toggle settings", to: "/lab/switch" },
     ],
   },
   {
     id: "datetime",
-    title: "날짜와 시간",
+    title: "Dates and times",
     items: [
-      { title: "Date", description: "날짜와 기간 선택", to: "/lab/date" },
-      { title: "Time", description: "시각과 시간 범위 설정", to: "/lab/time" },
+      { title: "Date", description: "Dates and date ranges", to: "/lab/date" },
+      { title: "Time", description: "Times and time ranges", to: "/lab/time" },
     ],
   },
   {
     id: "actions",
-    title: "버튼과 알림",
+    title: "Buttons and notifications",
     items: [
-      { title: "Button", description: "버튼 종류와 크기", to: "/lab/button" },
-      { title: "Toast", description: "알림 위치와 표시 시간", to: "/lab/toast" },
-      { title: "Modal", description: "확인 창과 주문 편집", to: "/lab/modal" },
+      { title: "Button", description: "Button variants and sizes", to: "/lab/button" },
+      { title: "Toast", description: "Notification position and duration", to: "/lab/toast" },
+      { title: "Modal", description: "Confirmations and order editing", to: "/lab/modal" },
     ],
   },
 ] as const satisfies LabGroup[];

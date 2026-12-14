@@ -21,13 +21,17 @@ import {
 } from "../model/lab-input-form-schema";
 
 export const LabInputForm = () => {
-  const [submitted, setSubmitted] = useState<LabInputFormValues | null>(null);
+  const [submitted, setSubmitted] = useState<Omit<LabInputFormValues, "password"> | null>(null);
   const form = useForm({
     resolver: zodResolver(labInputFormSchema),
     defaultValues: { name: "", email: "", password: "", memo: "" },
   });
 
-  const handleSave = (values: LabInputFormValues) => setSubmitted(values);
+  // Never keep or display the password once it has been submitted.
+  const handleSave = ({ password: _password, ...values }: LabInputFormValues) => {
+    setSubmitted(values);
+    form.resetField("password");
+  };
 
   const handleReset = () => {
     form.reset();
@@ -44,7 +48,7 @@ export const LabInputForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  이름
+                  Name
                 </FieldLabel>
                 <InputGroup>
                   <InputGroupInput
@@ -69,7 +73,7 @@ export const LabInputForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  이메일
+                  Email
                 </FieldLabel>
                 <Input
                   {...field}
@@ -89,7 +93,7 @@ export const LabInputForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  비밀번호
+                  Password
                 </FieldLabel>
                 <PasswordInput
                   {...field}
@@ -107,14 +111,14 @@ export const LabInputForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>메모</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Notes</FieldLabel>
                 <InputGroup>
                   <InputGroupInput {...field} id={field.name} aria-invalid={fieldState.invalid} />
                   {field.value && (
                     <InputGroupAddon align="inline-end">
                       <InputGroupButton
                         size="icon-xs"
-                        aria-label="지우기"
+                        aria-label="Clear"
                         onClick={() => field.onChange("")}
                       >
                         <XIcon />
@@ -122,23 +126,25 @@ export const LabInputForm = () => {
                     </InputGroupAddon>
                   )}
                 </InputGroup>
-                <FieldDescription>앞뒤 공백은 저장되지 않습니다.</FieldDescription>
+                <FieldDescription>
+                  Leading and trailing spaces are trimmed on save.
+                </FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

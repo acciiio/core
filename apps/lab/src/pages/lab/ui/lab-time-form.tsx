@@ -37,7 +37,7 @@ export const LabTimeForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  출발 시각
+                  Departure time
                 </FieldLabel>
                 <TimeInput
                   {...field}
@@ -54,9 +54,9 @@ export const LabTimeForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>도착 예정</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Estimated arrival</FieldLabel>
                 <TimeInput {...field} id={field.name} aria-invalid={fieldState.invalid} />
-                <FieldDescription>비워 두면 빈 문자열로 제출됩니다.</FieldDescription>
+                <FieldDescription>An empty field submits an empty string.</FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
@@ -70,7 +70,7 @@ export const LabTimeForm = () => {
               return (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name} required>
-                    근무 시간
+                    Work hours
                   </FieldLabel>
                   <TimeRangeInput
                     {...field}
@@ -80,8 +80,8 @@ export const LabTimeForm = () => {
                   />
                   <FieldDescription>
                     {isOvernight
-                      ? `${from} ~ 다음 날 ${to} (야간 근무)`
-                      : "종료 시각이 더 이르면 다음 날로 계산합니다."}
+                      ? `${from} to ${to} the next day (night shift)`
+                      : "An earlier end time falls on the next day."}
                   </FieldDescription>
                   <FieldError errors={[fieldState.error]} />
                 </Field>
@@ -94,7 +94,7 @@ export const LabTimeForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  상차 가능 시간
+                  Loading window
                 </FieldLabel>
                 <TimeRangeInput
                   {...field}
@@ -102,23 +102,23 @@ export const LabTimeForm = () => {
                   aria-invalid={fieldState.invalid}
                   aria-required
                 />
-                <FieldDescription>상차는 같은 날에 끝나야 합니다.</FieldDescription>
+                <FieldDescription>Loading must finish on the same day.</FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

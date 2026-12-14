@@ -4,9 +4,9 @@ import { openModal } from "@acciiio/ui/modal";
 import { toast } from "@acciiio/ui/sonner";
 import { TruckIcon } from "lucide-react";
 
-type Vehicle = "1톤" | "5톤" | "11톤";
+type Vehicle = "1-ton" | "5-ton" | "11-ton";
 
-const VEHICLES: Vehicle[] = ["1톤", "5톤", "11톤"];
+const VEHICLES: Vehicle[] = ["1-ton", "5-ton", "11-ton"];
 
 export const LabModalCustom = () => {
   const handleOpen = async () => {
@@ -17,8 +17,8 @@ export const LabModalCustom = () => {
           <span className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
             <TruckIcon />
           </span>
-          <DialogTitle>차량 선택</DialogTitle>
-          <DialogDescription>차량을 선택하면 창이 닫힙니다.</DialogDescription>
+          <DialogTitle>Select a vehicle</DialogTitle>
+          <DialogDescription>The dialog closes when you select a vehicle.</DialogDescription>
         </div>
         <div className="grid grid-cols-3 gap-2">
           {VEHICLES.map((item) => (
@@ -30,14 +30,14 @@ export const LabModalCustom = () => {
       </DialogContent>
     ));
     if (vehicle) {
-      toast.success(`${vehicle} 차량을 골랐습니다`);
+      toast.success(`Selected the ${vehicle} truck`);
     }
   };
 
   return (
     <div>
       <Button variant="outline" onClick={handleOpen}>
-        차량 선택
+        Select a vehicle
       </Button>
     </div>
   );

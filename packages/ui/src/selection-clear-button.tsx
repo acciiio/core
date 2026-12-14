@@ -21,7 +21,7 @@ export const SelectionClearButton = ({ onClick }: SelectionClearButtonProps) => 
       variant="ghost"
       size="icon-xs"
       tabIndex={-1}
-      aria-label="선택 지우기"
+      aria-label="Clear selection"
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
       className="absolute top-1/2 right-1 hidden -translate-y-1/2 text-muted-foreground group-focus-within/selection:flex group-hover/selection:flex pointer-coarse:flex"

@@ -7,25 +7,25 @@ export const LabRadioStates = () => {
   return (
     <div className="grid gap-8 @xl/examples:grid-cols-2 @4xl/examples:grid-cols-3">
       <FieldSet>
-        <FieldLegend variant="label">기본값 있음</FieldLegend>
+        <FieldLegend variant="label">With a default value</FieldLegend>
         <RadioGroup options={PERIOD_OPTIONS} defaultValue="week" />
-        <FieldDescription>같은 항목을 다시 눌러도 선택은 유지됩니다.</FieldDescription>
+        <FieldDescription>Clicking the selected item keeps it selected.</FieldDescription>
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">미선택</FieldLegend>
+        <FieldLegend variant="label">No selection</FieldLegend>
         <RadioGroup options={PERIOD_OPTIONS} />
       </FieldSet>
       <FieldSet>
-        <FieldLegend variant="label">선택 불가 항목</FieldLegend>
+        <FieldLegend variant="label">Disabled option</FieldLegend>
         <RadioGroup options={PAYMENT_OPTIONS} defaultValue="prepaid" />
       </FieldSet>
       <FieldSet data-invalid>
-        <FieldLegend variant="label">오류</FieldLegend>
+        <FieldLegend variant="label">Error</FieldLegend>
         <RadioGroup options={PAYMENT_OPTIONS} aria-invalid />
-        <FieldError>결제 방식을 선택하세요.</FieldError>
+        <FieldError>Select a payment method.</FieldError>
       </FieldSet>
       <FieldSet data-disabled>
-        <FieldLegend variant="label">비활성화</FieldLegend>
+        <FieldLegend variant="label">Disabled</FieldLegend>
         <RadioGroup options={PERIOD_OPTIONS} defaultValue="day" disabled />
       </FieldSet>
     </div>

@@ -5,7 +5,7 @@ import { useControllableValue } from "../src/use-controllable-value.js";
 import { useIsMobile } from "../src/use-mobile.js";
 import { useSingleSelection } from "../src/use-single-selection.js";
 
-it("keeps uncontrolled changes across rerenders and uses the latest callback", () => {
+it("Accio! keeps uncontrolled changes across rerenders and uses the latest callback", () => {
   const change = vi.fn();
   const { result, rerender } = renderHook(
     ({ initial, notify }) => useControllableValue<number>(undefined, initial, notify),
@@ -21,7 +21,7 @@ it("keeps uncontrolled changes across rerenders and uses the latest callback", (
   expect(next).toHaveBeenCalledExactlyOnceWith(0);
   expect(change).toHaveBeenCalledTimes(1);
 });
-it("treats null and zero as controlled values and waits for the parent", () => {
+it("Accio! treats null and zero as controlled values and waits for the parent", () => {
   const change = vi.fn();
   const { result, rerender } = renderHook(
     (value: number | null) => useControllableValue(value, 42, change),
@@ -35,7 +35,7 @@ it("treats null and zero as controlled values and waits for the parent", () => {
   expect(result.current[0]).toBe(0);
 });
 
-it("switches at 768px and removes the media listener on unmount", () => {
+it("Accio! switches at 768px and removes the media listener on unmount", () => {
   const media = new EventTarget();
   const remove = vi.spyOn(media, "removeEventListener");
   const match = vi.fn(() => media);
@@ -54,7 +54,7 @@ it("switches at 768px and removes the media listener on unmount", () => {
 });
 
 const OPTIONS = [{ value: "a" }, { value: "b" }];
-it("resolves a selection when its options arrive or change", () => {
+it("Accio! resolves a selection when its options arrive or change", () => {
   const { result, rerender } = renderHook(
     (options: typeof OPTIONS) => useSingleSelection({ options, defaultValue: "b" }),
     { initialProps: [] as typeof OPTIONS },
@@ -87,7 +87,7 @@ const Selection = ({ disabled = false, onChange, onKeyDown }: SelectionProps) =>
   );
 };
 
-it.each(["Delete", "Backspace"])("clears on %s only for an enabled selection", (key) => {
+it.each(["Delete", "Backspace"])("Accio! clears on %s only for an enabled selection", (key) => {
   const onChange = vi.fn();
   const onKeyDown = vi.fn();
   const { rerender } = render(<Selection onChange={onChange} onKeyDown={onKeyDown} disabled />);

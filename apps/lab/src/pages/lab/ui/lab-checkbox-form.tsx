@@ -44,7 +44,7 @@ export const LabCheckboxForm = () => {
             render={({ field, fieldState }) => (
               <FieldSet data-invalid={fieldState.invalid}>
                 <FieldLegend variant="label">
-                  알림 수단 <span className="text-destructive">*</span>
+                  Notification methods <span className="text-destructive">*</span>
                 </FieldLegend>
                 <CheckboxGroup
                   {...field}
@@ -60,7 +60,7 @@ export const LabCheckboxForm = () => {
             control={form.control}
             render={({ field }) => (
               <FieldSet>
-                <FieldLegend variant="label">취급 품목 (선택)</FieldLegend>
+                <FieldLegend variant="label">Cargo types (optional)</FieldLegend>
                 <CheckboxGroup
                   {...field}
                   options={CARGO_OPTIONS}
@@ -83,7 +83,7 @@ export const LabCheckboxForm = () => {
                   onCheckedChange={field.onChange}
                   onBlur={field.onBlur}
                 />
-                <FieldLabel htmlFor={field.name}>이 설정을 기본값으로 저장</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Save these settings as defaults</FieldLabel>
               </Field>
             )}
           />
@@ -103,7 +103,7 @@ export const LabCheckboxForm = () => {
                 />
                 <FieldContent>
                   <FieldLabel htmlFor={field.name} required>
-                    운송 약관에 동의합니다
+                    I agree to the shipping terms
                   </FieldLabel>
                   <FieldError errors={[fieldState.error]} />
                 </FieldContent>
@@ -112,16 +112,16 @@ export const LabCheckboxForm = () => {
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

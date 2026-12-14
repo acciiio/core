@@ -9,24 +9,27 @@ import { LabTextareaStates } from "./lab-textarea-states";
 
 export const LabTextareaPage = () => {
   return (
-    <LabPageLayout title="Textarea" description="메모나 사유처럼 긴 내용을 여러 줄로 입력합니다.">
-      <LabSection id="states" title="기본 상태">
+    <LabPageLayout
+      title="Textarea"
+      description="Enter longer text such as notes or explanations across multiple lines."
+    >
+      <LabSection id="states" title="Basic states">
         <LabTextareaStates />
       </LabSection>
-      <LabSection id="sizing" title="높이">
+      <LabSection id="sizing" title="Height">
         <LabTextareaSizing />
       </LabSection>
       <LabSection
         id="adornments"
-        title="글자 수와 도구 모음"
-        description="두 입력칸은 같은 메모를 공유합니다."
+        title="Character count and toolbar"
+        description="Both fields share the same notes."
       >
         <LabTextareaAdornments />
       </LabSection>
       <LabSection
         id="form"
         title="React Hook Form + Zod"
-        description="취소 사유는 10자 이상 입력하세요."
+        description="Enter at least 10 characters for the cancellation reason."
       >
         <LabTextareaForm />
       </LabSection>

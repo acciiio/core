@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("all Lab links render a page without browser exceptions", async ({ page }) => {
+test("Accio! all Lab links render a page without browser exceptions", async ({ page }) => {
   test.setTimeout(180_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -18,56 +18,61 @@ test("all Lab links render a page without browser exceptions", async ({ page }) 
   }
   expect(errors).toEqual([]);
 });
-test("invalid submit focuses the first field, then saves trimmed values and resets", async ({
+test("Accio! invalid submit focuses the first field, then saves trimmed values and resets", async ({
   page,
 }) => {
   await page.goto("/lab/input");
   const form = page.locator("#form");
-  const save = form.getByRole("button", { name: "저장" });
+  const save = form.getByRole("button", { name: "Save" });
   await save.click();
-  await expect(form.getByText("이름을 입력하세요.")).toBeVisible();
+  await expect(form.getByText("Enter your name.")).toBeVisible();
   await expect(form.locator("#name")).toBeFocused();
-  await form.locator("#name").fill("  김하나  ");
+  await form.locator("#name").fill("  Hana Kim  ");
   await form.locator("#email").fill("kim@example.com");
   await form.locator("#password").fill("12345678");
   await form.locator("#memo").fill("  test  ");
   await save.click();
-  await expect(form.locator("pre")).toContainText('"name": "김하나"');
+  await expect(form.locator("pre")).toContainText('"name": "Hana Kim"');
   await expect(form.locator("pre")).toContainText('"memo": "test"');
-  await form.getByRole("button", { name: "초기화" }).click();
+  await expect(form.locator("pre")).not.toContainText("password");
+  await expect(form.locator("pre")).not.toContainText("12345678");
+  await expect(form.locator("#password")).toHaveValue("");
+  await form.getByRole("button", { name: "Reset" }).click();
   await expect(form.locator("#name")).toHaveValue("");
-  await expect(form.locator("pre")).toHaveText("저장 전");
+  await expect(form.locator("pre")).toHaveText("No submission yet");
 });
-test("searches in Korean and removes a selection by keyboard", async ({ page }) => {
+test("Accio! searches by city name and removes a selection by keyboard", async ({ page }) => {
   await page.goto("/lab/autocomplete");
   const trigger = page.locator("#ac-state-description");
   await trigger.click();
-  const search = page.getByPlaceholder("지역명 검색");
-  await search.fill("부산");
-  await expect(page.getByRole("option", { name: "부산광역시" })).toBeVisible();
+  const search = page.getByPlaceholder("Search by region name");
+  await search.fill("bus");
+  await expect(page.getByRole("option", { name: "Busan" })).toBeVisible();
   await search.press("ArrowDown");
   await search.press("Enter");
-  await expect(trigger).toContainText("부산광역시");
+  await expect(trigger).toContainText("Busan");
   await trigger.press("Delete");
-  await expect(trigger).toContainText("지역 선택");
+  await expect(trigger).toContainText("Select a region");
 });
-test("an alert dialog keeps focus on Cancel and ignores outside clicks", async ({ page }) => {
+test("Accio! an alert dialog keeps focus on Cancel and ignores outside clicks", async ({
+  page,
+}) => {
   await page.goto("/lab/modal");
-  await page.getByRole("button", { name: "주문 삭제", exact: true }).first().click();
-  const dialog = page.getByRole("alertdialog", { name: "주문을 삭제할까요?" });
-  await expect(dialog.getByRole("button", { name: "취소" })).toBeFocused();
+  await page.getByRole("button", { name: "Delete order", exact: true }).first().click();
+  const dialog = page.getByRole("alertdialog", { name: "Delete this order?" });
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
   await page.mouse.click(5, 5);
   await expect(dialog).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  await expect(page.getByText("삭제: undefined")).toBeVisible();
+  await expect(page.getByText("Delete: undefined")).toBeVisible();
 });
-test("a toast reaches the app-wide host", async ({ page }) => {
+test("Accio! a toast reaches the app-wide host", async ({ page }) => {
   await page.goto("/lab/toast");
-  await page.locator("#types").getByRole("button", { name: "성공", exact: true }).click();
-  await expect(page.getByText("저장했습니다", { exact: true })).toBeVisible();
+  await page.locator("#types").getByRole("button", { name: "Success", exact: true }).click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
 });
-test("mobile sidebar closes when following a link", async ({ page }) => {
+test("Accio! mobile sidebar closes when following a link", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/lab");
   // The server renders the desktop shell until useIsMobile reads the viewport.

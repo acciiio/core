@@ -16,7 +16,7 @@ export const PasswordInput = ({ className, disabled, ...props }: PasswordInputPr
       <InputGroupAddon align="inline-end">
         <InputGroupButton
           size="icon-xs"
-          aria-label={isVisible ? "비밀번호 숨기기" : "비밀번호 보기"}
+          aria-label={isVisible ? "Hide password" : "Show password"}
           disabled={disabled}
           onClick={() => setIsVisible((prev) => !prev)}
         >

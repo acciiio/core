@@ -7,7 +7,7 @@ import { wait } from "../lib/wait";
 
 const failSettlement = async () => {
   await wait(1200);
-  toast.error("정산하지 못했습니다", { description: "잠시 후 다시 시도하세요." });
+  toast.error("Settlement failed", { description: "Try again in a moment." });
   throw new Error("settle failed");
 };
 
@@ -19,12 +19,12 @@ export const LabModalBasics = () => {
   const handleAlert = async () => {
     await openModal(() => (
       <ModalLayout
-        title="배차가 확정됐습니다"
-        description="기사에게 알림을 보냈습니다."
-        footer={<ModalButton data-autofocus>확인</ModalButton>}
+        title="Dispatch confirmed"
+        description="The driver has been notified."
+        footer={<ModalButton data-autofocus>OK</ModalButton>}
       />
     ));
-    show("알림", "닫힘");
+    show("Notifications", "Closed");
   };
 
   // A question: alertdialog (outside clicks do not close it), focus on Cancel.
@@ -32,16 +32,16 @@ export const LabModalBasics = () => {
     const isConfirmed = await openModal<boolean>(
       () => (
         <ModalLayout
-          title={isDestructive ? "주문을 삭제할까요?" : "배차를 확정할까요?"}
-          description={isDestructive ? "삭제하면 되돌릴 수 없습니다." : undefined}
+          title={isDestructive ? "Delete this order?" : "Confirm dispatch?"}
+          description={isDestructive ? "This action cannot be undone." : undefined}
           showCloseButton={false}
           footer={
             <>
               <ModalButton variant="outline" data-autofocus>
-                취소
+                Cancel
               </ModalButton>
               <ModalButton variant={isDestructive ? "destructive" : "default"} value>
-                {isDestructive ? "삭제" : "확정"}
+                {isDestructive ? "Delete" : "Confirm"}
               </ModalButton>
             </>
           }
@@ -49,27 +49,27 @@ export const LabModalBasics = () => {
       ),
       { role: "alertdialog" },
     );
-    show(isDestructive ? "삭제" : "확정", isConfirmed);
+    show(isDestructive ? "Delete" : "Confirm", isConfirmed);
   };
 
   const handlePending = async (shouldFail: boolean) => {
     const isSettled = await openModal<boolean>(
       () => (
         <ModalLayout
-          title="운임을 정산할까요?"
+          title="Settle the freight charge?"
           description={
             shouldFail
-              ? "정산에 실패하면 창이 닫히지 않습니다."
-              : "정산 중에는 창을 닫을 수 없습니다."
+              ? "The dialog stays open if settlement fails."
+              : "You cannot close the dialog during settlement."
           }
           showCloseButton={false}
           footer={
             <>
               <ModalButton variant="outline" data-autofocus>
-                취소
+                Cancel
               </ModalButton>
               <ModalButton value onClick={shouldFail ? failSettlement : () => wait(1200)}>
-                정산
+                Settle
               </ModalButton>
             </>
           }
@@ -77,48 +77,48 @@ export const LabModalBasics = () => {
       ),
       { role: "alertdialog" },
     );
-    show("정산", isSettled);
+    show("Settle", isSettled);
   };
 
   const handleStretch = async () => {
     const isAccepted = await openModal<boolean>(() => (
       <ModalLayout
-        title="배차 요청이 왔습니다"
-        description="서울 → 부산 · 5톤 윙바디"
+        title="New dispatch request"
+        description="Seoul → Busan · 5-ton wing van"
         position="bottom-center"
         showCloseButton={false}
         // 5:5, edge to edge: plain Tailwind on the footer.
         classNames={{ footer: "*:flex-1" }}
         footer={
           <>
-            <ModalButton variant="outline">거절</ModalButton>
+            <ModalButton variant="outline">Decline</ModalButton>
             <ModalButton value data-autofocus>
-              수락
+              Accept
             </ModalButton>
           </>
         }
       />
     ));
-    show("배차 요청", isAccepted);
+    show("Request dispatch", isAccepted);
   };
 
   const handleThreeButtons = async () => {
     const choice = await openModal<"save" | "discard">(
       () => (
         <ModalLayout
-          title="변경 내용을 저장할까요?"
+          title="Save changes?"
           showCloseButton={false}
           classNames={{ footer: "sm:*:first:mr-auto" }}
           footer={
             <>
               <ModalButton variant="ghost" value="discard">
-                저장 안 함
+                Don't save
               </ModalButton>
               <ModalButton variant="outline" data-autofocus>
-                취소
+                Cancel
               </ModalButton>
               <ModalButton value="save" onClick={() => wait(800)}>
-                저장
+                Save
               </ModalButton>
             </>
           }
@@ -126,36 +126,36 @@ export const LabModalBasics = () => {
       ),
       { role: "alertdialog" },
     );
-    show("저장 여부", choice ?? "취소");
+    show("Save changes", choice ?? "Cancel");
   };
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" onClick={handleAlert}>
-          배차 알림
+          Dispatch notification
         </Button>
         <Button variant="outline" onClick={() => handleQuestion(false)}>
-          배차 확정
+          Confirm dispatch
         </Button>
         <Button variant="outline" onClick={() => handleQuestion(true)}>
-          주문 삭제
+          Delete order
         </Button>
         <Button variant="outline" onClick={() => handlePending(false)}>
-          정산 성공
+          Successful settlement
         </Button>
         <Button variant="outline" onClick={() => handlePending(true)}>
-          정산 실패
+          Failed settlement
         </Button>
         <Button variant="outline" onClick={handleStretch}>
-          배차 수락·거절
+          Accept or decline dispatch
         </Button>
         <Button variant="outline" onClick={handleThreeButtons}>
-          저장 여부 확인
+          Confirm whether to save
         </Button>
       </div>
       <p className="text-sm text-muted-foreground">
-        결과: <span className="font-medium text-foreground">{result}</span>
+        Result <span className="font-medium text-foreground">{result}</span>
       </p>
     </div>
   );

@@ -6,11 +6,15 @@ export const labInputFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "이름을 입력하세요.")
-    .max(NAME_MAX_LENGTH, `${NAME_MAX_LENGTH}자 이하로 입력하세요.`),
-  email: z.string().trim().min(1, "이메일을 입력하세요.").pipe(z.email("이메일 형식이 아닙니다.")),
-  password: z.string().min(8, "8자 이상 입력하세요."),
-  memo: z.string().trim().max(50, "50자 이하로 입력하세요."),
+    .min(1, "Enter your name.")
+    .max(NAME_MAX_LENGTH, `Use up to ${NAME_MAX_LENGTH} characters.`),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Enter your email address.")
+    .pipe(z.email("Enter a valid email address.")),
+  password: z.string().min(8, "Enter at least 8 characters."),
+  memo: z.string().trim().max(50, "Use up to 50 characters."),
 });
 
 export type LabInputFormValues = z.output<typeof labInputFormSchema>;

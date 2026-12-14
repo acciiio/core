@@ -17,14 +17,14 @@ export const LabTextareaAdornments = () => {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <Field>
-        <FieldLabel htmlFor="ta-adorn-count">글자 수</FieldLabel>
+        <FieldLabel htmlFor="ta-adorn-count">Character count</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="ta-adorn-count"
             value={memo}
             maxLength={MEMO_MAX_LENGTH}
             onChange={(event) => setMemo(event.target.value)}
-            placeholder="메모"
+            placeholder="Notes"
           />
           <InputGroupAddon align="block-end">
             <InputGroupText className="ml-auto">
@@ -34,16 +34,16 @@ export const LabTextareaAdornments = () => {
         </InputGroup>
       </Field>
       <Field>
-        <FieldLabel htmlFor="ta-adorn-toolbar">하단 도구 모음</FieldLabel>
+        <FieldLabel htmlFor="ta-adorn-toolbar">Bottom toolbar</FieldLabel>
         <InputGroup>
           <InputGroupTextarea
             id="ta-adorn-toolbar"
             value={memo}
             onChange={(event) => setMemo(event.target.value)}
-            placeholder="메모를 입력하세요"
+            placeholder="Enter notes"
           />
           <InputGroupAddon align="block-end" className="border-t">
-            <InputGroupText>{memo.split("\n").filter(Boolean).length}줄</InputGroupText>
+            <InputGroupText>{memo.split("\n").filter(Boolean).length} lines</InputGroupText>
             <InputGroupButton
               size="xs"
               className="ml-auto"
@@ -51,7 +51,7 @@ export const LabTextareaAdornments = () => {
               onClick={() => setMemo("")}
             >
               <EraserIcon />
-              지우기
+              Clear
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

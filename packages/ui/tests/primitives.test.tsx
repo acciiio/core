@@ -38,14 +38,14 @@ const Tags = () => {
     </Combobox>
   );
 };
-it("removes a chip without removing its non-removable neighbor", async () => {
+it("Accio! removes a chip without removing its non-removable neighbor", async () => {
   render(<Tags />);
   expect(screen.getByLabelText("Tag")).toBeTruthy();
   await userEvent.click(within(screen.getByText("Blue")).getByRole("button"));
   expect(screen.queryByText("Blue")).toBeNull();
   expect(within(screen.getByText("Green")).queryByRole("button")).toBeNull();
 });
-it("clears a combobox by its explicit clear control", async () => {
+it("Accio! clears a combobox by its explicit clear control", async () => {
   const onChange = vi.fn();
   render(
     <Combobox defaultValue="Blue" onValueChange={onChange}>
@@ -56,7 +56,7 @@ it("clears a combobox by its explicit clear control", async () => {
   expect(onChange).toHaveBeenCalledExactlyOnceWith(null, expect.anything());
   expect(screen.getByRole<HTMLInputElement>("combobox").value).toBe("");
 });
-it("does not redirect clicks on nested buttons to the input", async () => {
+it("Accio! does not redirect clicks on nested buttons to the input", async () => {
   const user = userEvent.setup();
   render(
     <InputGroup>
@@ -72,7 +72,7 @@ it("does not redirect clicks on nested buttons to the input", async () => {
   await user.click(screen.getByText("Action"));
   expect(document.activeElement).not.toBe(input);
 });
-it("renders numbered calendar weeks and disables dates outside the selection window", () => {
+it("Accio! renders numbered calendar weeks and disables dates outside the selection window", () => {
   render(
     <Calendar
       mode="single"

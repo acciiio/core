@@ -9,7 +9,7 @@ it.each([
   ["date", DateInput, "20240229", "2024-02-29", "20230229"],
   ["time", TimeInput, "930", "09:30", "24:99"],
 ] as const)(
-  "%s submits a canonical value before blur without losing invalid text",
+  "Accio! %s submits a canonical value before blur without losing invalid text",
   async (_, Input, typed, normalized, invalid) => {
     const onChange = vi.fn();
     const onBlur = vi.fn();
@@ -43,7 +43,7 @@ const Form = ({ value, disabled = false }: { value: string; disabled?: boolean }
   </form>
 );
 
-it("syncs external resets and omits disabled values", () => {
+it("Accio! syncs external resets and omits disabled values", () => {
   const { rerender } = render(<Form value="2025-01-01" />);
   const form = screen.getByRole<HTMLFormElement>("form");
   expect(screen.getByRole<HTMLButtonElement>("button").disabled).toBe(true);
@@ -55,7 +55,7 @@ it("syncs external resets and omits disabled values", () => {
 it.each([
   ["date", DateRangeInput, "20260301", "20260303", ["2026-03-01", "2026-03-03"]],
   ["overnight time", TimeRangeInput, "2200", "600", ["22:00", "06:00"]],
-] as const)("submits both %s endpoints in order", (_, Input, from, to, values) => {
+] as const)("Accio! submits both %s endpoints in order", (_, Input, from, to, values) => {
   render(
     <form aria-label="range">
       <Input name="window" aria-invalid />
@@ -67,13 +67,13 @@ it.each([
   fireEvent.change(boxes[1], { target: { value: to } });
   expect(new FormData(screen.getByRole<HTMLFormElement>("form")).getAll("window")).toEqual(values);
 });
-it("keeps off-step minutes when selecting hours, wraps focus and closes on minutes", async () => {
+it("Accio! keeps off-step minutes when selecting hours, wraps focus and closes on minutes", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(<TimeInput defaultValue="23:07" step={15} onChange={onChange} />);
-  await user.click(screen.getByLabelText("시간 선택 열기"));
-  const hour = within(await screen.findByRole("group", { name: "시" }));
-  const minute = within(screen.getByRole("group", { name: "분" }));
+  await user.click(screen.getByLabelText("Open time picker"));
+  const hour = within(await screen.findByRole("group", { name: "Hour" }));
+  const minute = within(screen.getByRole("group", { name: "Minute" }));
   await waitFor(() => expect(document.activeElement).toBe(hour.getByText("23")));
   expect(fireEvent.keyDown(hour.getByText("23"), { key: "Tab" })).toBe(true);
   await user.keyboard("{ArrowDown}");
@@ -85,42 +85,42 @@ it("keeps off-step minutes when selecting hours, wraps focus and closes on minut
   expect(minute.getAllByRole("button")).toHaveLength(4);
   await user.click(minute.getByText("30"));
   expect(onChange).toHaveBeenLastCalledWith("08:30");
-  await waitFor(() => expect(screen.queryByRole("group", { name: "분" })).toBeNull());
+  await waitFor(() => expect(screen.queryByRole("group", { name: "Minute" })).toBeNull());
 });
-it("opens the time range picker for the requested endpoint", async () => {
+it("Accio! opens the time range picker for the requested endpoint", async () => {
   const user = userEvent.setup();
   render(<TimeRangeInput />);
   for (const [name, hour] of [
-    ["시작", "21"],
-    ["종료", "04"],
+    ["start", "21"],
+    ["end", "04"],
   ]) {
-    await user.click(screen.getByLabelText(`${name} 시간 선택 열기`));
-    await user.click(within(await screen.findByRole("group", { name: "시" })).getByText(hour));
-    await user.click(within(screen.getByRole("group", { name: "분" })).getByText("30"));
-    await waitFor(() => expect(screen.queryByRole("group", { name: "분" })).toBeNull());
+    await user.click(screen.getByLabelText(`Open ${name} time picker`));
+    await user.click(within(await screen.findByRole("group", { name: "Hour" })).getByText(hour));
+    await user.click(within(screen.getByRole("group", { name: "Minute" })).getByText("30"));
+    await waitFor(() => expect(screen.queryByRole("group", { name: "Minute" })).toBeNull());
   }
   expect(screen.getAllByRole<HTMLInputElement>("textbox").map((box) => box.value)).toEqual([
     "21:30",
     "04:30",
   ]);
 });
-it("changes the selected calendar day", async () => {
+it("Accio! changes the selected calendar day", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(<DateInput defaultValue="2024-02-12" onChange={onChange} />);
-  await user.click(screen.getByLabelText("달력 열기"));
+  await user.click(screen.getByLabelText("Open calendar"));
   const grid = await screen.findByRole("grid");
   await user.click(within(grid).getByText("15"));
   expect(onChange).toHaveBeenCalledExactlyOnceWith("2024-02-15");
 });
-it("discards an unfinished calendar range and commits only a completed pair", async () => {
+it("Accio! discards an unfinished calendar range and commits only a completed pair", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(
     <DateRangeInput defaultValue={{ from: "2024-02-10", to: "2024-02-11" }} onChange={onChange} />,
   );
   const open = async () => {
-    await user.click(screen.getByLabelText("달력 열기"));
+    await user.click(screen.getByLabelText("Open calendar"));
     return within((await screen.findAllByRole("grid"))[0]);
   };
   const grid = await open();

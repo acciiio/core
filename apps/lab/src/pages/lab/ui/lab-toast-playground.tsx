@@ -29,12 +29,12 @@ type BooleanSetting = {
 }[keyof ToastPlaygroundSettings];
 
 const SWITCHES: { key: BooleanSetting; label: string }[] = [
-  { key: "closeButton", label: "닫기 아이콘" },
-  { key: "richColors", label: "종류별 배경색" },
-  { key: "invert", label: "색 반전" },
-  { key: "dismissible", label: "스와이프로 닫기" },
-  { key: "hasAction", label: "실행 취소 버튼" },
-  { key: "hasCancel", label: "닫기 버튼" },
+  { key: "closeButton", label: "Close icon" },
+  { key: "richColors", label: "Color by type" },
+  { key: "invert", label: "Invert colors" },
+  { key: "dismissible", label: "Swipe to dismiss" },
+  { key: "hasAction", label: "Undo button" },
+  { key: "hasCancel", label: "Close button" },
 ];
 
 export const LabToastPlayground = () => {
@@ -56,11 +56,11 @@ export const LabToastPlayground = () => {
       dismissible: settings.dismissible,
       action: settings.hasAction
         ? {
-            label: "실행 취소",
-            onClick: () => toast("실행을 취소했습니다", { toasterId: LAB_TOASTER_ID }),
+            label: "Undo",
+            onClick: () => toast("Action undone", { toasterId: LAB_TOASTER_ID }),
           }
         : undefined,
-      cancel: settings.hasCancel ? { label: "닫기", onClick: () => {} } : undefined,
+      cancel: settings.hasCancel ? { label: "Close", onClick: () => {} } : undefined,
       classNames: TOAST_STYLE_CLASSNAMES[settings.stylePreset],
     };
     if (settings.type === "default") {
@@ -74,10 +74,10 @@ export const LabToastPlayground = () => {
     <div className="grid grid-cols-1 gap-8 @5xl/examples:grid-cols-2">
       <div className="flex flex-col gap-6">
         <FieldSet>
-          <FieldLegend variant="label">공통 설정</FieldLegend>
+          <FieldLegend variant="label">Shared settings</FieldLegend>
           <div className="grid gap-4 @lg/examples:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="toast-position">위치</FieldLabel>
+              <FieldLabel htmlFor="toast-position">Position</FieldLabel>
               <Select
                 id="toast-position"
                 options={TOAST_POSITION_OPTIONS}
@@ -91,41 +91,41 @@ export const LabToastPlayground = () => {
                 checked={settings.expand}
                 onCheckedChange={(checked) => update("expand", checked)}
               />
-              <FieldLabel htmlFor="toast-expand">항상 펼치기</FieldLabel>
+              <FieldLabel htmlFor="toast-expand">Always expanded</FieldLabel>
             </Field>
             <Field>
-              <FieldLabel htmlFor="toast-visible">한 번에 표시할 개수</FieldLabel>
+              <FieldLabel htmlFor="toast-visible">Visible notifications</FieldLabel>
               <NumberInput
                 id="toast-visible"
                 min={1}
                 max={10}
                 showStepper
-                placeholder="3 (기본)"
+                placeholder="3 (default)"
                 value={settings.visibleToasts}
                 onChange={(value) => update("visibleToasts", value)}
               />
-              <FieldDescription>개수를 넘으면 오래된 알림부터 숨깁니다.</FieldDescription>
+              <FieldDescription>The oldest notifications are hidden first.</FieldDescription>
             </Field>
             <Field>
-              <FieldLabel htmlFor="toast-gap">간격</FieldLabel>
+              <FieldLabel htmlFor="toast-gap">Gap</FieldLabel>
               <NumberInput
                 id="toast-gap"
                 min={0}
                 max={40}
                 suffix="px"
-                placeholder="14 (기본)"
+                placeholder="14 (default)"
                 value={settings.gap}
                 onChange={(value) => update("gap", value)}
               />
-              <FieldDescription>알림을 펼쳤을 때의 간격입니다.</FieldDescription>
+              <FieldDescription>Spacing between expanded notifications.</FieldDescription>
             </Field>
           </div>
         </FieldSet>
         <FieldSet>
-          <FieldLegend variant="label">개별 알림</FieldLegend>
+          <FieldLegend variant="label">Individual notification</FieldLegend>
           <div className="grid gap-4 @lg/examples:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="toast-type">종류</FieldLabel>
+              <FieldLabel htmlFor="toast-type">Variants</FieldLabel>
               <Select
                 id="toast-type"
                 options={TOAST_TYPE_OPTIONS}
@@ -134,7 +134,7 @@ export const LabToastPlayground = () => {
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="toast-style">스타일</FieldLabel>
+              <FieldLabel htmlFor="toast-style">Style</FieldLabel>
               <Select
                 id="toast-style"
                 options={TOAST_STYLE_OPTIONS}
@@ -145,7 +145,7 @@ export const LabToastPlayground = () => {
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="toast-title">제목</FieldLabel>
+              <FieldLabel htmlFor="toast-title">Title</FieldLabel>
               <Input
                 id="toast-title"
                 value={settings.title}
@@ -153,22 +153,22 @@ export const LabToastPlayground = () => {
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="toast-description">설명</FieldLabel>
+              <FieldLabel htmlFor="toast-description">Description</FieldLabel>
               <Input
                 id="toast-description"
-                placeholder="없음"
+                placeholder="None"
                 value={settings.description}
                 onChange={(event) => update("description", event.target.value)}
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="toast-duration">표시 시간</FieldLabel>
+              <FieldLabel htmlFor="toast-duration">Duration</FieldLabel>
               <NumberInput
                 id="toast-duration"
                 min={500}
                 step={500}
                 suffix="ms"
-                placeholder="4,000 (기본)"
+                placeholder="4,000 (default)"
                 disabled={settings.isPersistent}
                 value={settings.duration}
                 onChange={(value) => update("duration", value)}
@@ -180,7 +180,7 @@ export const LabToastPlayground = () => {
                 checked={settings.isPersistent}
                 onCheckedChange={(checked) => update("isPersistent", checked)}
               />
-              <FieldLabel htmlFor="toast-persistent">직접 닫을 때까지 표시</FieldLabel>
+              <FieldLabel htmlFor="toast-persistent">Keep open until dismissed</FieldLabel>
             </Field>
             {SWITCHES.map(({ key, label }) => (
               <Field key={key} orientation="horizontal">
@@ -197,20 +197,20 @@ export const LabToastPlayground = () => {
       </div>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
-          <Button onClick={handleShow}>미리보기</Button>
+          <Button onClick={handleShow}>Preview</Button>
           <Button variant="outline" onClick={() => toast.dismiss()}>
-            모두 닫기
+            Dismiss all
           </Button>
           <Button variant="outline" onClick={() => setSettings(DEFAULT_TOAST_PLAYGROUND_SETTINGS)}>
-            설정 초기화
+            Reset settings
           </Button>
         </div>
-        <span className="text-sm font-medium">예제 코드</span>
+        <span className="text-sm font-medium">Example code</span>
         <pre className="overflow-auto rounded-md bg-muted p-4 text-xs">
           {buildToastCode(settings)}
         </pre>
         <p className="text-xs text-muted-foreground">
-          toast()에 지정한 옵션이 Toaster의 기본 설정보다 우선합니다.
+          Options passed to toast() override the Toaster defaults.
         </p>
       </div>
       <Toaster

@@ -31,7 +31,7 @@ export const LabRadioForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <FieldSet data-invalid={fieldState.invalid}>
-                <FieldLegend variant="label">운송 방식</FieldLegend>
+                <FieldLegend variant="label">Shipping method</FieldLegend>
                 <RadioGroup
                   {...field}
                   options={SERVICE_OPTIONS}
@@ -49,7 +49,7 @@ export const LabRadioForm = () => {
             render={({ field, fieldState }) => (
               <FieldSet data-invalid={fieldState.invalid}>
                 <FieldLegend variant="label">
-                  결제 방식 <span className="text-destructive">*</span>
+                  Payment method <span className="text-destructive">*</span>
                 </FieldLegend>
                 <RadioGroup
                   {...field}
@@ -64,16 +64,16 @@ export const LabRadioForm = () => {
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

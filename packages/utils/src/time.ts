@@ -30,6 +30,10 @@ export const HOUR_OPTIONS = Array.from({ length: 24 }, (_, hour) => String(hour)
 
 /** "00", "05", ... every `step` minutes (`step` should divide 60). */
 export const getMinuteOptions = (step: number) => {
+  // A zero, fractional or non-finite step would build a huge or malformed list.
+  if (!Number.isInteger(step) || step < 1 || step > 60) {
+    throw new RangeError(`Minute step must be a whole number from 1 to 60, got ${step}`);
+  }
   return Array.from({ length: Math.ceil(60 / step) }, (_, index) =>
     String(index * step).padStart(2, "0"),
   );

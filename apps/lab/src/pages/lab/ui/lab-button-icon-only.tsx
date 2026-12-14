@@ -5,25 +5,27 @@ import { PencilIcon, PrinterIcon, RefreshCwIcon, SettingsIcon } from "lucide-rea
 export const LabButtonIconOnly = () => {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="outline" size="icon-xs" aria-label="수정">
+      <Button variant="outline" size="icon-xs" aria-label="Edit">
         <PencilIcon />
       </Button>
-      <Button variant="outline" size="icon-sm" aria-label="새로고침">
+      <Button variant="outline" size="icon-sm" aria-label="Refresh">
         <RefreshCwIcon />
       </Button>
-      <Button variant="outline" size="icon" aria-label="인쇄">
+      <Button variant="outline" size="icon" aria-label="Print">
         <PrinterIcon />
       </Button>
-      <Button variant="outline" size="icon-lg" aria-label="설정">
+      <Button variant="outline" size="icon-lg" aria-label="Settings">
         <SettingsIcon />
       </Button>
 
       {/* A tooltip tells sighted users what an icon-only button does */}
       <Tooltip>
-        <TooltipTrigger render={<Button variant="ghost" size="icon" aria-label="운송장 인쇄" />}>
+        <TooltipTrigger
+          render={<Button variant="ghost" size="icon" aria-label="Print shipping label" />}
+        >
           <PrinterIcon />
         </TooltipTrigger>
-        <TooltipContent>운송장 인쇄</TooltipContent>
+        <TooltipContent>Print shipping label</TooltipContent>
       </Tooltip>
     </div>
   );

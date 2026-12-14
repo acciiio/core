@@ -1,19 +1,19 @@
 import type { RadioOption } from "@acciiio/ui/radio-group";
 
 export const SERVICE_OPTIONS: RadioOption[] = [
-  { value: "standard", label: "일반", description: "도착까지 1~2일 걸립니다." },
-  { value: "express", label: "긴급", description: "당일 배송에는 추가 요금이 붙습니다." },
-  { value: "scheduled", label: "예약", description: "배송일을 직접 지정합니다." },
+  { value: "standard", label: "Standard", description: "Delivery takes 1–2 days." },
+  { value: "express", label: "Express", description: "Same-day delivery costs extra." },
+  { value: "scheduled", label: "Scheduled", description: "Choose a delivery date." },
 ];
 
 export const PAYMENT_OPTIONS: RadioOption[] = [
-  { value: "prepaid", label: "선불" },
-  { value: "cod", label: "착불" },
-  { value: "credit", label: "신용 (월말 정산)", disabled: true },
+  { value: "prepaid", label: "Prepaid" },
+  { value: "cod", label: "Pay on delivery" },
+  { value: "credit", label: "Credit (monthly billing)", disabled: true },
 ];
 
 export const PERIOD_OPTIONS: RadioOption[] = [
-  { value: "day", label: "일" },
-  { value: "week", label: "주" },
-  { value: "month", label: "월" },
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
 ];

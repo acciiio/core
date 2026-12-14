@@ -31,12 +31,12 @@ export const LabNumberForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor={field.name} required>
-                  수량
+                  Quantity
                 </FieldLabel>
                 <NumberInput
                   {...field}
                   id={field.name}
-                  suffix="개"
+                  suffix="units"
                   showStepper
                   min={0}
                   aria-invalid={fieldState.invalid}
@@ -51,7 +51,7 @@ export const LabNumberForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>중량</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Weight</FieldLabel>
                 <NumberInput
                   {...field}
                   id={field.name}
@@ -59,7 +59,7 @@ export const LabNumberForm = () => {
                   format={{ maximumFractionDigits: 1 }}
                   aria-invalid={fieldState.invalid}
                 />
-                <FieldDescription>25,000kg 이하, 소수점 한 자리까지 입력하세요.</FieldDescription>
+                <FieldDescription>Enter up to 25,000 kg with one decimal place.</FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
@@ -69,30 +69,30 @@ export const LabNumberForm = () => {
             control={form.control}
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor={field.name}>운임</FieldLabel>
+                <FieldLabel htmlFor={field.name}>Freight charge</FieldLabel>
                 <NumberInput
                   {...field}
                   id={field.name}
                   prefix="₩"
                   aria-invalid={fieldState.invalid}
                 />
-                <FieldDescription>비워 두면 null로 저장됩니다.</FieldDescription>
+                <FieldDescription>An empty field is saved as null.</FieldDescription>
                 <FieldError errors={[fieldState.error]} />
               </Field>
             )}
           />
         </FieldGroup>
         <div className="flex gap-2">
-          <Button type="submit">저장</Button>
+          <Button type="submit">Save</Button>
           <Button type="button" variant="outline" onClick={handleReset}>
-            초기화
+            Reset
           </Button>
         </div>
       </form>
       <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium">제출 결과</span>
+        <span className="text-sm font-medium">Submitted values</span>
         <pre className="min-h-32 overflow-auto rounded-md bg-muted p-4 text-xs">
-          {submitted ? JSON.stringify(submitted, null, 2) : "저장 전"}
+          {submitted ? JSON.stringify(submitted, null, 2) : "No submission yet"}
         </pre>
       </div>
     </div>

@@ -20,7 +20,7 @@ export const LabCodeExample = async ({ file, children }: LabCodeExampleProps) =>
       <details className="group/code mt-4 border-t">
         <summary className="flex w-fit cursor-pointer list-none items-center gap-2 pt-3 text-xs font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
           <CodeXmlIcon className="size-4" />
-          예제 코드
+          Example code
           <ChevronDownIcon className="size-3.5 group-open/code:rotate-180" />
         </summary>
         <div className="relative mt-3">

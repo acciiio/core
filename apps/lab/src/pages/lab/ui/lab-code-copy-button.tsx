@@ -21,7 +21,7 @@ export const LabCodeCopyButton = ({ code }: LabCodeCopyButtonProps) => {
     <Button
       variant="ghost"
       size="icon-sm"
-      aria-label={isCopied ? "복사했습니다" : "코드 복사"}
+      aria-label={isCopied ? "Copied" : "Copy code"}
       onClick={handleCopy}
       className="absolute top-2 right-2"
     >

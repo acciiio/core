@@ -10,7 +10,7 @@ export const Spinner = ({ className, ...props }: SpinnerProps) => {
       data-slot="spinner"
       role="status"
       // Ours: the label is in the language users see.
-      aria-label="처리 중"
+      aria-label="Processing"
       className={cn("size-4 animate-spin", className)}
       {...props}
     />

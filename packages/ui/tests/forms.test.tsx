@@ -33,7 +33,7 @@ const OPTIONS = [
   { value: "c", label: "Push" },
 ];
 
-it("selects only enabled values, exposes a mixed state and clears all", async () => {
+it("Accio! selects only enabled values, exposes a mixed state and clears all", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(
@@ -61,7 +61,7 @@ it("selects only enabled values, exposes a mixed state and clears all", async ()
   expect(onChange).toHaveBeenLastCalledWith([]);
 });
 
-it("keeps controlled checkboxes unchanged until their owner updates", async () => {
+it("Accio! keeps controlled checkboxes unchanged until their owner updates", async () => {
   const onChange = vi.fn();
   render(
     <CheckboxGroup
@@ -77,7 +77,7 @@ it("keeps controlled checkboxes unchanged until their owner updates", async () =
   expect(onChange).toHaveBeenCalledWith(["c", "a"]);
   expect(email.getAttribute("aria-checked")).toBe("false");
 });
-it("focuses the selected radio and skips disabled options on arrow navigation", async () => {
+it("Accio! focuses the selected radio and skips disabled options on arrow navigation", async () => {
   const ref = createRef<HTMLElement>();
   const onChange = vi.fn();
   render(
@@ -90,7 +90,7 @@ it("focuses the selected radio and skips disabled options on arrow navigation", 
   expect(onChange).toHaveBeenCalledWith("a");
   expect(document.activeElement).toBe(radios[0]);
 });
-it("forwards the radio ref to the first enabled item with no selection", () => {
+it("Accio! forwards the radio ref to the first enabled item with no selection", () => {
   const ref = createRef<HTMLElement>();
   render(
     <RadioGroup
@@ -104,7 +104,7 @@ it("forwards the radio ref to the first enabled item with no selection", () => {
   expect(ref.current).toBe(screen.getByRole("radio", { name: "Push" }));
   expect(ref.current?.getAttribute("aria-invalid")).toBe("true");
 });
-it("toggles a switch with Space and excludes disabled controls from submission", async () => {
+it("Accio! toggles a switch with Space and excludes disabled controls from submission", async () => {
   const { rerender } = render(
     <form aria-label="settings">
       <Switch name="notify" value="on" />
@@ -122,7 +122,7 @@ it("toggles a switch with Space and excludes disabled controls from submission",
   );
   expect(new FormData(form).has("notify")).toBe(false);
 });
-it("toggles password masking without clearing the input or submitting", async () => {
+it("Accio! toggles password masking without clearing the input or submitting", async () => {
   const user = userEvent.setup();
   const onSubmit = vi.fn((e) => e.preventDefault());
   render(
@@ -139,14 +139,14 @@ it("toggles password masking without clearing the input or submitting", async ()
   expect(input.required).toBe(true);
   await user.type(input, "secret");
   expect(input.type).toBe("password");
-  await user.click(screen.getByRole("button", { name: "비밀번호 보기" }));
+  await user.click(screen.getByRole("button", { name: "Show password" }));
   expect(input.type).toBe("text");
   expect(input.value).toBe("secret");
-  await user.click(screen.getByRole("button", { name: "비밀번호 숨기기" }));
+  await user.click(screen.getByRole("button", { name: "Hide password" }));
   expect(input.type).toBe("password");
   expect(onSubmit).not.toHaveBeenCalled();
 });
-it("enforces the stepper limits and reports a cleared quantity as null", async () => {
+it("Accio! enforces the stepper limits and reports a cleared quantity as null", async () => {
   const user = userEvent.setup();
   const onChange = vi.fn();
   render(
@@ -163,22 +163,22 @@ it("enforces the stepper limits and reports a cleared quantity as null", async (
   );
   const input = screen.getByRole<HTMLInputElement>("textbox");
   expect(input.value).toBe("1,000");
-  const up = screen.getByLabelText("증가");
+  const up = screen.getByLabelText("Increase");
   await user.click(up);
   await user.click(up);
   expect(onChange).toHaveBeenCalledExactlyOnceWith(1005);
-  await user.click(screen.getByLabelText("감소"));
+  await user.click(screen.getByLabelText("Decrease"));
   expect(onChange).toHaveBeenLastCalledWith(1000);
   await user.clear(input);
   expect(onChange).toHaveBeenLastCalledWith(null);
 });
-it("preserves unformatted read-only numbers", () => {
+it("Accio! preserves unformatted read-only numbers", () => {
   render(<NumberInput formatted={false} value={12345} readOnly />);
   const input = screen.getByRole<HTMLInputElement>("textbox");
   expect(input.value).toBe("12345");
   expect(input.readOnly).toBe(true);
 });
-it("focuses the text area from its addon and respects maxLength", async () => {
+it("Accio! focuses the text area from its addon and respects maxLength", async () => {
   const user = userEvent.setup();
   render(
     <InputGroup>
@@ -194,7 +194,7 @@ it("focuses the text area from its addon and respects maxLength", async () => {
   await user.keyboard("abcd");
   expect(input.value).toBe("abc");
 });
-it("deduplicates validation messages, prefers explicit content and hides empty errors", () => {
+it("Accio! deduplicates validation messages, prefers explicit content and hides empty errors", () => {
   const errors = [{ message: "Required" }, { message: "Required" }, { message: "Too short" }];
   const { rerender } = render(<FieldError errors={errors} />);
   expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
@@ -221,7 +221,7 @@ const Form = ({ invalid = false }) => (
   </FieldSet>
 );
 
-it("replaces field help with an error", () => {
+it("Accio! replaces field help with an error", () => {
   const { rerender } = render(<Form />);
   expect(screen.getByText("Hint")).toBeTruthy();
   rerender(<Form invalid />);

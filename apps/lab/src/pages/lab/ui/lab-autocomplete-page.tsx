@@ -10,31 +10,31 @@ import { LabSection } from "./lab-section";
 
 export const LabAutocompletePage = () => {
   return (
-    <LabPageLayout title="Autocomplete" description="검색해서 원하는 항목을 고릅니다.">
-      <LabSection id="states" title="기본 상태">
+    <LabPageLayout title="Autocomplete" description="Search for an item and select it.">
+      <LabSection id="states" title="Basic states">
         <LabAutocompleteStates />
       </LabSection>
       <LabSection
         id="multiple"
-        title="다중 선택"
-        description="multiple을 켜면 선택한 항목이 칩으로 표시됩니다."
+        title="Multiple selection"
+        description="With multiple enabled, selected items appear as chips."
       >
         <LabAutocompleteMultiple />
       </LabSection>
       <LabSection
         id="custom-options"
-        title="목록 꾸미기"
-        description="표시 형식을 바꿔도 검색은 label을 기준으로 합니다."
+        title="Custom options"
+        description="Search uses the label even when you customize the display."
       >
         <LabAutocompleteCustomOptions />
       </LabSection>
-      <LabSection id="value-modes" title="선택값 관리">
+      <LabSection id="value-modes" title="Managing selection">
         <LabAutocompleteValueModes />
       </LabSection>
       <LabSection
         id="form"
         title="React Hook Form + Zod"
-        description="지역과 배송 지역은 필수입니다."
+        description="Region and delivery regions are required."
       >
         <LabAutocompleteForm />
       </LabSection>

@@ -10,28 +10,24 @@ import { LabSelectValueModes } from "./lab-select-value-modes";
 
 export const LabSelectPage = () => {
   return (
-    <LabPageLayout title="Select" description="짧은 목록에서 하나를 선택합니다.">
-      <LabSection id="states" title="기본 상태">
+    <LabPageLayout title="Select" description="Choose one item from a short list.">
+      <LabSection id="states" title="Basic states">
         <LabSelectStates />
       </LabSection>
-      <LabSection id="comparison" title="Autocomplete와 비교">
+      <LabSection id="comparison" title="Compare with Autocomplete">
         <LabSelectComparison />
       </LabSection>
       <LabSection
         id="custom-options"
-        title="목록 꾸미기"
-        description="renderOption으로 각 항목의 모양을 바꿉니다."
+        title="Custom options"
+        description="Customize each item with renderOption."
       >
         <LabSelectCustomOptions />
       </LabSection>
-      <LabSection id="value-modes" title="선택값 관리">
+      <LabSection id="value-modes" title="Managing selection">
         <LabSelectValueModes />
       </LabSection>
-      <LabSection
-        id="form"
-        title="React Hook Form + Zod"
-        description="상태를 선택해야 저장할 수 있습니다."
-      >
+      <LabSection id="form" title="React Hook Form + Zod" description="Select a status to save.">
         <LabSelectForm />
       </LabSection>
     </LabPageLayout>

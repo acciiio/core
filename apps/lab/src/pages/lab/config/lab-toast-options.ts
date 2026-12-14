@@ -5,28 +5,28 @@ export type ToastType = "default" | "success" | "info" | "warning" | "error" | "
 export type ToastStylePreset = "default" | "accent" | "pill" | "large";
 
 export const TOAST_POSITION_OPTIONS: SelectOption[] = [
-  { value: "top-left", label: "왼쪽 위" },
-  { value: "top-center", label: "상단 중앙" },
-  { value: "top-right", label: "오른쪽 위" },
-  { value: "bottom-left", label: "왼쪽 아래" },
-  { value: "bottom-center", label: "하단 중앙" },
-  { value: "bottom-right", label: "오른쪽 아래" },
+  { value: "top-left", label: "Top left" },
+  { value: "top-center", label: "Top center" },
+  { value: "top-right", label: "Top right" },
+  { value: "bottom-left", label: "Bottom left" },
+  { value: "bottom-center", label: "Bottom center" },
+  { value: "bottom-right", label: "Bottom right" },
 ];
 
 export const TOAST_TYPE_OPTIONS: SelectOption[] = [
-  { value: "default", label: "기본" },
-  { value: "success", label: "성공" },
-  { value: "info", label: "정보" },
-  { value: "warning", label: "경고" },
-  { value: "error", label: "오류" },
-  { value: "loading", label: "로딩" },
+  { value: "default", label: "Default" },
+  { value: "success", label: "Success" },
+  { value: "info", label: "Info" },
+  { value: "warning", label: "Warning" },
+  { value: "error", label: "Error" },
+  { value: "loading", label: "Loading" },
 ];
 
 export const TOAST_STYLE_OPTIONS: SelectOption[] = [
-  { value: "default", label: "기본" },
-  { value: "accent", label: "왼쪽 테두리" },
-  { value: "pill", label: "둥근 모서리" },
-  { value: "large", label: "큰 글씨" },
+  { value: "default", label: "Default" },
+  { value: "accent", label: "Left border" },
+  { value: "pill", label: "Rounded corners" },
+  { value: "large", label: "Large text" },
 ];
 
 // sonner's own CSS uses attribute selectors, so Tailwind classes need `!` to win.

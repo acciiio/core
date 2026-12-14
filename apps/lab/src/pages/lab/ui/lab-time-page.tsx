@@ -8,14 +8,14 @@ import { LabTimeValueModes } from "./lab-time-value-modes";
 
 export const LabTimePage = () => {
   return (
-    <LabPageLayout title="Time" description="시간은 24시간제(HH:mm)로 입력합니다.">
-      <LabSection id="states" title="기본 상태">
+    <LabPageLayout title="Time" description="Enter times in 24-hour format (HH:mm).">
+      <LabSection id="states" title="Basic states">
         <LabTimeStates />
       </LabSection>
       <LabSection
         id="value-modes"
-        title="입력값 관리"
-        description="930은 09:30으로 바뀝니다. 입력이 끝나지 않은 값은 그대로 남습니다."
+        title="Managing input values"
+        description="930 becomes 09:30. Incomplete values stay as typed."
       >
         <LabTimeValueModes />
       </LabSection>

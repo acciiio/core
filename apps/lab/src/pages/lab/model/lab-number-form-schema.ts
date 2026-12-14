@@ -7,12 +7,12 @@ export const labNumberFormSchema = z.object({
     .nullable()
     .pipe(
       z
-        .number({ error: "수량을 입력하세요." })
-        .int("정수로 입력하세요.")
-        .min(1, "1 이상이어야 합니다."),
+        .number({ error: "Enter a quantity." })
+        .int("Enter a whole number.")
+        .min(1, "Enter at least 1."),
     ),
-  weight: z.number().max(25_000, "25,000kg 이하로 입력하세요.").nullable(),
-  price: z.number().min(0, "0 이상이어야 합니다.").nullable(),
+  weight: z.number().max(25_000, "Enter up to 25,000 kg.").nullable(),
+  price: z.number().min(0, "Enter 0 or more.").nullable(),
 });
 
 export type LabNumberFormValues = z.output<typeof labNumberFormSchema>;

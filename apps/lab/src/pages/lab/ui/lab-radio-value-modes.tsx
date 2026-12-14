@@ -11,7 +11,7 @@ export const LabRadioValueModes = () => {
 
   const handleRead = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setReadValue(String(new FormData(event.currentTarget).get("period") ?? "(없음)"));
+    setReadValue(String(new FormData(event.currentTarget).get("period") ?? "(none)"));
   };
 
   return (
@@ -25,11 +25,11 @@ export const LabRadioValueModes = () => {
             orientation="horizontal"
             defaultValue="month"
           />
-          <FieldDescription>확인한 값: {readValue || "-"}</FieldDescription>
+          <FieldDescription>Value {readValue || "-"}</FieldDescription>
         </FieldSet>
         <div>
           <Button type="submit" variant="outline">
-            값 확인
+            Show values
           </Button>
         </div>
       </form>
@@ -42,14 +42,14 @@ export const LabRadioValueModes = () => {
             value={period}
             onChange={setPeriod}
           />
-          <FieldDescription>현재 값: {JSON.stringify(period)}</FieldDescription>
+          <FieldDescription>Current value {JSON.stringify(period)}</FieldDescription>
         </FieldSet>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => setPeriod("week")}>
-            주 단위 선택
+            Select week
           </Button>
           <Button variant="outline" onClick={() => setPeriod("")}>
-            비우기
+            Clear
           </Button>
         </div>
       </div>

@@ -86,12 +86,12 @@ export const NumberInput = ({
         {showStepper && (
           <InputGroupAddon align="inline-end" className="gap-0.5">
             <NumberFieldPrimitive.Decrement
-              render={<InputGroupButton size="icon-xs" aria-label="감소" />}
+              render={<InputGroupButton size="icon-xs" aria-label="Decrease" />}
             >
               <MinusIcon />
             </NumberFieldPrimitive.Decrement>
             <NumberFieldPrimitive.Increment
-              render={<InputGroupButton size="icon-xs" aria-label="증가" />}
+              render={<InputGroupButton size="icon-xs" aria-label="Increase" />}
             >
               <PlusIcon />
             </NumberFieldPrimitive.Increment>

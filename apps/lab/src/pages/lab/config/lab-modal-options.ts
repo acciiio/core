@@ -1,39 +1,39 @@
 import type { SelectOption } from "@acciiio/ui/select";
 
 export const MODAL_POSITION_OPTIONS: SelectOption[] = [
-  { value: "top-left", label: "왼쪽 위" },
-  { value: "top-center", label: "상단 중앙" },
-  { value: "top-right", label: "오른쪽 위" },
-  { value: "center-left", label: "왼쪽 중앙" },
-  { value: "center", label: "가운데 (기본)" },
-  { value: "center-right", label: "오른쪽 중앙" },
-  { value: "bottom-left", label: "왼쪽 아래" },
-  { value: "bottom-center", label: "하단 중앙" },
-  { value: "bottom-right", label: "오른쪽 아래" },
+  { value: "top-left", label: "Top left" },
+  { value: "top-center", label: "Top center" },
+  { value: "top-right", label: "Top right" },
+  { value: "center-left", label: "Center left" },
+  { value: "center", label: "Center (default)" },
+  { value: "center-right", label: "Center right" },
+  { value: "bottom-left", label: "Bottom left" },
+  { value: "bottom-center", label: "Bottom center" },
+  { value: "bottom-right", label: "Bottom right" },
 ];
 
 export const MODAL_FIXED_OPTIONS: SelectOption[] = [
-  { value: "both", label: "제목과 버튼 (기본)" },
-  { value: "header", label: "제목만" },
-  { value: "footer", label: "버튼만" },
-  { value: "none", label: "고정 안 함" },
+  { value: "both", label: "Title and buttons (default)" },
+  { value: "header", label: "Title only" },
+  { value: "footer", label: "Buttons only" },
+  { value: "none", label: "None" },
 ];
 
 // Footer layouts are plain Tailwind on `classNames.footer`, not options.
 export const MODAL_FOOTER_CLASS_OPTIONS: SelectOption[] = [
-  { value: "sm:justify-end", label: "오른쪽 (기본)" },
-  { value: "sm:justify-center", label: "가운데 정렬" },
-  { value: "sm:justify-start", label: "왼쪽 정렬" },
-  { value: "*:flex-1", label: "같은 너비로 채우기" },
-  { value: "sm:*:first:mr-auto", label: "첫 버튼만 왼쪽" },
+  { value: "sm:justify-end", label: "Right (default)" },
+  { value: "sm:justify-center", label: "Center" },
+  { value: "sm:justify-start", label: "Left" },
+  { value: "*:flex-1", label: "Equal widths" },
+  { value: "sm:*:first:mr-auto", label: "First button on the left" },
 ];
 
 // Widths are plain Tailwind on `className`.
 export const MODAL_WIDTH_CLASS_OPTIONS: SelectOption[] = [
-  { value: "sm:max-w-sm", label: "작게" },
-  { value: "sm:max-w-md", label: "기본" },
-  { value: "sm:max-w-lg", label: "크게" },
-  { value: "sm:max-w-3xl", label: "아주 크게" },
+  { value: "sm:max-w-sm", label: "Small" },
+  { value: "sm:max-w-md", label: "Default" },
+  { value: "sm:max-w-lg", label: "Large" },
+  { value: "sm:max-w-3xl", label: "Extra large" },
 ];
 
 export interface LabOrder {
@@ -44,13 +44,13 @@ export interface LabOrder {
 }
 
 export const LAB_ORDERS: LabOrder[] = [
-  { id: "ORD-2026-0142", customer: "한빛물산", quantity: 12, memo: "" },
-  { id: "ORD-2026-0143", customer: "대성유통", quantity: 4, memo: "오전 상차" },
-  { id: "ORD-2026-0144", customer: "서해식품", quantity: 30, memo: "" },
-  { id: "ORD-2026-0145", customer: "한빛상사", quantity: 8, memo: "냉장" },
+  { id: "ORD-2026-0142", customer: "Hanbit Trading", quantity: 12, memo: "" },
+  { id: "ORD-2026-0143", customer: "Daesung Distribution", quantity: 4, memo: "Morning pickup" },
+  { id: "ORD-2026-0144", customer: "West Sea Foods", quantity: 30, memo: "" },
+  { id: "ORD-2026-0145", customer: "Hanbit Supply", quantity: 8, memo: "Chilled" },
 ];
 
 export const LONG_CONTENT_LINES = Array.from(
   { length: 30 },
-  (_, index) => `${index + 1}. 화물 인수와 배송에 관한 약관 예시입니다.`,
+  (_, index) => `${index + 1}. Sample terms for freight pickup and delivery.`,
 );

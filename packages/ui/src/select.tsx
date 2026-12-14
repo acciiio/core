@@ -232,7 +232,7 @@ export const Select = <T extends SelectOption, G extends object = object>({
   onChange,
   name,
   disabled,
-  placeholder = "선택하세요",
+  placeholder = "Select an option",
   className,
   onKeyDown,
   ...props

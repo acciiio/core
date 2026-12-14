@@ -22,7 +22,7 @@ const NAV_ENTRIES = NAV_ITEMS.flatMap((item) => [item, ...(item.items ?? [])]);
 export const AppHeader = () => {
   // Typed nullable because of the root `pages/` folder (Pages Router); never null in the App Router.
   const pathname = usePathname() ?? "/";
-  // The entries for this URL and the URLs above it: "/lab/input" → Lab, Input; "/" → 홈.
+  // The entries for this URL and the URLs above it: "/lab/input" → Lab, Input; "/" → Home.
   const crumbs = NAV_ENTRIES.filter(
     ({ to }) => to === pathname || (to !== "/" && pathname.startsWith(`${to}/`)),
   );

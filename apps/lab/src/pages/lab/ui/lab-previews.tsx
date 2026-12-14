@@ -24,12 +24,12 @@ const ACTION =
 export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
   "/lab/input": (
     <span className={FIELD}>
-      <span className="border-r border-foreground pr-0.5">홍길동</span>
+      <span className="border-r border-foreground pr-0.5">Gildong Hong</span>
     </span>
   ),
   "/lab/textarea": (
     <span className="flex h-14 w-40 flex-col gap-1.5 rounded-md border border-input bg-background p-2.5 shadow-xs">
-      배송 요청 사항
+      Delivery instructions
       <span className="h-1 w-full rounded-full bg-muted" />
       <span className="h-1 w-2/3 rounded-full bg-muted" />
     </span>
@@ -43,13 +43,14 @@ export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
   ),
   "/lab/select": (
     <span className={FIELD}>
-      배송 중<ChevronDownIcon className="ml-auto size-4" />
+      Out for delivery
+      <ChevronDownIcon className="ml-auto size-4" />
     </span>
   ),
   "/lab/autocomplete": (
     <span className={FIELD}>
       <SearchIcon className="size-3.5 text-muted-foreground" />
-      서울
+      Seoul
       <XIcon className="ml-auto size-3.5 text-muted-foreground" />
     </span>
   ),
@@ -58,9 +59,9 @@ export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
       <span className="grid size-4 place-items-center rounded bg-primary text-primary-foreground">
         <CheckIcon className="size-3.5" />
       </span>
-      이메일
+      Email
       <span className="ml-2 size-4 rounded border border-input bg-background" />
-      문자
+      SMS
     </>
   ),
   "/lab/radio-group": (
@@ -68,9 +69,9 @@ export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
       <span className="grid size-4 place-items-center rounded-full bg-primary">
         <span className="size-2 rounded-full bg-primary-foreground" />
       </span>
-      일반
+      Standard
       <span className="ml-2 size-4 rounded-full border border-input bg-background" />
-      긴급
+      Express
     </>
   ),
   "/lab/switch": (
@@ -78,7 +79,7 @@ export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
       <span className="flex w-9 justify-end rounded-full bg-primary p-0.5">
         <span className="size-4 rounded-full bg-primary-foreground" />
       </span>
-      알림 받기
+      Enable notifications
     </>
   ),
   "/lab/date": (
@@ -95,25 +96,27 @@ export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
   ),
   "/lab/button": (
     <>
-      <span className="rounded-md border bg-background px-3 py-2 font-medium shadow-xs">취소</span>
+      <span className="rounded-md border bg-background px-3 py-2 font-medium shadow-xs">
+        Cancel
+      </span>
       <span className={ACTION}>
         <PlusIcon className="size-3.5" />
-        추가
+        Add
       </span>
     </>
   ),
   "/lab/toast": (
     <span className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2.5 shadow-sm">
       <CircleCheckIcon className="size-4" />
-      저장했습니다
+      Saved
       <XIcon className="ml-4 size-3 text-muted-foreground" />
     </span>
   ),
   "/lab/modal": (
     <span className="flex w-40 flex-col gap-2 rounded-lg border bg-background p-2.5 shadow-sm">
-      <span className="font-medium">저장할까요?</span>
+      <span className="font-medium">Save changes?</span>
       <span className="flex items-center justify-end gap-3 text-[10px]">
-        취소<span className="rounded bg-primary px-2 py-1 text-primary-foreground">확인</span>
+        Cancel<span className="rounded bg-primary px-2 py-1 text-primary-foreground">OK</span>
       </span>
     </span>
   ),

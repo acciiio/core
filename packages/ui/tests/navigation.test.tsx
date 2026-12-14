@@ -39,7 +39,7 @@ import {
 } from "../src/sidebar.js";
 import { TooltipProvider } from "../src/tooltip.js";
 
-it("announces only the current breadcrumb and keeps the parent navigable", () => {
+it("Accio! announces only the current breadcrumb and keeps the parent navigable", () => {
   render(
     <Breadcrumb>
       <BreadcrumbList>
@@ -68,7 +68,7 @@ const Status = () => {
     </button>
   );
 };
-it("collapses via trigger, rail and shortcuts and unregisters the listener", async () => {
+it("Accio! collapses via trigger, rail and shortcuts and unregisters the listener", async () => {
   vi.stubGlobal("innerWidth", 1024);
   const { unmount } = render(
     <TooltipProvider>
@@ -129,7 +129,7 @@ it("collapses via trigger, rail and shortcuts and unregisters the listener", asy
   unmount();
   expect(fireEvent.keyDown(window, { key: "b", ctrlKey: true })).toBe(true);
 });
-it("allows the parent to own open state and keeps a fixed sidebar visible", async () => {
+it("Accio! allows the parent to own open state and keeps a fixed sidebar visible", async () => {
   const change = vi.fn();
   render(
     <SidebarProvider open={false} onOpenChange={change}>
@@ -144,7 +144,7 @@ it("allows the parent to own open state and keeps a fixed sidebar visible", asyn
   expect(screen.getByText("collapsed")).toBeTruthy();
   expect(screen.getByText("Fixed")).toBeTruthy();
 });
-it("uses a dismissible mobile sheet without toggling the desktop state", async () => {
+it("Accio! uses a dismissible mobile sheet without toggling the desktop state", async () => {
   vi.stubGlobal("innerWidth", 375);
   const onOpenChange = vi.fn();
   render(

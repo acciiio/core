@@ -6,23 +6,23 @@ export const LabSwitchStates = () => {
     <div className="grid gap-6 @xl/examples:grid-cols-2 @4xl/examples:grid-cols-3">
       <Field orientation="horizontal">
         <Switch id="sw-default" />
-        <FieldLabel htmlFor="sw-default">꺼짐</FieldLabel>
+        <FieldLabel htmlFor="sw-default">Off</FieldLabel>
       </Field>
       <Field orientation="horizontal">
         <Switch id="sw-checked" defaultChecked />
-        <FieldLabel htmlFor="sw-checked">켜짐</FieldLabel>
+        <FieldLabel htmlFor="sw-checked">On</FieldLabel>
       </Field>
       <Field orientation="horizontal">
         <Switch id="sw-small" size="sm" defaultChecked />
-        <FieldLabel htmlFor="sw-small">작은 스위치</FieldLabel>
+        <FieldLabel htmlFor="sw-small">Small switch</FieldLabel>
       </Field>
       <Field orientation="horizontal" data-disabled>
         <Switch id="sw-disabled" disabled />
-        <FieldLabel htmlFor="sw-disabled">비활성화</FieldLabel>
+        <FieldLabel htmlFor="sw-disabled">Disabled</FieldLabel>
       </Field>
       <Field orientation="horizontal" data-disabled>
         <Switch id="sw-disabled-checked" defaultChecked disabled />
-        <FieldLabel htmlFor="sw-disabled-checked">비활성화 (켜짐)</FieldLabel>
+        <FieldLabel htmlFor="sw-disabled-checked">Disabled (on)</FieldLabel>
       </Field>
     </div>
   );

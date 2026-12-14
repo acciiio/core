@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const labSelectFormSchema = z.object({
-  status: z.string().min(1, "상태를 선택하세요."),
+  status: z.string().min(1, "Select a status."),
   priority: z.string(),
 });
 

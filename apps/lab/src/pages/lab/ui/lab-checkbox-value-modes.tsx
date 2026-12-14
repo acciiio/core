@@ -25,7 +25,7 @@ export const LabCheckboxValueModes = () => {
         <span className="text-sm font-medium">Uncontrolled</span>
         <Field orientation="horizontal">
           <Checkbox id="cb-mode-agree" name="agree" defaultChecked />
-          <FieldLabel htmlFor="cb-mode-agree">약관 동의</FieldLabel>
+          <FieldLabel htmlFor="cb-mode-agree">Accept terms</FieldLabel>
         </Field>
         <CheckboxGroup
           name="cargo"
@@ -35,19 +35,19 @@ export const LabCheckboxValueModes = () => {
         />
         <div>
           <Button type="submit" variant="outline">
-            값 확인
+            Show values
           </Button>
         </div>
-        <FieldDescription>확인한 값: {readValue || "-"}</FieldDescription>
+        <FieldDescription>Value {readValue || "-"}</FieldDescription>
       </form>
       <div className="flex flex-col gap-4">
         <span className="text-sm font-medium">Controlled</span>
         <Field orientation="horizontal">
           <Checkbox id="cb-mode-controlled" checked={isChecked} onCheckedChange={setIsChecked} />
-          <FieldLabel htmlFor="cb-mode-controlled">약관 동의</FieldLabel>
+          <FieldLabel htmlFor="cb-mode-controlled">Accept terms</FieldLabel>
         </Field>
         <FieldSet>
-          <FieldLegend variant="label">취급 품목</FieldLegend>
+          <FieldLegend variant="label">Cargo types</FieldLegend>
           <CheckboxGroup
             options={CARGO_OPTIONS}
             orientation="horizontal"
@@ -57,13 +57,13 @@ export const LabCheckboxValueModes = () => {
         </FieldSet>
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => setCargo(["frozen", "fragile"])}>
-            냉동·파손 주의 선택
+            Select frozen and fragile
           </Button>
           <Button variant="outline" onClick={() => setCargo([])}>
-            비우기
+            Clear
           </Button>
         </div>
-        <FieldDescription>현재 값: {JSON.stringify({ isChecked, cargo })}</FieldDescription>
+        <FieldDescription>Current value {JSON.stringify({ isChecked, cargo })}</FieldDescription>
       </div>
     </div>
   );

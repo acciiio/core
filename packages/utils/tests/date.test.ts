@@ -4,7 +4,7 @@ import { isDateValue, parseDateText, toDate, toDateValue } from "../src/date.js"
 
 describe("calendar dates", () => {
   it.each(["0001-01-01", "0099-02-28", "2024-02-29", "2000-02-29", "1900-03-01", "9999-12-31"])(
-    "round trips %s through local time",
+    "Accio! round trips %s through local time",
     (value) => {
       expect(isDateValue(value)).toBe(true);
       const date = toDate(value);
@@ -27,11 +27,11 @@ describe("calendar dates", () => {
     " 2024-01-01",
     "2024-01-01T00:00:00Z",
     "",
-  ])("rejects noncanonical %j", (value) => {
+  ])("Accio! rejects noncanonical %j", (value) => {
     expect(isDateValue(value)).toBe(false);
     expect(toDate(value)).toBeUndefined();
   });
-  it("checks month ends across a full Gregorian leap cycle", () => {
+  it("Accio! checks month ends across a full Gregorian leap cycle", () => {
     for (let year = 1800; year < 2200; year++) {
       for (let month = 1; month <= 12; month++) {
         const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -42,19 +42,19 @@ describe("calendar dates", () => {
     }
   });
   it.each(["20260105", " 2026-1-5 ", "2026/01/05", "2026. 1. 5.", "2026.01.05"])(
-    "normalizes %s",
+    "Accio! normalizes %s",
     (text) => {
       expect(parseDateText(text)).toBe("2026-01-05");
     },
   );
   it.each(["20260229", "2026-02", "01/02/2026", "2026/13/01", "   ", "2026-05-01abc"])(
-    "rejects %j",
+    "Accio! rejects %j",
     (text) => {
       expect(parseDateText(text)).toBeNull();
     },
   );
 });
-it("does not roll a skipped local date into the following day", () => {
+it("Accio! does not roll a skipped local date into the following day", () => {
   try {
     vi.stubEnv("TZ", "Pacific/Apia");
     expect(isDateValue("2011-12-30")).toBe(true);

@@ -8,7 +8,7 @@ export const LabSelectCustomOptions = () => {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <Field>
-        <FieldLabel htmlFor="select-custom-status">상태 아이콘</FieldLabel>
+        <FieldLabel htmlFor="select-custom-status">Status icons</FieldLabel>
         <Select
           id="select-custom-status"
           options={STATUS_ICON_OPTIONS}
@@ -29,12 +29,16 @@ export const LabSelectCustomOptions = () => {
             </>
           )}
         />
-        <FieldDescription>renderValue로 선택한 상태의 아이콘도 표시합니다.</FieldDescription>
+        <FieldDescription>Use renderValue to include the selected status icon.</FieldDescription>
       </Field>
       <Field>
-        <FieldLabel htmlFor="select-custom-vehicle">그룹</FieldLabel>
-        <Select id="select-custom-vehicle" options={VEHICLE_GROUPS} placeholder="차종 선택" />
-        <FieldDescription>차량 크기별로 차종을 묶었습니다.</FieldDescription>
+        <FieldLabel htmlFor="select-custom-vehicle">Groups</FieldLabel>
+        <Select
+          id="select-custom-vehicle"
+          options={VEHICLE_GROUPS}
+          placeholder="Select a vehicle type"
+        />
+        <FieldDescription>Vehicle types are grouped by size.</FieldDescription>
       </Field>
     </div>
   );

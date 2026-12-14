@@ -23,7 +23,7 @@ export const LabPageLayout = ({ title, description, children }: LabPageLayoutPro
             className="flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
           >
             <LayoutGridIcon className="size-3.5" />
-            전체 목록
+            All components
           </Link>
         )}
       </div>

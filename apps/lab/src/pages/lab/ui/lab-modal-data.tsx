@@ -22,11 +22,11 @@ export const LabModalData = () => {
       setOrders((current) =>
         current.map((item) => (item.id === order.id ? { ...item, ...result.values } : item)),
       );
-      toast.success(`주문을 저장했습니다 (${order.id})`);
+      toast.success(`Order saved (${order.id})`);
     }
     if (result?.type === "deleted") {
       setOrders((current) => current.filter((item) => item.id !== order.id));
-      toast.success(`주문을 삭제했습니다 (${order.id})`);
+      toast.success(`Order deleted (${order.id})`);
     }
   };
 
@@ -35,7 +35,7 @@ export const LabModalData = () => {
     if (result?.type === "saved") {
       const id = getNextOrderId(orders);
       setOrders((current) => [...current, { id, ...result.values }]);
-      toast.success(`주문을 추가했습니다 (${id})`);
+      toast.success(`Order added (${id})`);
     }
   };
 
@@ -47,21 +47,21 @@ export const LabModalData = () => {
             <span className="flex flex-wrap gap-x-3">
               <span className="font-medium">{order.id}</span>
               <span>{order.customer}</span>
-              <span className="text-muted-foreground">{order.quantity}개</span>
+              <span className="text-muted-foreground">Quantity {order.quantity}</span>
               {order.memo && <span className="text-muted-foreground">· {order.memo}</span>}
             </span>
             <Button size="sm" variant="outline" onClick={() => handleEdit(order)}>
-              편집
+              Edit
             </Button>
           </li>
         ))}
       </ul>
       <div className="flex gap-2">
         <Button variant="outline" onClick={handleAdd}>
-          주문 추가
+          Add order
         </Button>
         <Button variant="ghost" onClick={() => setOrders(LAB_ORDERS)}>
-          목록 초기화
+          Reset list
         </Button>
       </div>
     </div>
