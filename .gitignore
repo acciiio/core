@@ -5,3 +5,6 @@ next-env.d.ts
 dist
 *.tsbuildinfo
 *.tgz
+coverage/
+test-results/
+playwright-report/

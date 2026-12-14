@@ -36,6 +36,26 @@ Mount `TooltipProvider`, `ModalHost` and `Toaster` once as in `apps/lab/src/app/
 - `pnpm build` builds the three ESM packages and their TypeScript declarations, then the Next.js Lab.
 - After the build, `pnpm --filter "./packages/*" pack` creates local archives with versioned dependencies.
 
+## Tests
+
+After `pnpm install`, install the matching Chromium binary once with `pnpm exec playwright install chromium --only-shell`. On Linux CI use `--with-deps` as well.
+
+- `pnpm test` runs the utility suite in Node and the React suites in headless Chromium. Run `pnpm test:watch` while editing.
+- `pnpm test:coverage` checks the thresholds and writes `coverage/index.html`. Run `node tests/coverage-summary.ts` for package totals.
+- `pnpm typecheck` checks the tests and their imports. Package builds also check declarations.
+- `pnpm test:e2e` builds the packages and starts a temporary Lab on 127.0.0.1 port 3917. Stop any other Lab dev server for this checkout first.
+
+Tests live under each package's `tests/` directory, outside the published `dist/` tree. Add cases there for public behavior, including failure paths. The Playwright suite in `e2e/` exercises built packages through the Lab. Only Vitest contributes to the coverage percentages.
+
+| Scope | Lines | Branches | Functions | Statements |
+| --- | ---: | ---: | ---: | ---: |
+| Utils and hooks, each | 100% | 100% | 100% | 100% |
+| UI and overall, each | 95% | 90% | 95% | 95% |
+
+The **Core checks** workflow runs on pushes, pull requests, published GitHub releases and manual dispatch. The run summary shows weighted package totals. Download the coverage artifact within 14 days for the HTML report. Failed browser traces are available for 7 days.
+
+A future publishing workflow can call `./.github/workflows/checks.yml` as a reusable job and make publication depend on its success. The release event runs after publication. These checks do not publish packages.
+
 ## Local starter
 
 Before the first GitHub Packages release, place this checkout at `../acciiio/core` relative to `bp`.

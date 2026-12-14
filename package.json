@@ -7,7 +7,12 @@
     "build:packages": "pnpm --filter \"./packages/*\" run build",
     "build": "pnpm build:packages && pnpm --filter @acciiio/lab run build",
     "lint": "biome check",
-    "lint:fix": "biome check --write"
+    "lint:fix": "biome check --write",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test:e2e": "pnpm build:packages && playwright test"
   },
   "engines": {
     "node": ">=26"
@@ -22,6 +27,18 @@
   "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.66.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
