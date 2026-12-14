@@ -52,7 +52,7 @@ Tests live under each package's `tests/` directory, outside the published `dist/
 | Utils and hooks, each | 100% | 100% | 100% | 100% |
 | UI and overall, each | 95% | 90% | 95% | 95% |
 
-The **Core checks** workflow runs on pushes, pull requests, published GitHub releases and manual dispatch. The run summary shows weighted package totals. Download the coverage artifact within 14 days for the HTML report. Failed browser traces are available for 7 days.
+The **Core checks** workflow runs on pull requests, published GitHub releases and manual dispatch. Pushes to `main` run it through the **Release** workflow. The run summary shows weighted package totals. Download the coverage artifact within 14 days for the HTML report. Failed browser traces are available for 7 days.
 
 The **Release** workflow calls these checks as a reusable job, and publishes only after they pass. The checks themselves do not publish packages.
 
