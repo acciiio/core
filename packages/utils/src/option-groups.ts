@@ -29,3 +29,28 @@ export const findOption = <T extends { value: string }, G>(
     if (match) return match;
   }
 };
+
+/** Reuse the lookup while the options are unchanged. A one-off lookup needs no index. */
+export const createOptionLookup = <T extends { value: string }, G>(
+  options: T[] | (G & OptionGroup<T>)[],
+) => {
+  let searched = false;
+  let index: Map<string, T> | undefined;
+  return (value: string) => {
+    if (!searched) {
+      searched = true;
+      return findOption<T, G>(options, value);
+    }
+    if (!index) {
+      index = new Map();
+      const groups = isOptionGroups<T, G>(options) ? options : [{ options }];
+      for (const group of groups) {
+        for (const option of group.options) {
+          // Keep the first match in display order, just like findOption.
+          if (!index.has(option.value)) index.set(option.value, option);
+        }
+      }
+    }
+    return index.get(value);
+  };
+};

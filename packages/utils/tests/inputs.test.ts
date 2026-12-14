@@ -2,7 +2,7 @@ import type { KeyboardEvent } from "react";
 import { expect, it } from "vitest";
 
 import { isEnterKey } from "../src/keyboard.js";
-import { findOption, isOptionGroups } from "../src/option-groups.js";
+import { createOptionLookup, findOption, isOptionGroups } from "../src/option-groups.js";
 import { getMinuteOptions, HOUR_OPTIONS, isTimeValue, parseTimeText } from "../src/time.js";
 
 it.each([
@@ -28,16 +28,18 @@ it("Accio! covers every minute with padded, ordered values", () => {
   expect(HOUR_OPTIONS).toHaveLength(24);
   const minutes = getMinuteOptions(1);
   expect(minutes).toHaveLength(60);
+  const failures: string[] = [];
   for (const [hour, h] of HOUR_OPTIONS.entries()) {
     for (const [minute, m] of minutes.entries()) {
       const expected = new Date(Date.UTC(2026, 0, 1, hour, minute)).toISOString().slice(11, 16);
-      expect(parseTimeText(h + m)).toBe(expected);
+      if (parseTimeText(h + m) !== expected) failures.push(expected);
     }
   }
+  expect(failures).toEqual([]);
   expect(getMinuteOptions(15)).toEqual(["00", "15", "30", "45"]);
   expect(getMinuteOptions(60)).toEqual(["00"]);
 });
-it.each([0, -1, 0.5, NaN, Infinity])("Accio! rejects an invalid minute step of %s", (step) => {
+it.each([0, -1, 0.5, 61, NaN, Infinity])("Accio! rejects an invalid minute step of %s", (step) => {
   expect(() => getMinuteOptions(step)).toThrow(RangeError);
 });
 it.each([
@@ -67,4 +69,21 @@ it("Accio! finds the first match in display order and preserves item identity", 
   expect(findOption([second, first], "1")).toBe(second);
   expect(findOption(groups, "2")).toBeUndefined();
   expect(findOption([], "")).toBeUndefined();
+});
+
+it("Accio! preserves the first match across repeated flat and grouped lookups", () => {
+  const first = { value: "a" };
+  const other = { value: "b" };
+  const duplicate = { value: "a" };
+  const flat = createOptionLookup([first, other, duplicate]);
+  const grouped = createOptionLookup<typeof first, object>([
+    { label: "First", options: [first, other] },
+    { label: "Last", options: [duplicate] },
+  ]);
+  for (const lookup of [flat, grouped]) {
+    expect(lookup("b")).toBe(other);
+    expect(lookup("a")).toBe(first);
+    expect(lookup("missing")).toBeUndefined();
+    expect(lookup("b")).toBe(other);
+  }
 });

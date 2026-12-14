@@ -11,8 +11,8 @@ import { Input } from "@acciiio/ui/input";
 import { cn } from "cn";
 import { useState } from "react";
 
-const DEMO_FIELDS = ["Customer", "Contact person", "Phone", "Address"];
-const ERROR_FIELD = "Contact person";
+const DEMO_FIELDS = ["Customer", "Contact", "Phone", "Address"];
+const ERROR_FIELD = "Contact";
 
 export const LabInputLayout = () => {
   const [hasError, setHasError] = useState(false);
@@ -128,7 +128,7 @@ const FilterRowDemo = ({
           {hasMessage && <FieldMessage description="Enter at least two characters." />}
         </Field>
         <Field>
-          <FieldLabel htmlFor={`${idPrefix}-manager`}>Contact person</FieldLabel>
+          <FieldLabel htmlFor={`${idPrefix}-manager`}>Contact</FieldLabel>
           <Input id={`${idPrefix}-manager`} />
           {hasMessage && <FieldMessage />}
         </Field>

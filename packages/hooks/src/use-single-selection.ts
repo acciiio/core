@@ -1,6 +1,6 @@
 "use client";
 
-import { findOption, type OptionGroup } from "@acciiio/utils/option-groups";
+import { createOptionLookup, type OptionGroup } from "@acciiio/utils/option-groups";
 import { type KeyboardEvent, useMemo } from "react";
 
 import { useControllableValue } from "./use-controllable-value.js";
@@ -23,9 +23,10 @@ export const useSingleSelection = <T extends { value: string }, G>({
   onKeyDown,
 }: SingleSelectionProps<T, G>) => {
   const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
+  const lookup = useMemo(() => createOptionLookup<T, G>(options), [options]);
   const selectedOption = useMemo(
-    () => (currentValue === "" ? null : (findOption<T, G>(options, currentValue) ?? null)),
-    [options, currentValue],
+    () => (currentValue === "" ? null : (lookup(currentValue) ?? null)),
+    [lookup, currentValue],
   );
   const isClearable = currentValue !== "" && !disabled;
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {

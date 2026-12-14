@@ -26,10 +26,13 @@ test("Accio! invalid submit focuses the first field, then saves trimmed values a
   const save = form.getByRole("button", { name: "Save" });
   await save.click();
   await expect(form.getByText("Enter your name.")).toBeVisible();
+  await expect(form.getByText("Enter at least 8 characters.")).toBeVisible();
   await expect(form.locator("#name")).toBeFocused();
   await form.locator("#name").fill("  Hana Kim  ");
   await form.locator("#email").fill("kim@example.com");
   await form.locator("#password").fill("12345678");
+  await expect(form.locator("form")).toHaveAttribute("method", "post");
+  await expect(form.locator("#password")).not.toHaveAttribute("name");
   await form.locator("#memo").fill("  test  ");
   await save.click();
   await expect(form.locator("pre")).toContainText('"name": "Hana Kim"');

@@ -110,6 +110,7 @@ it("Accio! changes the selected calendar day", async () => {
   render(<DateInput defaultValue="2024-02-12" onChange={onChange} />);
   await user.click(screen.getByLabelText("Open calendar"));
   const grid = await screen.findByRole("grid");
+  expect(screen.getByRole("option", { name: "Feb" })).toBeTruthy();
   await user.click(within(grid).getByText("15"));
   expect(onChange).toHaveBeenCalledExactlyOnceWith("2024-02-15");
 });

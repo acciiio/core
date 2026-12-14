@@ -45,7 +45,8 @@ const FilterPanel = ({ initialKeyword, onKeywordChange }: FilterPanelProps) => {
 
 export const LabModalLive = () => {
   const [keyword, setKeyword] = useState("");
-  const filtered = LAB_ORDERS.filter((order) => order.customer.includes(keyword));
+  const query = keyword.toLowerCase();
+  const filtered = LAB_ORDERS.filter((order) => order.customer.toLowerCase().includes(query));
 
   const handleOpen = () => {
     openModal(() => <FilterPanel initialKeyword={keyword} onKeywordChange={setKeyword} />);
