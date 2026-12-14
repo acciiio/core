@@ -2,13 +2,21 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { userEvent } from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 
-import { Alert } from "../src/alert.js";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "../src/alert.js";
 import { Avatar, AvatarGroup } from "../src/avatar.js";
 import { Badge } from "../src/badge.js";
 import { Banner } from "../src/banner.js";
 import { CopyButton } from "../src/copy-button.js";
-import { Empty } from "../src/empty.js";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "../src/empty.js";
 import { ErrorState } from "../src/error-state.js";
+import { Kbd, KbdGroup } from "../src/kbd.js";
 import { LoadingOverlay } from "../src/loading-overlay.js";
 import { Progress } from "../src/progress.js";
 import { Result } from "../src/result.js";
@@ -154,4 +162,50 @@ it("only shows the tooltip when content actually overflows and tracks resizes", 
     fireEvent.pointerUp(updated, { pointerType: "touch" });
   });
   expect(await screen.findByRole("tooltip")).toBeTruthy();
+});
+
+it("Accio! composes notices, empty states, a linked badge and keyboard shortcuts", async () => {
+  const retry = vi.fn();
+  render(
+    <>
+      <Alert variant="info" dismissible>
+        <AlertTitle>Offline</AlertTitle>
+        <AlertDescription>Check your connection</AlertDescription>
+        <AlertAction>
+          <button type="button" onClick={retry}>
+            Retry
+          </button>
+        </AlertAction>
+      </Alert>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia>0</EmptyMedia>
+          <EmptyTitle>Nothing here</EmptyTitle>
+          <EmptyDescription>Start a search</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Badge variant="success" render={<a href="#search" />}>
+            Search
+          </Badge>
+          <KbdGroup>
+            <Kbd>Ctrl</Kbd>
+            <Kbd>K</Kbd>
+          </KbdGroup>
+        </EmptyContent>
+      </Empty>
+    </>,
+  );
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  expect(retry).toHaveBeenCalledOnce();
+  expect(screen.getByRole("status").textContent).toContain("Offline");
+  await user.click(screen.getByLabelText("Dismiss"));
+  expect(screen.queryByText("Offline")).toBeNull();
+  const search = screen.getByRole("link", { name: "Search" });
+  expect(search.getAttribute("href")).toBe("#search");
+  expect(search.getAttribute("data-variant")).toBe("success");
+  expect(screen.getByText("Ctrl").closest("[data-slot=kbd-group]")?.textContent).toBe("CtrlK");
+  expect(
+    screen.getByText("Nothing here").closest("[data-slot=empty-header]")?.textContent,
+  ).toContain("Start a search");
 });

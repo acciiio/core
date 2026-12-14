@@ -197,3 +197,21 @@ it("filters virtual commands and selects a previously unmounted item", async () 
   await user.keyboard("{Enter}");
   expect(run).toHaveBeenCalledExactlyOnceWith("499");
 });
+
+it("Accio! exposes real links with the current page size and disables the boundaries", () => {
+  const props = {
+    total: 200,
+    pageSize: 20,
+    getPageHref: (page: number, size: number) => `?page=${page}&size=${size}`,
+  };
+  const view = render(<Pagination {...props} page={5} />);
+  const link = (name: string) => screen.getByRole("link", { name });
+  expect(link("Previous page").getAttribute("href")).toBe("?page=4&size=20");
+  expect(link("Next page").getAttribute("href")).toBe("?page=6&size=20");
+  expect(link("Page 5").getAttribute("aria-current")).toBe("page");
+  expect(link("Page 10").getAttribute("href")).toBe("?page=10&size=20");
+  view.rerender(<Pagination {...props} page={1} />);
+  expect(screen.getByRole("button", { name: "Previous page" }).hasAttribute("disabled")).toBe(true);
+  view.rerender(<Pagination {...props} page={10} />);
+  expect(screen.getByRole("button", { name: "Next page" }).hasAttribute("disabled")).toBe(true);
+});

@@ -2,6 +2,16 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentGroup,
+  AttachmentMedia,
+  AttachmentTitle,
+  AttachmentTrigger,
+} from "../src/attachment.js";
 import { Autocomplete } from "../src/autocomplete.js";
 import { Button } from "../src/button.js";
 import { ColorPicker } from "../src/color-picker.js";
@@ -163,6 +173,9 @@ it("validates dropped files, syncs form data and releases preview URLs", async (
       ]),
     }),
   );
+  expect(screen.getByText("photo.png").closest("[data-slot=attachment]")?.textContent).toContain(
+    "2 bytes",
+  );
   const alert = screen.getByRole("alert").textContent;
   for (const reason of ["unsupported type", "file too large", "too many files"])
     expect(alert).toContain(reason);
@@ -266,4 +279,31 @@ it("restores the counter, file list and native submission on form reset", async 
   expect((new FormData(container.getElementsByTagName("form")[0]).get("files") as File).name).toBe(
     "initial.txt",
   );
+});
+
+it("Accio! keeps preview and remove actions independent in an attachment group", async () => {
+  const preview = vi.fn(),
+    remove = vi.fn();
+  render(
+    <AttachmentGroup>
+      <Attachment state="processing">
+        <AttachmentMedia>PDF</AttachmentMedia>
+        <AttachmentContent>
+          <AttachmentTitle>Brief</AttachmentTitle>
+        </AttachmentContent>
+        <AttachmentTrigger aria-label="Preview" onClick={preview} />
+        <AttachmentActions>
+          <AttachmentAction aria-label="Remove" onClick={remove} />
+        </AttachmentActions>
+      </Attachment>
+    </AttachmentGroup>,
+  );
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name: "Preview" }));
+  await user.click(screen.getByRole("button", { name: "Remove" }));
+  expect(preview).toHaveBeenCalledOnce();
+  expect(remove).toHaveBeenCalledOnce();
+  expect(
+    screen.getByText("Brief").closest("[data-slot=attachment]")?.getAttribute("data-state"),
+  ).toBe("processing");
 });

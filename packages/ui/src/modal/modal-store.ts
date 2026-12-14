@@ -26,7 +26,7 @@ export interface ModalEntry {
   resolve: (value: unknown) => void;
 }
 
-// Module-level store, so `openModal()` can be called from anywhere, like `toast()`.
+// Module-level store, so `openModal()` can be called from anywhere, like `toast.add()`.
 let entries: ModalEntry[] = [];
 let nextId = 0;
 const listeners = new Set<() => void>();

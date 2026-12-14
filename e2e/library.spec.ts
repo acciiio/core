@@ -187,3 +187,43 @@ test("keeps new example pages within phone width", async ({ page }) => {
   expect(overflow).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("opens a real pagination link and preserves the button-based picker", async ({ page }) => {
+  await openLab(page, "/lab/navigation");
+  const picker = page.getByRole("navigation", { name: "Pagination", exact: true });
+  await picker.getByRole("button", { name: "Next page" }).click();
+  await expect(picker.getByRole("button", { name: "Page 5", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await page
+    .getByRole("navigation", { name: "Example sections" })
+    .getByRole("link", { name: "Previous page" })
+    .click();
+  await expect(page).toHaveURL(/#steps$/);
+});
+
+test("keeps toast previews isolated and updates asynchronous errors in place", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await openLab(page, "/lab/toast");
+  const app = page.locator('[data-slot="toast-viewport"][data-position="top-center"]');
+  const preview = page.locator('[data-slot="toast-viewport"][data-position="bottom-right"]');
+  const recipes = page.locator("#recipes");
+  await recipes.getByRole("button", { name: "Connection failed" }).click();
+  const persistent = app.getByText("Unable to connect to the server");
+  await expect(persistent).toBeVisible();
+  await page.locator("#playground").getByRole("button", { name: "Preview", exact: true }).click();
+  await expect(preview.getByText("Saved", { exact: true })).toBeVisible();
+  await page.locator("#playground").getByRole("button", { name: "Dismiss all" }).click();
+  await expect(preview.locator('[data-slot="toast"]')).toHaveCount(0);
+  await expect(persistent).toBeVisible();
+  await persistent.hover();
+  await app.getByRole("button", { name: "Close toast" }).click();
+  await expect(persistent).toHaveCount(0);
+  await recipes.getByRole("button", { name: "Failure", exact: true }).click();
+  await expect(app.getByText("Saving…")).toBeVisible();
+  await expect(app.getByText("Save failed")).toBeVisible();
+  await expect(app.locator('[data-slot="toast"]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});

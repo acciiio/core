@@ -52,11 +52,21 @@ Run `pnpm dev` and open `/lab`. The header switches between light and dark mode.
 | `/lab/entry` | `search-input`, `formatted-input`, `tag-input`, `input-otp` |
 | `/lab/controls` | `slider`, `color-picker`, `input`, `select`, `date-input` |
 | `/lab/editing` | `rich-text-editor`, `textarea`, `autocomplete` |
-| `/lab/files` | `file-upload`, `image-preview` |
+| `/lab/toast` | `toast` |
+| `/lab/files` | `attachment`, `file-upload`, `image-preview` |
 | `/lab/layout` | `scroll-area`, `resizable`, `modal` |
 | `/lab/hierarchy` | `tree`, `tree-select` |
 
+### Migrating from Sonner
+
+Switch imports from `@acciiio/ui/sonner` to `@acciiio/ui/toast`. Mount `<Toaster position="top-center" />` once in the client providers. Replace `toast.success(message)` with `toast.add({ type: "success", title: message })` and `toast.dismiss(id)` with `toast.close(id)`. Set `timeout: 0` to keep a toast open. Use `toast.update(id, options)` for progress and handle rejections from `toast.promise`. Use a second manager from `createToastManager()` for an isolated preview.
+
 ### Working with the new controls
+
+- Use `AlertTitle`, `AlertDescription` and `AlertAction` inside `Alert` or `Banner`, or pass `title` and `action` directly. Compose an `Empty` with `EmptyHeader`, `EmptyMedia`, `EmptyTitle`, `EmptyDescription` and `EmptyContent`, or pass a title and description. `Result` and `ErrorState` use the same layout.
+- `Badge` accepts `render={<a href="#details" />}`. Wrap multiple `Kbd` elements in `KbdGroup`.
+- For linked pages, pass `getPageHref={(page, size) => "?page=" + page + "&size=" + size}` to `Pagination`, or compose `PaginationRoot` with content, items and links. The default buttons call `onPageChange`. Read the current page from the URL in link mode.
+- `Attachment` displays media, file metadata and actions. `FileUpload` uses it for local selections.
 
 - `Badge`, `Alert`, `Banner` and `Result` accept status variants. For unknown progress, pass `value={null}`. Use `Button` with `loading` and optional `loadingText` to prevent duplicate actions.
 - `CopyButton` takes the full string via `value` and reports clipboard success or failure via `onCopyResult`. `TruncatedText` accepts a string child and optional `lines`. Constrain its width so it can overflow.
