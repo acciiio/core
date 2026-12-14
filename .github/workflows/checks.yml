@@ -1,7 +1,7 @@
 name: Core checks
 
+# Pull requests run these checks; pushes to main run them through release.yml.
 on:
-  push:
   pull_request:
   release:
     types: [published]
