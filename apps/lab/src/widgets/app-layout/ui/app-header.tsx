@@ -8,11 +8,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@acciiio/ui/breadcrumb";
+import { Button } from "@acciiio/ui/button";
 import { Separator } from "@acciiio/ui/separator";
 import { SidebarTrigger } from "@acciiio/ui/sidebar";
+import { MoonIcon, SunIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
 import { NAV_ITEMS } from "../config/nav-items";
 
@@ -21,6 +23,7 @@ const NAV_ENTRIES = NAV_ITEMS.flatMap((item) => [item, ...(item.items ?? [])]);
 
 export const AppHeader = () => {
   // Typed nullable because of the root `pages/` folder (Pages Router); never null in the App Router.
+  const [dark, setDark] = useState(false);
   const pathname = usePathname() ?? "/";
   // The entries for this URL and the URLs above it: "/lab/input" → Lab, Input; "/" → Home.
   const crumbs = NAV_ENTRIES.filter(
@@ -50,6 +53,16 @@ export const AppHeader = () => {
           ))}
         </BreadcrumbList>
       </Breadcrumb>
+      <Button
+        className="ml-auto"
+        size="icon-sm"
+        variant="ghost"
+        aria-label="Dark mode"
+        aria-pressed={dark}
+        onClick={() => setDark(document.documentElement.classList.toggle("dark"))}
+      >
+        {dark ? <SunIcon /> : <MoonIcon />}
+      </Button>
     </header>
   );
 };

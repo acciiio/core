@@ -2,7 +2,6 @@
 
 import { Button } from "@acciiio/ui/button";
 import { toast } from "@acciiio/ui/sonner";
-import { Spinner } from "@acciiio/ui/spinner";
 import { SendIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -22,9 +21,8 @@ export const LabButtonAsync = () => {
   };
 
   return (
-    <Button disabled={isSending} aria-busy={isSending} onClick={handleSend}>
-      {isSending ? <Spinner data-icon="inline-start" /> : <SendIcon data-icon="inline-start" />}
-      {isSending ? "Sending" : "Request dispatch"}
+    <Button loading={isSending} loadingText="Sending" onClick={handleSend}>
+      <SendIcon data-icon="inline-start" /> Request dispatch
     </Button>
   );
 };

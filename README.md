@@ -36,6 +36,39 @@ Load the theme once in the app's Tailwind v4 stylesheet. It registers the compil
 
 Mount `TooltipProvider`, `ModalHost` and `Toaster` once as in `apps/lab/src/app/entrypoint/providers.tsx`.
 
+## UI reference
+
+Run `pnpm dev` and open `/lab`. The header switches between light and dark mode. Open **Example code** below an example to copy the running source. Imports are per module, for example `import { TreeSelect } from "@acciiio/ui/tree-select"`.
+
+| Lab page | Modules under `@acciiio/ui/` |
+| --- | --- |
+| `/lab/foundations` | `theme.css` includes success, warning and info palettes with foreground and border colors |
+| `/lab/notices` | `badge`, `alert`, `banner`, `progress` |
+| `/lab/utilities` | `copy-button`, `truncated-text`, `kbd` |
+| `/lab/states` | `empty`, `error-state`, `result`, `loading-overlay` |
+| `/lab/records` | `avatar`, `statistic`, `descriptions`, `timeline` |
+| `/lab/menus` | `dropdown-menu`, `context-menu`, `command` |
+| `/lab/navigation` | `tabs`, `segmented-control`, `accordion`, `steps`, `pagination` |
+| `/lab/entry` | `search-input`, `formatted-input`, `tag-input`, `input-otp` |
+| `/lab/controls` | `slider`, `color-picker`, `input`, `select`, `date-input` |
+| `/lab/editing` | `rich-text-editor`, `textarea`, `autocomplete` |
+| `/lab/files` | `file-upload`, `image-preview` |
+| `/lab/layout` | `scroll-area`, `resizable`, `modal` |
+| `/lab/hierarchy` | `tree`, `tree-select` |
+
+### Working with the new controls
+
+- `Badge`, `Alert`, `Banner` and `Result` accept status variants. For unknown progress, pass `value={null}`. Use `Button` with `loading` and optional `loadingText` to prevent duplicate actions.
+- `CopyButton` takes the full string via `value` and reports clipboard success or failure via `onCopyResult`. `TruncatedText` accepts a string child and optional `lines`. Constrain its width so it can overflow.
+- `Pagination` uses one-based page numbers and a positive page size. `Steps.current` is zero-based. `Command` is an inline keyboard picker. The app owns any keyboard shortcuts displayed by `Kbd`.
+- Pass `controlSize="sm"` or `"lg"` to `Input` and `Select` to match their heights. `DateRangeInput.presets` takes an array of label and range callbacks, evaluated on click. Use `CountedTextarea` from `textarea` for an optional character limit and counter.
+- `FormattedInput` takes a formatter for digit strings, displays separators and submits digits. `TagInput` submits repeated entries under one name. Associate a label with `InputOTP` via its `id`.
+- For remote `Autocomplete`, supply the result page as `options`, and pass `remote={{ onSearch, selectedOptions, loading, error }}`. Include previously selected items that may be absent from the current results in `selectedOptions`. The app manages request cancellation, retries and error messages.
+- `FileUpload` selects and previews local files. The app owns the upload request and server-side validation. With `name`, read the selection using `FormData.getAll`.
+- `Tree` and `TreeSelect` use unique string values and single selection. Left and Right control branches, Up and Down move focus, Enter selects. Use `expanded` and `onExpandedChange` to own expansion state.
+- `RichTextEditor` uses Tiptap. It reads and emits a structured `RichTextValue` document. With `name`, the form value is JSON text. Validate documents before storing or rendering them. Import the editor only on screens that need it.
+- `ModalLayout` accepts `fullScreen` or `fullScreen="mobile"`. Use `fixed` to choose which parts stay visible while scrolling.
+
 ## Verify
 
 - `pnpm lint` checks the workspace with Biome.

@@ -30,6 +30,8 @@ export interface ModalLayoutProps {
   fixed?: ModalFixed;
   /** The whole modal, e.g. its width: `sm:max-w-lg`. */
   className?: string;
+  /** Fill the viewport at all widths or only below the small breakpoint. */
+  fullScreen?: boolean | "mobile";
   /** Tailwind classes for each part, e.g. `footer: "*:flex-1"` for equal-width buttons. */
   classNames?: {
     header?: string;
@@ -52,6 +54,7 @@ export const ModalLayout = ({
   position,
   showCloseButton = true,
   fixed = "both",
+  fullScreen,
   className,
   classNames,
 }: ModalLayoutProps) => {
@@ -68,7 +71,16 @@ export const ModalLayout = ({
   const isFooterFixed = fixed === "both" || fixed === "footer";
 
   return (
-    <DialogContent position={position} showCloseButton={showCloseButton} className={className}>
+    <DialogContent
+      position={position}
+      showCloseButton={showCloseButton}
+      className={cn(
+        fullScreen === "mobile"
+          ? "max-sm:h-dvh max-sm:max-h-dvh max-sm:max-w-full max-sm:rounded-none max-sm:p-4"
+          : fullScreen && "h-dvh max-h-dvh max-w-full rounded-none sm:max-w-full",
+        className,
+      )}
+    >
       {isHeaderFixed && header}
       {/* No empty scroll area when there is nothing to scroll (e.g. a question with buttons). */}
       {(children || !isHeaderFixed || !isFooterFixed) && (

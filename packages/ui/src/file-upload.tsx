@@ -1,0 +1,159 @@
+"use client";
+
+import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
+import { cn } from "cn";
+import { UploadIcon, XIcon } from "lucide-react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+
+import { Button } from "./button.js";
+
+interface FileUploadProps {
+  label?: string;
+  disabled?: boolean;
+  multiple?: boolean;
+  accept?: string;
+  maxBytes?: number;
+  maxFiles?: number;
+  name?: string;
+  value?: File[];
+  defaultValue?: File[];
+  onChange?: (files: File[]) => void;
+  className?: string;
+}
+
+const FileThumbnail = ({ file }: { file: File }) => {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    const src = URL.createObjectURL(file);
+    setUrl(src);
+    return () => URL.revokeObjectURL(src);
+  }, [file]);
+  return (
+    <img alt="" src={url} width={40} height={40} className="size-10 rounded-md object-cover" />
+  );
+};
+
+const matches = (file: File, accept: string) =>
+  accept
+    .toLowerCase()
+    .split(",")
+    .some((token) => {
+      const type = token.trim();
+      if (type.startsWith(".")) return file.name.toLowerCase().endsWith(type);
+      if (type.endsWith("/*")) return file.type.startsWith(type.slice(0, -1));
+      return file.type === type;
+    });
+
+const keyOf = (file: File) => [file.name, file.size, file.lastModified].join(":");
+
+/** Selection and previews only. Enforce file constraints again on the receiving server. */
+export const FileUpload = ({
+  label = "Choose or drop files",
+  name,
+  disabled,
+  multiple,
+  accept,
+  maxBytes = Infinity,
+  maxFiles = Infinity,
+  value,
+  defaultValue = [],
+  onChange,
+  className,
+}: FileUploadProps) => {
+  const [files, setFiles] = useControllableValue(value, defaultValue, onChange);
+  const [errors, setErrors] = useState<string[]>([]);
+  const input = useRef<HTMLInputElement>(null);
+  const syncFiles = (selection = files) => {
+    const transfer = new DataTransfer();
+    for (const file of selection) transfer.items.add(file);
+    if (input.current) input.current.files = transfer.files;
+  };
+
+  const add = (incoming: FileList) => {
+    const next = multiple ? [...files] : [];
+    const rejected: string[] = [];
+    for (const file of Array.from(incoming)) {
+      if (accept && !matches(file, accept)) rejected.push(`${file.name}: unsupported type`);
+      else if (file.size > maxBytes) rejected.push(`${file.name}: file too large`);
+      else if (next.length >= (multiple ? maxFiles : 1))
+        rejected.push(`${file.name}: too many files`);
+      else if (!next.some((item) => keyOf(file) === keyOf(item))) next.push(file);
+    }
+    setErrors(rejected);
+    syncFiles();
+    if (next.length > (multiple ? files.length : 0)) setFiles(next);
+  };
+  // Preserve a selection made while the server HTML was still hydrating.
+  const hydrate = useEffectEvent(() => {
+    const incoming = input.current?.files;
+    if (!files.length && incoming?.length) add(incoming);
+  });
+  const reset = useEffectEvent(() => {
+    setErrors([]);
+    if (value === undefined) setFiles(defaultValue);
+    syncFiles(value ?? defaultValue);
+  });
+  useLayoutEffect(() => {
+    hydrate();
+    const form = input.current?.form;
+    if (!form) return;
+    const handleReset = (event: Event) =>
+      queueMicrotask(() => {
+        if (!event.defaultPrevented) reset();
+      });
+    form.addEventListener("reset", handleReset);
+    return () => form.removeEventListener("reset", handleReset);
+  }, []);
+  useLayoutEffect(syncFiles, [files]);
+  return (
+    <div data-slot="file-upload" className={cn("grid gap-2", className)}>
+      <label
+        className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed p-6 text-center text-sm focus-within:ring-2 focus-within:ring-ring hover:bg-muted has-disabled:opacity-50"
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => {
+          e.preventDefault();
+          if (!disabled) add(e.dataTransfer.files);
+        }}
+      >
+        <UploadIcon className="size-5" />
+        {label}
+        <input
+          ref={input}
+          type="file"
+          className="sr-only"
+          name={name}
+          accept={accept}
+          multiple={multiple}
+          disabled={disabled}
+          onChange={(e) => {
+            if (e.target.files) add(e.target.files);
+          }}
+        />
+      </label>
+      {errors.length > 0 && (
+        <div role="alert" className="text-sm break-words text-destructive">
+          {errors.join(", ")}
+        </div>
+      )}
+      {files.map((file) => (
+        <div key={keyOf(file)} className="flex min-w-0 items-center gap-3 text-sm">
+          {file.type.startsWith("image/") && <FileThumbnail file={file} />}
+          <span className="min-w-0 flex-1 truncate">{file.name}</span>
+          <Button
+            type="button"
+            size="icon-sm"
+            variant="ghost"
+            disabled={disabled}
+            aria-label={`Remove ${file.name}`}
+            onClick={() => {
+              setErrors([]);
+              setFiles(files.filter((item) => item !== file));
+            }}
+          >
+            <XIcon />
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+};

@@ -1,0 +1,181 @@
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../src/accordion.js";
+import { Command } from "../src/command.js";
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from "../src/context-menu.js";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "../src/dropdown-menu.js";
+import { Pagination } from "../src/pagination.js";
+import { SegmentedControl } from "../src/segmented-control.js";
+import { Steps } from "../src/steps.js";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../src/tabs.js";
+
+it("supports checkbox, radio and nested menu actions", async () => {
+  const choose = vi.fn();
+  render(
+    <DropdownMenu>
+      <DropdownMenuTrigger>Options</DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuCheckboxItem closeOnClick={false}>Show</DropdownMenuCheckboxItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuRadioGroup defaultValue="light">
+          <DropdownMenuRadioItem value="dark" closeOnClick={false}>
+            Dark
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
+          <DropdownMenuContent side="right">
+            <DropdownMenuItem onClick={choose}>CSV</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>,
+  );
+  const user = userEvent.setup();
+  await user.click(screen.getByText("Options"));
+  await user.click(await screen.findByText("Show"));
+  expect(screen.getByRole("menuitemcheckbox").getAttribute("aria-checked")).toBe("true");
+  await user.click(screen.getByText("Dark"));
+  expect(screen.getByRole("menuitemradio").getAttribute("aria-checked")).toBe("true");
+  await user.click(screen.getByText("Export"));
+  const csv = await screen.findByText("CSV");
+  await waitFor(() => expect(getComputedStyle(csv).pointerEvents).not.toBe("none"));
+  csv.focus();
+  await user.keyboard("{Enter}");
+  expect(choose).toHaveBeenCalledOnce();
+});
+
+it("opens contextual actions on right click", async () => {
+  render(
+    <ContextMenu>
+      <ContextMenuTrigger>Target</ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>Rename</ContextMenuItem>
+      </ContextMenuContent>
+    </ContextMenu>,
+  );
+  fireEvent.contextMenu(screen.getByText("Target"), { button: 2 });
+  expect(await screen.findByRole("menuitem")).toBeTruthy();
+});
+
+it("switches tab panels and view options", async () => {
+  const onChange = vi.fn();
+  render(
+    <>
+      <Tabs defaultValue="a">
+        <TabsList variant="line">
+          <TabsTrigger value="a">A</TabsTrigger>
+          <TabsTrigger value="b">B</TabsTrigger>
+        </TabsList>
+        <TabsContent value="a">One</TabsContent>
+        <TabsContent value="b">Two</TabsContent>
+      </Tabs>
+      <Tabs>
+        <TabsList />
+      </Tabs>
+      <SegmentedControl
+        label="Layout"
+        defaultValue="grid"
+        onChange={onChange}
+        options={[
+          { value: "grid", label: "Grid" },
+          { value: "list", label: "List" },
+        ]}
+      />
+    </>,
+  );
+  const user = userEvent.setup();
+  await user.click(screen.getByText("B"));
+  await waitFor(() => expect(screen.getByRole("tabpanel").textContent).toBe("Two"));
+  await user.click(screen.getByText("List"));
+  expect(onChange.mock.calls[0][0]).toBe("list");
+});
+
+it("keeps both accordion panels open in multiple mode", async () => {
+  render(
+    <Accordion multiple>
+      {["First", "Second"].map((text) => (
+        <AccordionItem key={text} value={text}>
+          <AccordionTrigger>{text}</AccordionTrigger>
+          <AccordionContent>{text} body</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>,
+  );
+  const user = userEvent.setup();
+  for (const text of ["First", "Second"]) await user.click(screen.getByText(text));
+  expect(screen.getAllByRole("button", { expanded: true })).toHaveLength(2);
+});
+
+it("identifies the current step and pages over large collections without rendering every page", async () => {
+  const size = vi.fn(),
+    change = vi.fn();
+  render(
+    <>
+      <Steps
+        current={1}
+        steps={[
+          { label: "Upload" },
+          { label: "Review", description: "Check" },
+          { label: "Submit" },
+        ]}
+      />
+      <Pagination
+        total={200000}
+        defaultPage={8}
+        onPageChange={change}
+        pageSizes={[10, 20]}
+        onPageSizeChange={size}
+      />
+    </>,
+  );
+  expect(screen.getByText("Check").closest("li")?.getAttribute("aria-current")).toBe("step");
+  const nav = within(screen.getByRole("navigation"));
+  expect(nav.getAllByRole("button")).toHaveLength(7);
+  const user = userEvent.setup();
+  await user.click(nav.getByLabelText("Next page"));
+  expect(change).toHaveBeenLastCalledWith(9);
+  await user.click(nav.getByLabelText("Previous page"));
+  expect(change).toHaveBeenLastCalledWith(8);
+  await user.click(nav.getByLabelText("Page 20000"));
+  expect(nav.getByLabelText("Next page").hasAttribute("disabled")).toBe(true);
+  await user.selectOptions(nav.getByLabelText("Items per page"), "20");
+  expect(size).toHaveBeenCalledWith(20);
+  expect(change).toHaveBeenLastCalledWith(1);
+});
+
+it("filters commands and runs the keyboard selection", async () => {
+  const run = vi.fn();
+  render(
+    <Command
+      items={[
+        { value: "new", label: "New", shortcut: "N" },
+        { value: "open", label: "Open" },
+      ]}
+      onSelect={run}
+    />,
+  );
+  const user = userEvent.setup();
+  await user.type(screen.getByRole("combobox"), "ope");
+  expect(screen.queryByText("New")).toBeNull();
+  await user.keyboard("{Enter}");
+  expect(run).toHaveBeenCalledWith("open");
+});

@@ -6,6 +6,7 @@ import { CalendarIcon } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
 import type { DateRange } from "react-day-picker";
 
+import { Button } from "./button.js";
 import { Calendar } from "./calendar.js";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "./input-group.js";
 import { ParsedTextInput } from "./parsed-text-input.js";
@@ -40,7 +41,10 @@ const CalendarPopover = ({ open, onOpenChange, disabled, children }: CalendarPop
         >
           <CalendarIcon />
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-auto p-0">
+        <PopoverContent
+          align="end"
+          className="max-h-(--available-height) w-auto max-w-(--available-width) gap-0 overflow-auto p-0"
+        >
           {children}
         </PopoverContent>
       </Popover>
@@ -114,6 +118,7 @@ type DateRangeInputProps = Omit<
   ComponentProps<"input">,
   "value" | "defaultValue" | "onChange" | "type"
 > & {
+  presets?: { label: string; range: () => DateRangeValue }[];
   value?: DateRangeValue;
   defaultValue?: DateRangeValue;
   onChange?: (value: DateRangeValue) => void;
@@ -126,6 +131,7 @@ type DateRangeInputProps = Omit<
 export const DateRangeInput = ({
   value,
   defaultValue = EMPTY_DATE_RANGE,
+  presets,
   onChange,
   name,
   disabled,
@@ -181,6 +187,24 @@ export const DateRangeInput = ({
         onOpenChange={handleOpenChange}
         disabled={disabled || readOnly}
       >
+        {presets && (
+          <div className="flex flex-wrap gap-1 border-b p-2">
+            {presets.map(({ label, range }) => (
+              <Button
+                key={label}
+                size="sm"
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  handleChange(range());
+                  handleOpenChange(false);
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        )}
         <Calendar
           {...CALENDAR_PROPS}
           mode="range"

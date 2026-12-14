@@ -30,10 +30,13 @@
     "@acciiio/utils": "workspace:^",
     "@base-ui/react": "^1.9.0",
     "@tanstack/react-virtual": "^3.14.34",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.91.0",
     "react-day-picker": "^10.0.2",
+    "react-resizable-panels": "^4.27.3",
     "sonner": "^2.0.8"
   },
   "peerDependencies": {

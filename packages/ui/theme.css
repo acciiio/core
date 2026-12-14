@@ -3,6 +3,15 @@
 @source "./dist";
 
 @theme inline {
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-border: var(--info-border);
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -46,6 +55,15 @@
 }
 
 :root {
+  --success: oklch(0.97 0.025 156);
+  --success-foreground: oklch(0.37 0.09 156);
+  --success-border: oklch(0.81 0.075 156);
+  --warning: oklch(0.97 0.025 72);
+  --warning-foreground: oklch(0.37 0.09 72);
+  --warning-border: oklch(0.81 0.075 72);
+  --info: oklch(0.97 0.025 252);
+  --info-foreground: oklch(0.37 0.09 252);
+  --info-border: oklch(0.81 0.075 252);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -81,6 +99,15 @@
 }
 
 .dark {
+  --success: oklch(0.26 0.045 156);
+  --success-foreground: oklch(0.89 0.075 156);
+  --success-border: oklch(0.48 0.08 156);
+  --warning: oklch(0.26 0.045 72);
+  --warning-foreground: oklch(0.89 0.075 72);
+  --warning-border: oklch(0.48 0.08 72);
+  --info: oklch(0.26 0.045 252);
+  --info-foreground: oklch(0.89 0.075 252);
+  --info-border: oklch(0.48 0.08 252);
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);

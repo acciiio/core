@@ -42,6 +42,13 @@ export interface AutocompleteOption {
   disabled?: boolean;
 }
 
+/** Pass only the current page in options. Keep selections outside that page in selectedOptions. */
+interface RemoteSearch<T> {
+  onSearch: (query: string) => void;
+  selectedOptions?: T[];
+  loading?: boolean;
+  error?: string;
+}
 type AutocompleteBaseProps<T extends AutocompleteOption, G extends object> = Omit<
   ComponentProps<"button">,
   "value" | "defaultValue" | "onChange" | "children"
@@ -51,6 +58,7 @@ type AutocompleteBaseProps<T extends AutocompleteOption, G extends object> = Omi
    * options and groups reach the render props typed when the data has a declared type.
    */
   options: T[] | (G & OptionGroup<T>)[];
+  remote?: RemoteSearch<T>;
   /** Renders the inside of one list item; defaults to its `label`. Search still matches `label`. */
   renderOption?: (option: NoInfer<T>) => ReactNode;
   /** Renders the inside of a group heading; defaults to its `label`. */
@@ -114,12 +122,19 @@ const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
   disabled,
   placeholder = "Select an option",
   searchPlaceholder,
+  remote,
   emptyText,
   className,
   onKeyDown,
   ...props
 }: Omit<AutocompleteSingleProps<T, G>, "multiple">) => {
-  const { selectedOption, isClearable, handleChange, handleKeyDown } = useSingleSelection<T, G>({
+  const {
+    currentValue,
+    selectedOption: local,
+    isClearable,
+    handleChange,
+    handleKeyDown,
+  } = useSingleSelection<T, G>({
     options,
     value,
     defaultValue,
@@ -127,7 +142,9 @@ const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
     disabled,
     onKeyDown,
   });
-  const { listProps, virtualizerRef } = useComboboxItems<T, G>(options);
+  const selectedOption =
+    local ?? remote?.selectedOptions?.find((item) => item.value === currentValue) ?? null;
+  const { listProps, virtualizerRef } = useComboboxItems<T, G>(options, remote);
 
   return (
     <Combobox
@@ -169,6 +186,8 @@ const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
         renderGroupLabel={renderGroupLabel}
         searchPlaceholder={searchPlaceholder}
         emptyText={emptyText}
+        loading={remote?.loading}
+        error={remote?.error}
       />
     </Combobox>
   );
@@ -186,6 +205,7 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
   disabled,
   placeholder = "Select an option",
   searchPlaceholder,
+  remote,
   emptyText,
   className,
   onKeyDown,
@@ -193,11 +213,16 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
 }: Omit<AutocompleteMultipleProps<T, G>, "multiple">) => {
   // Kept here even when uncontrolled, so chips, the clear button, and Backspace/Delete can change it.
   const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
-  const { listProps, virtualizerRef } = useComboboxItems<T, G>(options);
+  const { listProps, virtualizerRef } = useComboboxItems<T, G>(options, remote);
   const lookup = useMemo(() => createOptionLookup<T, G>(options), [options]);
   const selectedOptions = useMemo(
-    () => currentValue.map(lookup).filter((option) => option !== undefined),
-    [lookup, currentValue],
+    () =>
+      currentValue
+        .map(
+          (value) => lookup(value) ?? remote?.selectedOptions?.find((item) => item.value === value),
+        )
+        .filter((option) => option !== undefined),
+    [lookup, currentValue, remote?.selectedOptions],
   );
   const isClearable = selectedOptions.length > 0 && !disabled;
 
@@ -279,6 +304,8 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
         renderGroupLabel={renderGroupLabel}
         searchPlaceholder={searchPlaceholder}
         emptyText={emptyText}
+        loading={remote?.loading}
+        error={remote?.error}
       />
     </Combobox>
   );
@@ -335,6 +362,7 @@ const VIRTUAL_LIST_THRESHOLD = 200;
 // Base UI recognizes groups by an `items` array; it filters inside each group and drops empty ones.
 const useComboboxItems = <T extends AutocompleteOption, G>(
   options: T[] | (G & OptionGroup<T>)[],
+  remote?: RemoteSearch<T>,
 ) => {
   const virtualizerRef = useRef<VirtualListHandle | null>(null);
   const items = useMemo(
@@ -352,19 +380,26 @@ const useComboboxItems = <T extends AutocompleteOption, G>(
   ) => {
     virtualizerRef.current?.highlight(index, reason !== "pointer");
   };
-  const handleInputChange = () => virtualizerRef.current?.resetScroll();
+  const handleInputChange = (query: string) => {
+    virtualizerRef.current?.resetScroll();
+    remote?.onSearch(query);
+  };
   return {
     listProps: {
-      items,
+      items: remote?.loading || remote?.error ? [] : items,
+      filter: remote ? null : undefined,
+      isItemEqualToValue: remote ? (a: T, b: T) => a.value === b.value : undefined,
       virtualized,
       onItemHighlighted: virtualized ? handleHighlight : undefined,
-      onInputValueChange: virtualized ? handleInputChange : undefined,
+      onInputValueChange: virtualized || remote ? handleInputChange : undefined,
     },
     virtualizerRef: virtualized ? virtualizerRef : undefined,
   };
 };
 
 interface AutocompletePopupProps<T extends AutocompleteOption, G extends object> {
+  loading?: boolean;
+  error?: string;
   virtualizerRef?: RefObject<VirtualListHandle | null>;
   renderOption?: (option: T) => ReactNode;
   renderGroupLabel?: (group: G & OptionGroup<T>) => ReactNode;
@@ -378,6 +413,8 @@ const AutocompletePopup = <T extends AutocompleteOption, G extends object>({
   renderGroupLabel,
   searchPlaceholder = "Search",
   emptyText = "No results found.",
+  loading,
+  error,
 }: AutocompletePopupProps<T, G>) => {
   const renderItem = (option: T) => (
     <ComboboxItem key={option.value} value={option} disabled={option.disabled}>
@@ -392,7 +429,13 @@ const AutocompletePopup = <T extends AutocompleteOption, G extends object>({
           <SearchIcon />
         </InputGroupAddon>
       </ComboboxInput>
-      <ComboboxEmpty>{emptyText}</ComboboxEmpty>
+      {loading || error ? (
+        <div className="p-3 text-sm" role={loading ? "status" : "alert"}>
+          {loading ? "Loading…" : error}
+        </div>
+      ) : (
+        <ComboboxEmpty>{emptyText}</ComboboxEmpty>
+      )}
       {virtualizerRef ? (
         <VirtualAutocompleteList<T> ref={virtualizerRef} renderOption={renderOption} />
       ) : (

@@ -37,7 +37,7 @@ export const SelectValue = ({ className, ...props }: SelectValueProps) => {
 };
 
 type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
-  size?: "sm" | "default";
+  size?: "sm" | "default" | "lg";
 };
 
 export const SelectTrigger = ({
@@ -51,7 +51,7 @@ export const SelectTrigger = ({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-md border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex w-fit items-center justify-between gap-1.5 rounded-md border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-9 data-[size=lg]:h-10 data-[size=sm]:h-8 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
@@ -209,6 +209,7 @@ type SelectProps<T extends SelectOption, G extends object> = Omit<
    * options and groups reach the render props typed when the data has a declared type.
    */
   options: T[] | (G & OptionGroup<T>)[];
+  controlSize?: SelectTriggerProps["size"];
   /** Renders the inside of one list item; defaults to its `label`. */
   renderOption?: (option: NoInfer<T>) => ReactNode;
   /** Renders the inside of a group heading; defaults to its `label`. */
@@ -227,6 +228,7 @@ export const Select = <T extends SelectOption, G extends object = object>({
   renderOption,
   renderGroupLabel,
   renderValue,
+  controlSize,
   value,
   defaultValue = "",
   onChange,
@@ -264,6 +266,7 @@ export const Select = <T extends SelectOption, G extends object = object>({
         className={cn("group/selection relative w-full", className)}
       >
         <SelectTrigger
+          size={controlSize}
           className={cn("w-full", CHEVRON_SWAP_CLASSES)}
           onKeyDown={handleKeyDown}
           {...props}

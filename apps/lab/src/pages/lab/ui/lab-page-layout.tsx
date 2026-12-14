@@ -16,14 +16,15 @@ export const LabPageLayout = ({ title, description, children }: LabPageLayoutPro
   return (
     <div className="@container mx-auto w-full max-w-6xl pt-3 pb-16 sm:px-3 lg:px-6 lg:pt-6">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight @lg:text-3xl">{title}</h1>
         {title !== "Lab" && (
           <Link
             href="/lab"
+            aria-label="All components"
             className="flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-muted"
           >
             <LayoutGridIcon className="size-3.5" />
-            All components
+            <span className="hidden @sm:inline">All components</span>
           </Link>
         )}
       </div>
