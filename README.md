@@ -66,7 +66,9 @@ The **Release** workflow calls these checks as a reusable job, and publishes onl
 
 The three packages are published publicly to npm under the `@acciiio` organization with Changesets and npm trusted publishing. No npm token is stored: GitHub Actions publishes through OIDC with provenance.
 
-`main` is protected. Every change goes through a pull request, and the `verify` check must pass before it can be merged. Merged branches are deleted automatically.
+`main` is protected. Every change goes through a pull request, and the `verify` check must pass before it can be merged. Only organization owners can merge (ruleset **Owner merges only**); nobody can push to `main` directly. Merged branches are deleted automatically.
+
+Workflows pin every action to a commit SHA, and the repository refuses unpinned actions. Dependabot proposes pin updates weekly, a week after each release. Review the action's release notes before merging one.
 
 ### Every change
 
