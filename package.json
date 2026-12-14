@@ -1,0 +1,27 @@
+{
+  "name": "acciiio-core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm build:packages && pnpm -r --parallel run dev",
+    "build:packages": "pnpm --filter \"./packages/*\" run build",
+    "build": "pnpm build:packages && pnpm --filter @acciiio/lab run build",
+    "lint": "biome check",
+    "lint:fix": "biome check --write"
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "typescript": "^7.0.2"
+  }
+}

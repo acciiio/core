@@ -1,0 +1,33 @@
+import { ChevronDownIcon, CodeXmlIcon } from "lucide-react";
+import type { ReactNode } from "react";
+
+import { LabCodeCopyButton } from "./lab-code-copy-button";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+interface LabCodeExampleProps {
+  /** The example's own file in `pages/lab/ui`; its source is read on the server, so the code shown is the code that runs. */
+  file: string;
+  children: ReactNode;
+}
+
+export const LabCodeExample = async ({ file, children }: LabCodeExampleProps) => {
+  const code = await readFile(join(process.cwd(), "src/pages/lab/ui", file), "utf8");
+
+  return (
+    <>
+      {children}
+      <details className="group/code mt-4 border-t">
+        <summary className="flex w-fit cursor-pointer list-none items-center gap-2 pt-3 text-xs font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+          <CodeXmlIcon className="size-4" />
+          예제 코드
+          <ChevronDownIcon className="size-3.5 group-open/code:rotate-180" />
+        </summary>
+        <div className="relative mt-3">
+          <LabCodeCopyButton code={code} />
+          <pre className="max-h-96 overflow-auto rounded-md bg-muted p-4 pr-12 text-xs">{code}</pre>
+        </div>
+      </details>
+    </>
+  );
+};
