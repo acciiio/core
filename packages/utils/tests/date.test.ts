@@ -32,14 +32,16 @@ describe("calendar dates", () => {
     expect(toDate(value)).toBeUndefined();
   });
   it("Accio! checks month ends across a full Gregorian leap cycle", () => {
+    const failures: string[] = [];
     for (let year = 1800; year < 2200; year++) {
       for (let month = 1; month <= 12; month++) {
         const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
         const prefix = `${year}-${String(month).padStart(2, "0")}-`;
-        expect(isDateValue(prefix + last)).toBe(true);
-        expect(isDateValue(prefix + (last + 1))).toBe(false);
+        if (!isDateValue(prefix + last)) failures.push(prefix + last);
+        if (isDateValue(prefix + (last + 1))) failures.push(prefix + (last + 1));
       }
     }
+    expect(failures).toEqual([]);
   });
   it.each(["20260105", " 2026-1-5 ", "2026/01/05", "2026. 1. 5.", "2026.01.05"])(
     "Accio! normalizes %s",

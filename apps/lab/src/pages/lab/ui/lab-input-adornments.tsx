@@ -64,7 +64,7 @@ export const LabInputAdornments = () => {
       </Field>
       <Field>
         <FieldLabel htmlFor="adorn-password">Password</FieldLabel>
-        <PasswordInput id="adorn-password" defaultValue="secret123" autoComplete="off" />
+        <PasswordInput id="adorn-password" autoComplete="new-password" />
       </Field>
       <Field>
         <FieldLabel htmlFor="adorn-count">Character count</FieldLabel>

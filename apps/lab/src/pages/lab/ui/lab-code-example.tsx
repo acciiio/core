@@ -12,6 +12,9 @@ interface LabCodeExampleProps {
 }
 
 export const LabCodeExample = async ({ file, children }: LabCodeExampleProps) => {
+  if (!/^lab-[a-z0-9-]+\.tsx$/.test(file)) {
+    throw new Error("Invalid Lab example filename");
+  }
   const code = await readFile(join(process.cwd(), "src/pages/lab/ui", file), "utf8");
 
   return (

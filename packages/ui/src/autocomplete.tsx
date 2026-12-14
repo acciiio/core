@@ -2,7 +2,7 @@
 
 import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { useSingleSelection } from "@acciiio/hooks/use-single-selection";
-import { findOption, isOptionGroups, type OptionGroup } from "@acciiio/utils/option-groups";
+import { createOptionLookup, isOptionGroups, type OptionGroup } from "@acciiio/utils/option-groups";
 import type { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { cn } from "cn";
 import { SearchIcon, XIcon } from "lucide-react";
@@ -194,25 +194,10 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
   // Kept here even when uncontrolled, so chips, the clear button, and Backspace/Delete can change it.
   const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
   const { listProps, virtualizerRef } = useComboboxItems<T, G>(options);
-  // Build one index for all chips. As with findOption, the first matching value wins.
-  const needsIndex = currentValue.length > 1;
-  const byValue = useMemo(() => {
-    if (!needsIndex) return null;
-    const index = new Map<string, T>();
-    const groups = isOptionGroups<T, G>(options) ? options : [{ options }];
-    for (const group of groups) {
-      for (const option of group.options) {
-        if (!index.has(option.value)) index.set(option.value, option);
-      }
-    }
-    return index;
-  }, [options, needsIndex]);
+  const lookup = useMemo(() => createOptionLookup<T, G>(options), [options]);
   const selectedOptions = useMemo(
-    () =>
-      currentValue
-        .map((value) => (byValue ? byValue.get(value) : findOption<T, G>(options, value)))
-        .filter((option) => option !== undefined),
-    [byValue, currentValue, options],
+    () => currentValue.map(lookup).filter((option) => option !== undefined),
+    [lookup, currentValue],
   );
   const isClearable = selectedOptions.length > 0 && !disabled;
 

@@ -64,6 +64,10 @@ export const Calendar = ({
   components,
   ...props
 }: CalendarProps) => {
+  const monthFormatter = React.useMemo(
+    () => new Intl.DateTimeFormat(locale?.code ?? "en-US", { month: "short" }),
+    [locale?.code],
+  );
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
@@ -76,7 +80,7 @@ export const Calendar = ({
       captionLayout={captionLayout}
       locale={locale}
       formatters={{
-        formatMonthDropdown: (date) => date.toLocaleString(locale?.code, { month: "short" }),
+        formatMonthDropdown: (date) => monthFormatter.format(date),
         ...formatters,
       }}
       classNames={{

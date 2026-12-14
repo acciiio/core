@@ -131,7 +131,7 @@ it("Accio! toggles password masking without clearing the input or submitting", a
         <FieldLabel required htmlFor="password">
           Password
         </FieldLabel>
-        <PasswordInput id="password" required />
+        <PasswordInput id="password" required {...{ type: "text" }} />
       </Field>
     </form>,
   );

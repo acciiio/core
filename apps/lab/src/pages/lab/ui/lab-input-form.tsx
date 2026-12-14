@@ -40,7 +40,12 @@ export const LabInputForm = () => {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <form noValidate onSubmit={form.handleSubmit(handleSave)} className="flex flex-col gap-6">
+      <form
+        method="post"
+        noValidate
+        onSubmit={form.handleSubmit(handleSave)}
+        className="flex flex-col gap-6"
+      >
         <FieldGroup>
           <Controller
             name="name"
@@ -95,8 +100,10 @@ export const LabInputForm = () => {
                 <FieldLabel htmlFor={field.name} required>
                   Password
                 </FieldLabel>
+                {/* The demo validates locally. Omit the password from native form submissions. */}
                 <PasswordInput
                   {...field}
+                  name={undefined}
                   id={field.name}
                   autoComplete="new-password"
                   aria-invalid={fieldState.invalid}

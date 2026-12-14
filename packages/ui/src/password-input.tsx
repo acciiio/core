@@ -12,7 +12,7 @@ export const PasswordInput = ({ className, disabled, ...props }: PasswordInputPr
 
   return (
     <InputGroup data-disabled={disabled} className={className}>
-      <InputGroupInput type={isVisible ? "text" : "password"} disabled={disabled} {...props} />
+      <InputGroupInput {...props} disabled={disabled} type={isVisible ? "text" : "password"} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton
           size="icon-xs"

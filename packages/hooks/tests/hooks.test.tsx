@@ -101,3 +101,17 @@ it.each(["Delete", "Backspace"])("Accio! clears on %s only for an enabled select
   expect(onChange).toHaveBeenCalledExactlyOnceWith("");
   expect(onKeyDown).toHaveBeenCalledTimes(4);
 });
+
+it("Accio! refreshes indexed selections when the option list changes", () => {
+  const { result, rerender } = renderHook(
+    (options: typeof OPTIONS) => useSingleSelection({ options, defaultValue: "a" }),
+    { initialProps: OPTIONS },
+  );
+  act(() => result.current.handleChange("b"));
+  expect(result.current.selectedOption).toBe(OPTIONS[1]);
+  const replacement = { value: "b" };
+  rerender([replacement]);
+  expect(result.current.selectedOption).toBe(replacement);
+  rerender([]);
+  expect(result.current.selectedOption).toBeNull();
+});

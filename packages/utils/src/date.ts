@@ -1,4 +1,4 @@
-import { lightFormat } from "date-fns";
+import { lightFormat } from "date-fns/lightFormat";
 
 // Date values are "YYYY-MM-DD" strings, not `Date` objects, so time zones never shift the day.
 const DATE_VALUE_PATTERN = /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])$/;
