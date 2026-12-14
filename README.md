@@ -10,6 +10,12 @@ pnpm dev
 Open `/lab` on the development server. Changes in all three packages compile in watch mode.
 The Lab and its form examples are private to this workspace. Production builds return 404 for Lab routes.
 
+The packages are published on npm. Install the ones an app imports:
+
+```sh
+pnpm add @acciiio/ui @acciiio/hooks @acciiio/utils
+```
+
 | Path | Import example |
 | --- | --- |
 | `packages/ui` | `import { Button } from "@acciiio/ui/button"` |
@@ -17,7 +23,7 @@ The Lab and its form examples are private to this workspace. Production builds r
 | `packages/utils` | `import { isDateValue } from "@acciiio/utils/date"` |
 
 Use a subpath for each module. Install each package the app imports directly.
-Use React 19.3.1 or later within React 19 and the same version of React DOM.
+Use React 19.3.1 or later within React 19 and the same version of React DOM. `@acciiio/ui` also needs Tailwind CSS v4.
 Load the theme once in the app's Tailwind v4 stylesheet. It registers the compiled UI files for class detection.
 
 ```css
@@ -58,20 +64,47 @@ The **Release** workflow calls these checks as a reusable job, and publishes onl
 
 ## Release
 
-The three packages are published publicly to npm under the `@acciiio` organization with Changesets and npm trusted publishing (no npm token is stored).
+The three packages are published publicly to npm under the `@acciiio` organization with Changesets and npm trusted publishing. No npm token is stored: GitHub Actions publishes through OIDC with provenance.
 
-1. In a pull request that changes a published package, run `pnpm changeset`, pick the packages and the bump type, and commit the generated file. While the version is 0.x, use `minor` for breaking changes.
-2. After the pull request is merged, the **Release** workflow runs the checks and then opens or updates a **Version Packages** pull request with the new versions and changelogs. Merging feature pull requests does not publish.
-3. Pull requests opened by the workflow do not start other workflows, so start the required checks by hand: `gh workflow run checks.yml --ref changeset-release/main`.
-4. Merge the **Version Packages** pull request. The Release workflow runs the checks on `main` again and publishes only if they pass, then pushes git tags and GitHub releases.
+`main` is protected. Every change goes through a pull request, and the `verify` check must pass before it can be merged. Merged branches are deleted automatically.
 
-`pnpm check:packages` builds the packages and lints each packed archive with publint.
+### Every change
 
-The first version of each package must be published by hand, because npm accepts a trusted publisher only for a package that already exists. Run `npm login`, then `pnpm release`. Then, on npmjs.com, add a trusted publisher to each package: GitHub Actions, repository `acciiio/core`, workflow `release.yml`.
+1. Work on a branch. If the change touches `packages/ui`, `packages/hooks` or `packages/utils`, run `pnpm changeset` in a terminal, pick the packages and the bump type, write one line for the changelog, and commit the generated `.changeset/*.md` file with the code. Changes to the Lab, tests, docs or CI need no changeset.
+2. Push, open a pull request, wait for `verify` and merge it. Merging does not publish.
+
+| Change | Bump while on 0.x |
+| --- | --- |
+| Bug fix or internal improvement | `patch` |
+| New feature | `minor` |
+| Breaking change | `minor` |
+
+### Publishing
+
+1. When `main` has changesets, the **Release** workflow opens or updates a **Version Packages** pull request with the new versions and changelogs. Later changesets are added to the same pull request.
+2. GitHub holds the checks of that pull request until a maintainer allows them. Click **Approve and run workflows** on the pull request.
+3. When `verify` passes, merge the **Version Packages** pull request. This is the release. The Release workflow runs the checks on `main` again, publishes only if they pass, then creates a git tag and a GitHub release for each published package.
+4. Follow it under **Actions → Release**. Apps update with `pnpm up @acciiio/ui`.
+
+`pnpm check:packages` builds the packages and lints each packed archive with publint. CI runs the same lint.
+
+### Adding a package
+
+npm accepts a trusted publisher only for a package that already exists, so publish its first version by hand from an interactive terminal (not through an editor or agent), then connect it:
+
+```sh
+pnpm whoami                                  # must print an @acciiio member
+pnpm build:packages
+pnpm -r publish --access public --no-git-checks
+cd ~                                         # npm commands are refused inside this repo
+npm trust github @acciiio/<name> --file release.yml --repo acciiio/core --allow-publish
+```
+
+- `devEngines` allows only pnpm in this repo, so run `npm` commands from another directory.
+- npm asks for two-factor authentication for each package, which needs an interactive terminal.
+- pnpm reads its own config (`%LOCALAPPDATA%\pnpm\config\config.yaml` on Windows) before `~/.npmrc`. If `pnpm whoami` fails after `npm login`, an old token there is in the way.
 
 ## Local starter
 
-Before the first npm release, place this checkout at `../acciiio/core` relative to `bp`.
-Run `pnpm build:packages` here, then `pnpm install` in `bp`. Repeat after package changes.
-The starter temporarily overrides the three `@acciiio` dependencies in its `pnpm-workspace.yaml`.
-After the packages are on npm, remove those overrides and run `pnpm install` in the starter.
+The `bp` starter still overrides the three `@acciiio` dependencies in its `pnpm-workspace.yaml` with this checkout at `../acciiio/core`. Now that the packages are on npm, remove those overrides and run `pnpm install` in `bp` to use the published versions.
+To try unreleased changes there later, add the overrides back, run `pnpm build:packages` here and `pnpm install` in `bp`, and remove them again before committing in `bp`.
