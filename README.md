@@ -66,7 +66,8 @@ Run `pnpm dev` and open `/lab`. The header switches between light and dark mode.
 - For remote `Autocomplete`, supply the result page as `options`, and pass `remote={{ onSearch, selectedOptions, loading, error }}`. Include previously selected items that may be absent from the current results in `selectedOptions`. The app manages request cancellation, retries and error messages.
 - `FileUpload` selects and previews local files. The app owns the upload request and server-side validation. With `name`, read the selection using `FormData.getAll`.
 - `Tree` and `TreeSelect` use unique string values and single selection. Left and Right control branches, Up and Down move focus, Enter selects. Use `expanded` and `onExpandedChange` to own expansion state.
-- `RichTextEditor` uses Tiptap. It reads and emits a structured `RichTextValue` document. With `name`, the form value is JSON text. Validate documents before storing or rendering them. Import the editor only on screens that need it.
+- With 200 or more visible nodes, `Tree` uses a scrollable viewport and mounts only nearby rows and the focused row. `Command` and flat `Autocomplete` lists use the same threshold by option count. Grouped options keep their headings and items together. Keep the input arrays stable between renders when the data has not changed.
+- `RichTextEditor` uses Tiptap with a Base UI formatting toolbar. Left and Right move between toolbar buttons. It reads and emits a structured `RichTextValue` document. With `name`, the form value is JSON text. Validate documents before storing or rendering them. Import the editor only on screens that need it.
 - `ModalLayout` accepts `fullScreen` or `fullScreen="mobile"`. Use `fixed` to choose which parts stay visible while scrolling.
 
 ## Verify

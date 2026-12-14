@@ -1,5 +1,4 @@
 import { Button } from "@acciiio/ui/button";
-import { Spinner } from "@acciiio/ui/spinner";
 
 export const LabButtonStates = () => {
   return (
@@ -9,11 +8,7 @@ export const LabButtonStates = () => {
         Disabled
       </Button>
 
-      {/* Loading: a spinner, disabled so it cannot be pressed twice, aria-busy for screen readers */}
-      <Button disabled aria-busy>
-        <Spinner data-icon="inline-start" />
-        Saving
-      </Button>
+      <Button loading>Saving</Button>
     </div>
   );
 };

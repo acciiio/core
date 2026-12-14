@@ -1,65 +1,78 @@
 import { Button } from "@acciiio/ui/button";
-import { toast } from "@acciiio/ui/sonner";
+import { createToastManager, Toaster, toast } from "@acciiio/ui/toast";
 import type { ReactNode } from "react";
 
 import { wait } from "../lib/wait";
 
+const bottomLeft = createToastManager();
+
 const handleUndo = () => {
-  toast("Deleted 3 orders", {
-    action: { label: "Undo", onClick: () => toast.success("Restored 3 orders") },
+  const id = toast.add({
+    title: "Deleted 3 orders",
+    actionProps: {
+      children: "Undo",
+      onClick: () => {
+        toast.close(id);
+        toast.add({ type: "success", title: "Restored 3 orders" });
+      },
+    },
   });
 };
 
 const handleSave = (shouldFail: boolean) => {
-  toast.promise(wait(1500, shouldFail), {
-    loading: "Saving…",
-    success: "Saved",
-    error: "Save failed",
-  });
+  // The manager displays the error and passes the rejection back to its caller.
+  toast
+    .promise(wait(1500, shouldFail), {
+      loading: { title: "Saving…" },
+      success: { title: "Saved" },
+      error: { title: "Save failed" },
+    })
+    .catch(() => {});
 };
 
 const handleUpload = () => {
-  const id = toast.loading("Uploading files… (1/3)");
-  setTimeout(() => toast.loading("Uploading files… (2/3)", { id }), 700);
-  setTimeout(() => toast.success("Uploaded 3 files", { id }), 1400);
+  const id = toast.add({ type: "loading", title: "Uploading files… (1/3)" });
+  setTimeout(() => toast.update(id, { title: "Uploading files… (2/3)" }), 700);
+  setTimeout(() => toast.update(id, { type: "success", title: "Uploaded 3 files" }), 1400);
 };
 
 const handlePersistentError = () => {
-  toast.error("Unable to connect to the server", {
+  toast.add({
+    type: "error",
+    title: "Unable to connect to the server",
     description: "Try again in a moment.",
-    duration: Number.POSITIVE_INFINITY,
-    closeButton: true,
+    timeout: 0,
   });
 };
 
-// The same id updates one toast instead of stacking a new one on every click.
 const handleSameId = () => {
-  toast.info(`New dispatch request (${new Date().toLocaleTimeString("en-US")})`, {
+  toast.add({
+    type: "info",
+    title: `New dispatch request (${new Date().toLocaleTimeString("en-US")})`,
     id: "dispatch",
   });
 };
 
 const handleCustom = () => {
-  toast.custom((id) => (
-    <div className="flex w-[356px] items-start gap-3 rounded-md border bg-popover p-4 text-sm text-popover-foreground shadow-md">
-      <div className="flex flex-1 flex-col gap-1">
-        <span className="font-medium">Minsu Kim accepted the dispatch</span>
-        <span className="text-muted-foreground">Seoul → Busan · 5-ton wing van</span>
-      </div>
-      <Button size="sm" variant="outline" onClick={() => toast.dismiss(id)}>
-        OK
-      </Button>
-    </div>
-  ));
+  const id = toast.add({
+    title: "Minsu Kim accepted the dispatch",
+    description: (
+      <>
+        Seoul → Busan · <strong>5-ton wing van</strong>
+      </>
+    ),
+    actionProps: { children: "OK", onClick: () => toast.close(id) },
+  });
 };
 
 const handlePosition = () => {
-  toast("This notification appears at the bottom left", { position: "bottom-left" });
+  bottomLeft.add({ title: "This notification appears at the bottom left" });
 };
 
 export const LabToastRecipes = () => {
   return (
     <div className="grid gap-x-6 gap-y-4 @xl/examples:grid-cols-2 @4xl/examples:grid-cols-3">
+      <Toaster toastManager={bottomLeft} position="bottom-left" />
       <Recipe title="Undo" description="Restore deleted orders from the notification.">
         <Button variant="outline" onClick={handleUndo}>
           Delete order
@@ -95,25 +108,28 @@ export const LabToastRecipes = () => {
       </Recipe>
       <Recipe
         title="Custom notification"
-        description="Use toast.custom to add a confirmation button."
+        description="Use actionProps to add a confirmation button."
       >
         <Button variant="outline" onClick={handleCustom}>
           Dispatch acceptance notification
         </Button>
       </Recipe>
-      <Recipe
-        title="Change position"
-        description="Override the position for this notification only."
-      >
+      <Recipe title="Change position" description="Use a separate manager for a second position.">
         <Button variant="outline" onClick={handlePosition}>
           Bottom left
         </Button>
       </Recipe>
       <Recipe
         title="Dismiss all"
-        description="Use toast.dismiss(id) to close a specific notification."
+        description="Use toast.close(id) to close a specific notification."
       >
-        <Button variant="outline" onClick={() => toast.dismiss()}>
+        <Button
+          variant="outline"
+          onClick={() => {
+            toast.close();
+            bottomLeft.close();
+          }}
+        >
           Dismiss all
         </Button>
       </Recipe>

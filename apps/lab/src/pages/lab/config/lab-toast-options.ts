@@ -1,5 +1,4 @@
 import type { SelectOption } from "@acciiio/ui/select";
-import type { ToastOptions } from "@acciiio/ui/sonner";
 
 export type ToastType = "default" | "success" | "info" | "warning" | "error" | "loading";
 export type ToastStylePreset = "default" | "accent" | "pill" | "large";
@@ -29,10 +28,31 @@ export const TOAST_STYLE_OPTIONS: SelectOption[] = [
   { value: "large", label: "Large text" },
 ];
 
-// sonner's own CSS uses attribute selectors, so Tailwind classes need `!` to win.
-export const TOAST_STYLE_CLASSNAMES: Record<ToastStylePreset, ToastOptions["classNames"]> = {
-  default: undefined,
-  accent: { toast: "border-l-4! border-l-primary!" },
-  pill: { toast: "rounded-full! px-6!" },
-  large: { title: "text-base!", description: "text-sm!" },
+export const TOAST_STYLE_CLASSES: Record<ToastStylePreset, string> = {
+  default: "",
+  accent: "border-l-4 border-l-primary",
+  pill: "rounded-full px-2",
+  large: "*:data-[slot=toast-content]:**:data-[slot=toast-title]:text-base",
 };
+
+const colors: Record<ToastType, string> = {
+  default: "",
+  loading: "",
+  success: "border-success-border bg-success text-success-foreground",
+  info: "border-info-border bg-info text-info-foreground",
+  warning: "border-warning-border bg-warning text-warning-foreground",
+  error: "border-destructive bg-destructive/10 text-destructive",
+};
+export const toastClasses = (
+  type: ToastType,
+  style: ToastStylePreset,
+  richColors: boolean,
+  invert: boolean,
+) =>
+  [
+    richColors && colors[type],
+    invert && "bg-foreground text-background",
+    TOAST_STYLE_CLASSES[style],
+  ]
+    .filter(Boolean)
+    .join(" ");

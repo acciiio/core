@@ -45,6 +45,7 @@ export const TruncatedText = ({ children, lines = 1, className }: TruncatedTextP
         }}
         className={cn(
           "min-w-0 focus-visible:ring-2 focus-visible:ring-ring",
+          clipped && "cursor-help",
           lines > 1 ? "line-clamp-(--text-lines) wrap-anywhere" : "block truncate",
           className,
         )}

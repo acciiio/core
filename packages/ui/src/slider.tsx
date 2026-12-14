@@ -27,7 +27,7 @@ export const Slider = <V extends number | readonly number[]>({
         <Primitive.Label>{label}</Primitive.Label>
         <Primitive.Value />
       </div>
-      <Primitive.Control className="flex h-8 touch-none items-center select-none">
+      <Primitive.Control className="flex h-8 cursor-pointer touch-none items-center select-none data-dragging:cursor-grabbing data-disabled:cursor-not-allowed">
         <Primitive.Track className="relative h-1.5 w-full rounded-full bg-muted">
           <Primitive.Indicator className="rounded-full bg-primary" />
           {Array.from({ length: count }, (_, i) => i).map((index) => (
@@ -35,7 +35,7 @@ export const Slider = <V extends number | readonly number[]>({
               key={index}
               index={index}
               aria-label={count === 1 ? label : `${label} ${index + 1}`}
-              className="size-4 rounded-full border-2 border-primary bg-background shadow-sm focus-visible:ring-2 focus-visible:ring-ring"
+              className="size-4 cursor-grab rounded-full border-2 border-primary bg-background shadow-sm focus-visible:ring-2 focus-visible:ring-ring data-dragging:cursor-grabbing data-disabled:cursor-not-allowed"
             />
           ))}
         </Primitive.Track>

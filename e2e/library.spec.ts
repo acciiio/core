@@ -8,6 +8,19 @@ const openLab = async (page: Page, path: string) => {
   ).toBeVisible();
 };
 
+test("shows click, disabled and pending cursors on buttons", async ({ page }) => {
+  await openLab(page, "/lab/button");
+  await expect(page.locator("#variants button").first()).toHaveCSS("cursor", "pointer");
+  const states = page.locator("#states");
+  await expect(states.getByRole("button", { name: "Disabled" }).first()).toHaveCSS(
+    "cursor",
+    "not-allowed",
+  );
+  const saving = states.getByRole("button", { name: "Saving" });
+  await expect(saving).toBeDisabled();
+  await expect(saving).toHaveCSS("cursor", "progress");
+});
+
 test("shows the running badge source and changes status colors in dark mode", async ({ page }) => {
   await openLab(page, "/lab/notices");
   const paid = page.getByText("Paid", { exact: true });
@@ -30,7 +43,9 @@ test("only truncated text opens a tooltip and copying keeps the full value", asy
   await page.getByText("Fits", { exact: true }).hover();
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   const email = "shipping-operations@international.example.com";
-  await page.locator('[data-slot="truncated-text"]').filter({ hasText: email }).focus();
+  const clipped = page.locator('[data-slot="truncated-text"]').filter({ hasText: email });
+  await expect(clipped).toHaveCSS("cursor", "help");
+  await clipped.focus();
   await expect(page.getByRole("tooltip")).toHaveText(email);
   await page.getByLabel("Copy email").click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
@@ -39,20 +54,48 @@ test("only truncated text opens a tooltip and copying keeps the full value", asy
 test("opens a submenu by pointer and runs a command by keyboard", async ({ page }) => {
   await openLab(page, "/lab/menus");
   await page.getByRole("button", { name: "Actions", exact: true }).click();
-  await page.getByRole("menuitem", { name: "Export" }).hover();
+  const submenu = page.getByRole("menuitem", { name: "Export" });
+  await expect(submenu).toHaveCSS("cursor", "pointer");
+  await submenu.hover();
+  await expect(page.getByRole("menuitem", { name: "PDF" })).toHaveCSS("cursor", "not-allowed");
   await page.getByRole("menuitem", { name: "CSV" }).click();
   await expect(page.getByText("CSV selected", { exact: true })).toBeVisible();
   const search = page.getByPlaceholder("Search commands");
+  await expect(page.getByText("Project brief", { exact: true })).toHaveCSS(
+    "cursor",
+    "context-menu",
+  );
+  await expect(search).toHaveCSS("cursor", "text");
+  const disabled = page.getByRole("option", { name: "Archive" });
+  await expect(disabled).toHaveCSS("cursor", "not-allowed");
+  await disabled.click({ force: true });
+  await expect(page.getByText("Command: archive", { exact: true })).toHaveCount(0);
+  await search.fill("unmatched-query");
+  await expect(page.getByText("No matches", { exact: true })).toBeVisible();
   await search.fill("open");
+  await expect(page.getByText("No matches", { exact: true })).toHaveCount(0);
   await search.press("Enter");
   await expect(page.getByText("Command: open", { exact: true })).toBeVisible();
 });
+test("shows a grab cursor on the slider thumb and grabbing during a drag", async ({ page }) => {
+  await openLab(page, "/lab/controls");
+  const thumb = page.locator('#slider [data-index="0"]').first();
+  await expect(thumb).toHaveCSS("cursor", "grab");
+  await thumb.hover();
+  await page.mouse.down();
+  await expect(thumb).toHaveCSS("cursor", "grabbing");
+  await page.mouse.up();
+  await expect(thumb).toHaveCSS("cursor", "grab");
+});
+
 test("switches tree selection and restores focus on close", async ({ page }) => {
   await openLab(page, "/lab/hierarchy");
   const trigger = page.getByRole("button", { name: "Destination: Archive" });
   await trigger.click();
   const tree = page.getByRole("tree", { name: "Destination" });
-  await tree.getByRole("treeitem", { name: "Archive" }).press("End");
+  const archive = tree.getByRole("treeitem", { name: "Archive" });
+  await expect(archive).toHaveCSS("cursor", "pointer");
+  await archive.press("End");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Destination: Shared" })).toBeFocused();
 });

@@ -37,7 +37,7 @@ export const SegmentedControl = ({
         key={item.value}
         value={item.value}
         disabled={item.disabled}
-        className="flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-checked:bg-background data-checked:text-foreground data-checked:shadow-sm data-disabled:opacity-50"
+        className="flex cursor-pointer items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-checked:bg-background data-checked:text-foreground data-checked:shadow-sm data-disabled:cursor-not-allowed data-disabled:opacity-50"
       >
         {item.label}
       </Radio.Root>

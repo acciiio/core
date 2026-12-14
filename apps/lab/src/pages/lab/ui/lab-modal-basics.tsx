@@ -1,13 +1,13 @@
 import { Button } from "@acciiio/ui/button";
 import { ModalButton, ModalLayout, openModal } from "@acciiio/ui/modal";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 import { useState } from "react";
 
 import { wait } from "../lib/wait";
 
 const failSettlement = async () => {
   await wait(1200);
-  toast.error("Settlement failed", { description: "Try again in a moment." });
+  toast.add({ title: "Settlement failed", type: "error", description: "Try again in a moment." });
   throw new Error("settle failed");
 };
 

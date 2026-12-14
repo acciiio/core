@@ -2,7 +2,7 @@
 
 import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { ChevronDownIcon } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 import { Button } from "./button.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
@@ -35,7 +35,10 @@ export const TreeSelect = ({
 }: TreeSelectProps) => {
   const [selected, select] = useControllableValue(value, defaultValue, onChange);
   const [open, setOpen] = useState(false);
-  const path = pathTo(props.nodes, selected);
+  const path = useMemo(
+    () => (selected ? pathTo(props.nodes, selected) : []),
+    [props.nodes, selected],
+  );
   const text = path.at(-1)?.label ?? placeholder;
   return (
     <div className={className} data-slot="tree-select">

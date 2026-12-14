@@ -13,7 +13,7 @@ export const DropdownMenuSub = Menu.SubmenuRoot;
 export const DropdownMenuRadioGroup = Menu.RadioGroup;
 
 const ITEM =
-  "flex cursor-default select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 [&_svg]:size-4";
+  "flex cursor-pointer data-disabled:cursor-not-allowed select-none items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:opacity-50 [&_svg]:size-4";
 
 export const DropdownMenuPopup = ({ className, ...props }: Menu.Popup.Props) => (
   <Menu.Popup

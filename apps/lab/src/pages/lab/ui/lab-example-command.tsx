@@ -1,7 +1,7 @@
 "use client";
 
 import { Command } from "@acciiio/ui/command";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 
 export const LabExampleCommand = () => {
   return (
@@ -11,7 +11,7 @@ export const LabExampleCommand = () => {
         { label: "Open project", value: "open" },
         { label: "Archive", value: "archive", disabled: true },
       ]}
-      onSelect={(value) => toast(`Command: ${value}`)}
+      onSelect={(value) => toast.add({ title: `Command: ${value}` })}
     />
   );
 };

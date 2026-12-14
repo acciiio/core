@@ -30,7 +30,7 @@ export const TabsList = ({ className, variant = "default", ...props }: TabsListP
 export const TabsTrigger = ({ className, ...props }: Primitive.Tab.Props) => (
   <Primitive.Tab
     className={cn(
-      "flex items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-none group-data-[variant=line]/tabs:rounded-none group-data-[variant=line]/tabs:underline-offset-4 group-data-[variant=line]/tabs:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-disabled:opacity-50 data-active:bg-background data-active:text-foreground data-active:shadow-xs group-data-[variant=line]/tabs:data-active:underline",
+      "flex cursor-pointer items-center justify-center rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap outline-none group-data-[variant=line]/tabs:rounded-none group-data-[variant=line]/tabs:underline-offset-4 group-data-[variant=line]/tabs:shadow-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-disabled:cursor-not-allowed data-disabled:opacity-50 data-active:bg-background data-active:text-foreground data-active:shadow-xs group-data-[variant=line]/tabs:data-active:underline",
       className,
     )}
     {...props}

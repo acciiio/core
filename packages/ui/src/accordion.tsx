@@ -14,7 +14,7 @@ export const AccordionTrigger = ({ className, children, ...props }: Primitive.Tr
   <Primitive.Header>
     <Primitive.Trigger
       className={cn(
-        "flex w-full items-center justify-between gap-3 rounded-sm py-3 text-left text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 aria-expanded:[&_svg]:rotate-180",
+        "flex w-full cursor-pointer items-center justify-between gap-3 rounded-sm py-3 text-left text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 data-disabled:cursor-not-allowed aria-expanded:[&_svg]:rotate-180",
         className,
       )}
       {...props}

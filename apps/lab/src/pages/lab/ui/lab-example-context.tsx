@@ -6,7 +6,7 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@acciiio/ui/context-menu";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 
 export const LabExampleContext = () => {
   return (
@@ -15,8 +15,10 @@ export const LabExampleContext = () => {
         Project brief
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuItem onClick={() => toast("Renamed")}>Rename</ContextMenuItem>
-        <ContextMenuItem onClick={() => toast("Duplicated")}>Duplicate</ContextMenuItem>
+        <ContextMenuItem onClick={() => toast.add({ title: "Renamed" })}>Rename</ContextMenuItem>
+        <ContextMenuItem onClick={() => toast.add({ title: "Duplicated" })}>
+          Duplicate
+        </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
   );

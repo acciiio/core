@@ -38,7 +38,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../src/sheet.js";
-import { Toaster, toast } from "../src/sonner.js";
+import { Toaster, toast } from "../src/toast.js";
 
 it("Accio! supports button groups, link rendering and disabled actions", async () => {
   const onClick = vi.fn();
@@ -154,11 +154,11 @@ it("Accio! opens a sheet and closes it with a custom footer", async () => {
 });
 it("Accio! updates one toast by id and dismisses it", async () => {
   render(<Toaster />);
-  const id = toast.loading("Saving");
+  const id = toast.add({ title: "Saving", type: "loading" });
   await screen.findByText("Saving");
-  toast.success("Saved", { id });
+  toast.update(id, { title: "Saved", type: "success" });
   await screen.findByText("Saved");
   expect(screen.queryByText("Saving")).toBeNull();
-  toast.dismiss(id);
+  toast.close(id);
   await waitFor(() => expect(screen.queryByText("Saved")).toBeNull());
 });

@@ -14,14 +14,14 @@ import {
   DropdownMenuTrigger,
 } from "@acciiio/ui/dropdown-menu";
 import { Kbd } from "@acciiio/ui/kbd";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 
 export const LabExampleDropdown = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>Actions</DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem onClick={() => toast("New document")}>
+        <DropdownMenuItem onClick={() => toast.add({ title: "New document" })}>
           New <Kbd className="ml-auto">N</Kbd>
         </DropdownMenuItem>
         <DropdownMenuCheckboxItem defaultChecked closeOnClick={false}>
@@ -36,7 +36,9 @@ export const LabExampleDropdown = () => {
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
           <DropdownMenuContent side="right">
-            <DropdownMenuItem onClick={() => toast("CSV selected")}>CSV</DropdownMenuItem>
+            <DropdownMenuItem onClick={() => toast.add({ title: "CSV selected" })}>
+              CSV
+            </DropdownMenuItem>
             <DropdownMenuItem disabled>PDF</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenuSub>

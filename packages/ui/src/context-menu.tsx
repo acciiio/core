@@ -1,12 +1,15 @@
 "use client";
 
 import { ContextMenu as Primitive } from "@base-ui/react/context-menu";
+import { cn } from "cn";
 
 import { DropdownMenuPopup } from "./dropdown-menu.js";
 
 export const ContextMenu = Primitive.Root;
 
-export const ContextMenuTrigger = Primitive.Trigger;
+export const ContextMenuTrigger = ({ className, ...props }: Primitive.Trigger.Props) => (
+  <Primitive.Trigger className={cn("cursor-context-menu", className)} {...props} />
+);
 
 export const ContextMenuContent = (props: Primitive.Popup.Props) => (
   <Primitive.Portal>

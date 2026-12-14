@@ -1,7 +1,7 @@
+import { CopyButton } from "@acciiio/ui/copy-button";
 import { ChevronDownIcon, CodeXmlIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { LabCodeCopyButton } from "./lab-code-copy-button";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -27,7 +27,7 @@ export const LabCodeExample = async ({ file, children }: LabCodeExampleProps) =>
           <ChevronDownIcon className="size-3.5 group-open/code:rotate-180" />
         </summary>
         <div className="relative mt-3">
-          <LabCodeCopyButton code={code} />
+          <CopyButton label="Copy code" value={code} className="absolute top-2 right-2" />
           <pre className="max-h-96 overflow-auto rounded-md bg-muted p-4 pr-12 text-xs">{code}</pre>
         </div>
       </details>

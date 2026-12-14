@@ -1,7 +1,7 @@
 import { Button } from "@acciiio/ui/button";
 import { DialogContent, DialogDescription, DialogTitle } from "@acciiio/ui/dialog";
 import { openModal } from "@acciiio/ui/modal";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 import { TruckIcon } from "lucide-react";
 
 type Vehicle = "1-ton" | "5-ton" | "11-ton";
@@ -30,7 +30,7 @@ export const LabModalCustom = () => {
       </DialogContent>
     ));
     if (vehicle) {
-      toast.success(`Selected the ${vehicle} truck`);
+      toast.add({ title: `Selected the ${vehicle} truck`, type: "success" });
     }
   };
 

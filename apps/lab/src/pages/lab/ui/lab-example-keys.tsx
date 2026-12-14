@@ -1,13 +1,13 @@
 "use client";
 
-import { Kbd } from "@acciiio/ui/kbd";
+import { Kbd, KbdGroup } from "@acciiio/ui/kbd";
 
 export const LabExampleKeys = () => {
   return (
-    <div className="flex items-center gap-1">
+    <KbdGroup>
       <Kbd>⌘</Kbd>
       <Kbd>Shift</Kbd>
       <Kbd>P</Kbd>
-    </div>
+    </KbdGroup>
   );
 };

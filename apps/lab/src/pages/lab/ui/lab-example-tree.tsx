@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 import { Tree } from "@acciiio/ui/tree";
 
 export const LabExampleTree = () => {
@@ -20,7 +20,7 @@ export const LabExampleTree = () => {
       label="Files"
       nodes={nodes}
       defaultExpanded={["home"]}
-      onChange={(value) => toast(value)}
+      onChange={(value) => toast.add({ title: value })}
     />
   );
 };

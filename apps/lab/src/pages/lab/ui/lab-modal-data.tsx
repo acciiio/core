@@ -1,6 +1,6 @@
 import { Button } from "@acciiio/ui/button";
 import { openModal } from "@acciiio/ui/modal";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 import { useState } from "react";
 
 import { LAB_ORDERS, type LabOrder } from "../config/lab-modal-options";
@@ -22,11 +22,11 @@ export const LabModalData = () => {
       setOrders((current) =>
         current.map((item) => (item.id === order.id ? { ...item, ...result.values } : item)),
       );
-      toast.success(`Order saved (${order.id})`);
+      toast.add({ title: `Order saved (${order.id})`, type: "success" });
     }
     if (result?.type === "deleted") {
       setOrders((current) => current.filter((item) => item.id !== order.id));
-      toast.success(`Order deleted (${order.id})`);
+      toast.add({ title: `Order deleted (${order.id})`, type: "success" });
     }
   };
 
@@ -35,7 +35,7 @@ export const LabModalData = () => {
     if (result?.type === "saved") {
       const id = getNextOrderId(orders);
       setOrders((current) => [...current, { id, ...result.values }]);
-      toast.success(`Order added (${id})`);
+      toast.add({ title: `Order added (${id})`, type: "success" });
     }
   };
 

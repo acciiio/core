@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   optimizeDeps: {
-    entries: ["packages/*/tests/*.test.tsx", "packages/ui/src/**/*.tsx"],
+    entries: ["packages/*/tests/*.test.tsx", "packages/ui/src/**/*.{ts,tsx}"],
     include: [
       "@testing-library/react",
       "@testing-library/user-event",

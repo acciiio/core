@@ -2,10 +2,20 @@
 
 import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { cn } from "cn";
-import { UploadIcon, XIcon } from "lucide-react";
+import { FileIcon, UploadIcon, XIcon } from "lucide-react";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 
-import { Button } from "./button.js";
+import {
+  Attachment,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "./attachment.js";
+import { FieldError } from "./field.js";
+import { Label } from "./label.js";
 
 interface FileUploadProps {
   label?: string;
@@ -71,13 +81,19 @@ export const FileUpload = ({
 
   const add = (incoming: FileList) => {
     const next = multiple ? [...files] : [];
+    const seen = new Set(next.map(keyOf));
     const rejected: string[] = [];
     for (const file of Array.from(incoming)) {
+      const key = keyOf(file);
+      if (seen.has(key)) continue;
       if (accept && !matches(file, accept)) rejected.push(`${file.name}: unsupported type`);
       else if (file.size > maxBytes) rejected.push(`${file.name}: file too large`);
       else if (next.length >= (multiple ? maxFiles : 1))
         rejected.push(`${file.name}: too many files`);
-      else if (!next.some((item) => keyOf(file) === keyOf(item))) next.push(file);
+      else {
+        seen.add(key);
+        next.push(file);
+      }
     }
     setErrors(rejected);
     syncFiles();
@@ -107,8 +123,8 @@ export const FileUpload = ({
   useLayoutEffect(syncFiles, [files]);
   return (
     <div data-slot="file-upload" className={cn("grid gap-2", className)}>
-      <label
-        className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed p-6 text-center text-sm focus-within:ring-2 focus-within:ring-ring hover:bg-muted has-disabled:opacity-50"
+      <Label
+        className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed p-6 text-center text-sm focus-within:ring-2 focus-within:ring-ring hover:bg-muted has-disabled:cursor-not-allowed has-disabled:opacity-50"
         onDragOver={(e) => e.preventDefault()}
         onDrop={(e) => {
           e.preventDefault();
@@ -129,30 +145,31 @@ export const FileUpload = ({
             if (e.target.files) add(e.target.files);
           }}
         />
-      </label>
-      {errors.length > 0 && (
-        <div role="alert" className="text-sm break-words text-destructive">
-          {errors.join(", ")}
-        </div>
-      )}
+      </Label>
+      <FieldError className="break-words">{errors.join(", ")}</FieldError>
       {files.map((file) => (
-        <div key={keyOf(file)} className="flex min-w-0 items-center gap-3 text-sm">
-          {file.type.startsWith("image/") && <FileThumbnail file={file} />}
-          <span className="min-w-0 flex-1 truncate">{file.name}</span>
-          <Button
-            type="button"
-            size="icon-sm"
-            variant="ghost"
-            disabled={disabled}
-            aria-label={`Remove ${file.name}`}
-            onClick={() => {
-              setErrors([]);
-              setFiles(files.filter((item) => item !== file));
-            }}
-          >
-            <XIcon />
-          </Button>
-        </div>
+        <Attachment key={keyOf(file)} className="w-full">
+          <AttachmentMedia variant={file.type.startsWith("image/") ? "image" : "icon"}>
+            {file.type.startsWith("image/") ? <FileThumbnail file={file} /> : <FileIcon />}
+          </AttachmentMedia>
+          <AttachmentContent>
+            <AttachmentTitle>{file.name}</AttachmentTitle>
+            <AttachmentDescription>{file.size.toLocaleString("en-US")} bytes</AttachmentDescription>
+          </AttachmentContent>
+          <AttachmentActions>
+            <AttachmentAction
+              size="icon-sm"
+              disabled={disabled}
+              aria-label={`Remove ${file.name}`}
+              onClick={() => {
+                setErrors([]);
+                setFiles(files.filter((item) => item !== file));
+              }}
+            >
+              <XIcon />
+            </AttachmentAction>
+          </AttachmentActions>
+        </Attachment>
       ))}
     </div>
   );

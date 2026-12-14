@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
+import { InputGroup, InputGroupInput } from "./input-group.js";
 
 type TagInputProps = Omit<
   React.ComponentProps<"input">,
@@ -28,12 +29,9 @@ export const TagInput = ({
   const [text, setText] = useState("");
   const remove = (tag: string) => setTags(tags.filter((t) => t !== tag));
   return (
-    <div
+    <InputGroup
       data-slot="tag-input"
-      className={cn(
-        "flex min-h-9 flex-wrap items-center gap-1 rounded-md border border-input p-1 focus-within:ring-2 focus-within:ring-ring/50",
-        className,
-      )}
+      className={cn("h-auto min-h-9 flex-wrap gap-1 p-1", className)}
     >
       {tags.map((tag) => (
         <Badge variant="secondary" key={tag} className="max-w-full">
@@ -56,8 +54,8 @@ export const TagInput = ({
           )}
         </Badge>
       ))}
-      <input
-        className="min-w-20 flex-1 bg-transparent px-1.5 text-sm outline-none"
+      <InputGroupInput
+        className="h-auto w-auto min-w-20 px-1.5 py-0 text-sm"
         disabled={disabled}
         readOnly={readOnly}
         value={text}
@@ -75,6 +73,6 @@ export const TagInput = ({
         }}
         {...props}
       />
-    </div>
+    </InputGroup>
   );
 };

@@ -168,6 +168,9 @@ it("validates dropped files, syncs form data and releases preview URLs", async (
     expect(alert).toContain(reason);
   const form = container.getElementsByTagName("form")[0];
   expect(new FormData(form).getAll("files")).toHaveLength(2);
+  fireEvent.drop(label, { dataTransfer: transferFiles([image]) });
+  expect(screen.queryByRole("alert")).toBeNull();
+  expect(new FormData(form).getAll("files")).toHaveLength(2);
   await userEvent.setup().click(screen.getByLabelText("Remove photo.png"));
   expect(revoke).toHaveBeenCalledOnce();
   expect(new FormData(form).getAll("files")).toHaveLength(1);

@@ -2,7 +2,7 @@
 
 import { Button } from "@acciiio/ui/button";
 import { LoadingOverlay } from "@acciiio/ui/loading-overlay";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 import { useState } from "react";
 
 export const LabExampleLoading = () => {
@@ -14,7 +14,7 @@ export const LabExampleLoading = () => {
       </Button>
       <LoadingOverlay loading={loading} className="w-full rounded-lg border">
         <div className="p-6">
-          <Button onClick={() => toast("Saved")}>Save draft</Button>
+          <Button onClick={() => toast.add({ title: "Saved" })}>Save draft</Button>
         </div>
       </LoadingOverlay>
     </div>

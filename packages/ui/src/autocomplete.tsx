@@ -2,8 +2,7 @@
 
 import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { useSingleSelection } from "@acciiio/hooks/use-single-selection";
-import { createOptionLookup, isOptionGroups, type OptionGroup } from "@acciiio/utils/option-groups";
-import type { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
+import { createOptionLookup, type OptionGroup } from "@acciiio/utils/option-groups";
 import { cn } from "cn";
 import { SearchIcon, XIcon } from "lucide-react";
 import {
@@ -15,7 +14,6 @@ import {
   type RefObject,
   useContext,
   useMemo,
-  useRef,
 } from "react";
 
 import { Button } from "./button.js";
@@ -34,7 +32,12 @@ import {
 } from "./combobox.js";
 import { InputGroupAddon } from "./input-group.js";
 import { CHEVRON_SWAP_CLASSES, SelectionClearButton } from "./selection-clear-button.js";
-import { VirtualAutocompleteList, type VirtualListHandle } from "./virtual-autocomplete-list.js";
+import {
+  type RemoteSearch,
+  useComboboxItems,
+  VirtualAutocompleteList,
+  type VirtualListHandle,
+} from "./virtual-autocomplete-list.js";
 
 export interface AutocompleteOption {
   value: string;
@@ -42,13 +45,6 @@ export interface AutocompleteOption {
   disabled?: boolean;
 }
 
-/** Pass only the current page in options. Keep selections outside that page in selectedOptions. */
-interface RemoteSearch<T> {
-  onSearch: (query: string) => void;
-  selectedOptions?: T[];
-  loading?: boolean;
-  error?: string;
-}
 type AutocompleteBaseProps<T extends AutocompleteOption, G extends object> = Omit<
   ComponentProps<"button">,
   "value" | "defaultValue" | "onChange" | "children"
@@ -215,14 +211,16 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
   const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
   const { listProps, virtualizerRef } = useComboboxItems<T, G>(options, remote);
   const lookup = useMemo(() => createOptionLookup<T, G>(options), [options]);
+  const lookupRemote = useMemo(
+    () => remote?.selectedOptions && createOptionLookup<T, G>(remote.selectedOptions),
+    [remote?.selectedOptions],
+  );
   const selectedOptions = useMemo(
     () =>
       currentValue
-        .map(
-          (value) => lookup(value) ?? remote?.selectedOptions?.find((item) => item.value === value),
-        )
+        .map((value) => lookup(value) ?? lookupRemote?.(value))
         .filter((option) => option !== undefined),
-    [lookup, currentValue, remote?.selectedOptions],
+    [lookup, lookupRemote, currentValue],
   );
   const isClearable = selectedOptions.length > 0 && !disabled;
 
@@ -355,46 +353,6 @@ export const AutocompleteChip = ({ className, children, ...props }: Autocomplete
       )}
     </span>
   );
-};
-
-const VIRTUAL_LIST_THRESHOLD = 200;
-
-// Base UI recognizes groups by an `items` array; it filters inside each group and drops empty ones.
-const useComboboxItems = <T extends AutocompleteOption, G>(
-  options: T[] | (G & OptionGroup<T>)[],
-  remote?: RemoteSearch<T>,
-) => {
-  const virtualizerRef = useRef<VirtualListHandle | null>(null);
-  const items = useMemo(
-    () =>
-      isOptionGroups<T, G>(options)
-        ? options.map((group) => ({ ...group, items: group.options }))
-        : options,
-    [options],
-  );
-  // Group headings and separators stay in the same accessible group as their items.
-  const virtualized = options.length >= VIRTUAL_LIST_THRESHOLD && !isOptionGroups<T, G>(options);
-  const handleHighlight = (
-    _option: T | undefined,
-    { index, reason }: ComboboxPrimitive.Root.HighlightEventDetails,
-  ) => {
-    virtualizerRef.current?.highlight(index, reason !== "pointer");
-  };
-  const handleInputChange = (query: string) => {
-    virtualizerRef.current?.resetScroll();
-    remote?.onSearch(query);
-  };
-  return {
-    listProps: {
-      items: remote?.loading || remote?.error ? [] : items,
-      filter: remote ? null : undefined,
-      isItemEqualToValue: remote ? (a: T, b: T) => a.value === b.value : undefined,
-      virtualized,
-      onItemHighlighted: virtualized ? handleHighlight : undefined,
-      onInputValueChange: virtualized || remote ? handleInputChange : undefined,
-    },
-    virtualizerRef: virtualized ? virtualizerRef : undefined,
-  };
 };
 
 interface AutocompletePopupProps<T extends AutocompleteOption, G extends object> {

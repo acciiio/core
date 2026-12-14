@@ -20,7 +20,7 @@ export const InputOTP = ({ length = 6, className, onChange, ...props }: InputOtp
       <OTPField.Input
         key={slot}
         aria-label={slot === 1 ? undefined : `Character ${slot} of ${length}`}
-        className="h-11 w-10 min-w-0 rounded-md border border-input bg-transparent text-center text-lg font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+        className="h-11 w-10 min-w-0 rounded-md border border-input bg-transparent text-center text-lg font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
       />
     ))}
   </OTPField.Root>

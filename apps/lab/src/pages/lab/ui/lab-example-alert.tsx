@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert } from "@acciiio/ui/alert";
+import { Alert, AlertAction, AlertDescription, AlertTitle } from "@acciiio/ui/alert";
 import { Button } from "@acciiio/ui/button";
-import { toast } from "@acciiio/ui/sonner";
+import { toast } from "@acciiio/ui/toast";
 
 export const LabExampleAlert = () => {
   return (
@@ -10,17 +10,18 @@ export const LabExampleAlert = () => {
       <Alert variant="success" title="Published">
         Your project is live.
       </Alert>
-      <Alert
-        variant="warning"
-        title="Storage almost full"
-        dismissible
-        action={
-          <Button variant="outline" size="sm" onClick={() => toast("Opening storage")}>
+      <Alert variant="warning" dismissible>
+        <AlertTitle>Storage almost full</AlertTitle>
+        <AlertDescription>You have 2 GB left.</AlertDescription>
+        <AlertAction>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => toast.add({ title: "Opening storage" })}
+          >
             Manage storage
           </Button>
-        }
-      >
-        You have 2 GB left.
+        </AlertAction>
       </Alert>
       <Alert variant="destructive" title="Upload interrupted">
         Check your connection and try again.

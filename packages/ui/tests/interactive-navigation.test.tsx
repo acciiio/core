@@ -157,7 +157,8 @@ it("identifies the current step and pages over large collections without renderi
   expect(change).toHaveBeenLastCalledWith(8);
   await user.click(nav.getByLabelText("Page 20000"));
   expect(nav.getByLabelText("Next page").hasAttribute("disabled")).toBe(true);
-  await user.selectOptions(nav.getByLabelText("Items per page"), "20");
+  await user.click(nav.getByLabelText("Items per page"));
+  await user.click(await screen.findByRole("option", { name: "20 / page" }));
   expect(size).toHaveBeenCalledWith(20);
   expect(change).toHaveBeenLastCalledWith(1);
 });
@@ -178,4 +179,21 @@ it("filters commands and runs the keyboard selection", async () => {
   expect(screen.queryByText("New")).toBeNull();
   await user.keyboard("{Enter}");
   expect(run).toHaveBeenCalledWith("open");
+});
+
+it("filters virtual commands and selects a previously unmounted item", async () => {
+  const items = Array.from({ length: 500 }, (_, i) => ({ value: String(i), label: `Task ${i}` }));
+  const run = vi.fn();
+  render(<Command items={items} onSelect={run} />);
+  const user = userEvent.setup();
+  const list = screen.getByRole("listbox");
+  list.style.height = "240px";
+  list.style.overflow = "auto";
+  expect((await screen.findByText("Task 0")).getAttribute("aria-setsize")).toBe("500");
+  await waitFor(() => expect(screen.queryByText("Task 499")).toBeNull());
+  const input = screen.getByRole("combobox");
+  await user.type(input, "Task 499");
+  expect(await screen.findByText("Task 499")).toBeTruthy();
+  await user.keyboard("{Enter}");
+  expect(run).toHaveBeenCalledExactlyOnceWith("499");
 });

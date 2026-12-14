@@ -26,10 +26,10 @@ export const ColorPicker = ({
   const [draft, setDraft] = useState<string>();
   return (
     <div data-slot="color-picker" className="flex items-center gap-2">
-      <input
+      <Input
         type="color"
         aria-label={label}
-        className="size-9 shrink-0 cursor-pointer rounded-md border bg-background p-1"
+        className="size-9 shrink-0 cursor-pointer bg-background p-1"
         name={name}
         disabled={disabled}
         value={color}

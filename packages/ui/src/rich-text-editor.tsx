@@ -1,5 +1,6 @@
 "use client";
 
+import { Toolbar } from "@base-ui/react/toolbar";
 import { Editor, type JSONContent } from "@tiptap/core";
 import { StarterKit } from "@tiptap/starter-kit";
 import { cn } from "cn";
@@ -12,7 +13,7 @@ import {
   RedoIcon,
   UndoIcon,
 } from "lucide-react";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 
 import { Button } from "./button.js";
 
@@ -77,8 +78,14 @@ export const RichTextEditor = ({
   const instance = useRef<Editor | null>(null);
   const [draft, setDraft] = useState(value ?? defaultValue);
   const [active, setActive] = useState<string[]>([]);
-  const handleUpdate = useEffectEvent((doc: RichTextValue) => {
-    setDraft(doc);
+  const formValue = useMemo(
+    () => (name ? JSON.stringify(value ?? draft) : undefined),
+    [name, value, draft],
+  );
+  const handleUpdate = useEffectEvent((editor: Editor) => {
+    if (!name && !onChange) return;
+    const doc = editor.getJSON();
+    if (name && !value) setDraft(doc);
     onChange?.(doc);
   });
   const initial = useRef(value ?? defaultValue);
@@ -106,9 +113,13 @@ export const RichTextEditor = ({
             "min-h-36 p-3 outline-none whitespace-pre-wrap wrap-anywhere [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-5 [&_h2]:text-lg [&_h2]:font-semibold",
         },
       },
-      onUpdate: ({ editor }) => handleUpdate(editor.getJSON()),
-      onTransaction: ({ editor }) =>
-        setActive(actions.flatMap(({ mark }) => (mark && editor.isActive(mark) ? [mark] : []))),
+      onUpdate: ({ editor }) => handleUpdate(editor),
+      onTransaction: ({ editor }) => {
+        const next = actions.flatMap(({ mark }) => (mark && editor.isActive(mark) ? [mark] : []));
+        setActive((prev) =>
+          prev.length === next.length && prev.every((mark, i) => mark === next[i]) ? prev : next,
+        );
+      },
     });
     instance.current = editor;
     setDraft(editor.getJSON());
@@ -126,7 +137,7 @@ export const RichTextEditor = ({
   }, [label, readOnly]);
   useEffect(() => {
     const editor = instance.current;
-    if (value && editor && JSON.stringify(value) !== JSON.stringify(editor.getJSON()))
+    if (value && editor && !editor.state.doc.eq(editor.schema.nodeFromJSON(value)))
       editor.commands.setContent(value, { emitUpdate: false });
   }, [value]);
   return (
@@ -137,17 +148,24 @@ export const RichTextEditor = ({
         className,
       )}
     >
-      {name && <input type="hidden" name={name} value={JSON.stringify(value ?? draft) ?? ""} />}
+      {name && <input type="hidden" name={name} value={formValue ?? ""} />}
       {!readOnly && (
-        <div className="flex flex-wrap gap-1 border-b bg-muted/40 p-1">
+        <Toolbar.Root
+          aria-label={`${label} formatting`}
+          className="flex flex-wrap gap-1 border-b bg-muted/40 p-1"
+        >
           {actions.map(({ label, mark, icon: Icon, run }) => (
-            <Button
-              type="button"
+            <Toolbar.Button
               key={label}
               aria-label={label}
               title={label}
-              variant={mark && active.includes(mark) ? "secondary" : "ghost"}
-              size="icon-sm"
+              render={
+                <Button
+                  type="button"
+                  variant={mark && active.includes(mark) ? "secondary" : "ghost"}
+                  size="icon-sm"
+                />
+              }
               aria-pressed={mark ? active.includes(mark) : undefined}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
@@ -155,9 +173,9 @@ export const RichTextEditor = ({
               }}
             >
               <Icon />
-            </Button>
+            </Toolbar.Button>
           ))}
-        </div>
+        </Toolbar.Root>
       )}
       <div ref={container} />
     </div>

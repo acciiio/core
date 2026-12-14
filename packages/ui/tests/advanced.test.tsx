@@ -41,6 +41,35 @@ it("navigates visible nodes, moves to the parent and toggles disclosure separate
   expect(screen.queryByText("Readme")).toBeNull();
 });
 
+it("keeps focus when expansion switches to a virtual list and back", async () => {
+  const children = Array.from({ length: 1000 }, (_, i) => ({
+    value: String(i),
+    label: `File ${i}`,
+  }));
+  const user = userEvent.setup();
+  const select = vi.fn();
+  render(
+    <Tree label="Files" nodes={[{ value: "root", label: "Root", children }]} onChange={select} />,
+  );
+  const tree = screen.getByRole("tree");
+  tree.style.height = "256px";
+  tree.style.overflow = "auto";
+  await user.tab();
+  await user.keyboard("{ArrowRight}");
+  const root = screen.getByText("Root").closest('[role="treeitem"]');
+  expect(document.activeElement).toBe(root);
+  expect(screen.getAllByRole("treeitem").length).toBeLessThan(30);
+  await user.keyboard("{End}{Enter}");
+  expect(select).toHaveBeenCalledWith("999");
+  expect(document.activeElement?.getAttribute("aria-posinset")).toBe("1000");
+  expect(document.activeElement?.getAttribute("aria-setsize")).toBe("1000");
+  await user.keyboard("{ArrowLeft}{ArrowLeft}");
+  const remaining = screen.getAllByRole("treeitem");
+  expect(remaining).toHaveLength(1);
+  expect(document.activeElement).toBe(remaining[0]);
+  expect(remaining[0].getAttribute("aria-expanded")).toBe("false");
+});
+
 it("opens ancestors of a selected leaf and submits a new selection", async () => {
   const user = userEvent.setup();
   const { container } = render(
@@ -74,6 +103,11 @@ it("saves structured text, supports all format actions, updates external values 
   const box = screen.getByRole("textbox", { name: "Notes" });
   expect(box.textContent).toBe("Draft");
   const user = userEvent.setup();
+  const toolbar = screen.getByRole("toolbar", { name: "Notes formatting" });
+  await user.tab();
+  expect(toolbar.contains(document.activeElement)).toBe(true);
+  await user.keyboard("{ArrowRight}");
+  expect(document.activeElement).toBe(screen.getByLabelText("Italic"));
   await user.click(box);
   await user.keyboard("{Control>}a{/Control}");
   for (const label of [
