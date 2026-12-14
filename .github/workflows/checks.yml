@@ -40,6 +40,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+      - run: pnpm --filter "./packages/*" exec publint --strict
       - run: pnpm exec playwright test
       - name: Save failed browser traces
         if: failure() && hashFiles('test-results/**/trace.zip') != ''

@@ -54,11 +54,24 @@ Tests live under each package's `tests/` directory, outside the published `dist/
 
 The **Core checks** workflow runs on pushes, pull requests, published GitHub releases and manual dispatch. The run summary shows weighted package totals. Download the coverage artifact within 14 days for the HTML report. Failed browser traces are available for 7 days.
 
-A future publishing workflow can call `./.github/workflows/checks.yml` as a reusable job and make publication depend on its success. The release event runs after publication. These checks do not publish packages.
+The **Release** workflow calls these checks as a reusable job, and publishes only after they pass. The checks themselves do not publish packages.
+
+## Release
+
+The three packages are published publicly to npm under the `@acciiio` organization with Changesets and npm trusted publishing (no npm token is stored).
+
+1. In a pull request that changes a published package, run `pnpm changeset`, pick the packages and the bump type, and commit the generated file. While the version is 0.x, use `minor` for breaking changes.
+2. After the pull request is merged, the **Release** workflow runs the checks and then opens or updates a **Version Packages** pull request with the new versions and changelogs. Merging feature pull requests does not publish.
+3. Pull requests opened by the workflow do not start other workflows, so start the required checks by hand: `gh workflow run checks.yml --ref changeset-release/main`.
+4. Merge the **Version Packages** pull request. The Release workflow runs the checks on `main` again and publishes only if they pass, then pushes git tags and GitHub releases.
+
+`pnpm check:packages` builds the packages and lints each packed archive with publint.
+
+The first version of each package must be published by hand, because npm accepts a trusted publisher only for a package that already exists. Run `npm login`, then `pnpm release`. Then, on npmjs.com, add a trusted publisher to each package: GitHub Actions, repository `acciiio/core`, workflow `release.yml`.
 
 ## Local starter
 
-Before the first GitHub Packages release, place this checkout at `../acciiio/core` relative to `bp`.
+Before the first npm release, place this checkout at `../acciiio/core` relative to `bp`.
 Run `pnpm build:packages` here, then `pnpm install` in `bp`. Repeat after package changes.
 The starter temporarily overrides the three `@acciiio` dependencies in its `pnpm-workspace.yaml`.
-After the packages are available, configure the scope for GitHub Packages, remove those overrides and run `pnpm install` in the starter.
+After the packages are on npm, remove those overrides and run `pnpm install` in the starter.

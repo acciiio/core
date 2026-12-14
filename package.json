@@ -12,7 +12,10 @@
     "test:watch": "vitest --watch",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc -p tsconfig.test.json",
-    "test:e2e": "pnpm build:packages && playwright test"
+    "test:e2e": "pnpm build:packages && playwright test",
+    "check:packages": "pnpm build:packages && pnpm --filter \"./packages/*\" exec publint --strict",
+    "changeset": "changeset",
+    "release": "pnpm build:packages && changeset publish"
   },
   "engines": {
     "node": ">=26"
@@ -27,6 +30,7 @@
   "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@changesets/cli": "^3.2.0",
     "@playwright/test": "^1.66.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
@@ -36,6 +40,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2",
