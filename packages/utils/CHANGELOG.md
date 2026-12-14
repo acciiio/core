@@ -1,0 +1,7 @@
+# @acciiio/utils
+
+## 0.2.0
+
+### Minor Changes
+
+- 2344bd1: Add createOptionLookup and reuse its index for repeated Select and Autocomplete selections. Load only the date formatter needed for date values and reuse the calendar month formatter with English as its default. Keep PasswordInput masked when extra input props include a type.
