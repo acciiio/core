@@ -22,6 +22,9 @@ jobs:
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      packages: ${{ steps.changesets.outputs.published-packages }}
     permissions:
       contents: write
       pull-requests: write
@@ -38,6 +41,52 @@ jobs:
       - run: npm install --global "$(node -p "require('./package.json').packageManager")"
       - run: pnpm install --frozen-lockfile
       - uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        id: changesets
         with:
           version-script: pnpm exec changeset version
           publish-script: pnpm release
+          push-git-tags: true
+          create-github-releases: false
+
+  github-release:
+    needs: release
+    # Changesets reports successful publications even if another package failed.
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    environment:
+      name: github-release
+      deployment: false
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.release.outputs.packages) }}
+    steps:
+      # Keep the personal token off the runner that installs and builds packages.
+      - name: Publish ${{ matrix.package.name }}@${{ matrix.package.version }} as charmingjae
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PACKAGE: ${{ matrix.package.name }}
+          VERSION: ${{ matrix.package.version }}
+        run: |
+          set -euo pipefail
+          : "${GH_TOKEN:?Set RELEASE_TOKEN in the github-release environment}"
+          if [[ "$(gh api user --jq .login)" != charmingjae ]]; then
+            echo "::error::RELEASE_TOKEN must belong to charmingjae"
+            exit 1
+          fi
+
+          tag="$PACKAGE@$VERSION"
+          if gh release view "$tag" --json url --jq .url 2>/dev/null; then
+            exit 0
+          fi
+
+          # Read just this version's notes from the commit that shipped to npm.
+          gh api "repos/$GH_REPO/contents/packages/${PACKAGE#@acciiio/}/CHANGELOG.md?ref=$GITHUB_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' |
+            awk -v heading="## $VERSION" '/^## / { show = ($0 == heading); next } show' > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::Missing changelog for $tag"; exit 1; }
+          gh release create "$tag" --verify-tag --title "$tag" --notes-file notes.md
