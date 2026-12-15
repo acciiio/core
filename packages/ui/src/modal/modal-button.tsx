@@ -13,7 +13,7 @@ type ModalButtonProps<T> = Omit<ComponentProps<typeof Button>, "value" | "onClic
   /**
    * Work to run before closing. While it runs, this button shows a spinner and every button and
    * dismissal (Esc, outside click, ✕) is blocked. If it throws, the modal stays open; report the
-   * failure inside it (e.g. `toast.error`).
+   * failure inside it (e.g. `toast.add`).
    */
   onClick?: () => unknown;
 };

@@ -115,3 +115,26 @@ it("Accio! refreshes indexed selections when the option list changes", () => {
   rerender([]);
   expect(result.current.selectedOption).toBeNull();
 });
+
+it("Accio! preserves the selection during composition and on cancelled keyboard events", () => {
+  const changed = vi.fn();
+  const { result } = renderHook(() =>
+    useSingleSelection({
+      options: OPTIONS,
+      defaultValue: "a",
+      onChange: changed,
+      onKeyDown: (event) => {
+        if (event.key === "Delete") event.preventDefault();
+      },
+    }),
+  );
+  render(
+    <button type="button" onKeyDown={result.current.handleKeyDown}>
+      Choice
+    </button>,
+  );
+  const trigger = screen.getByRole("button");
+  fireEvent.keyDown(trigger, { key: "Delete" });
+  fireEvent.keyDown(trigger, { key: "Backspace", isComposing: true });
+  expect(changed).not.toHaveBeenCalled();
+});

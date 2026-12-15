@@ -7,7 +7,7 @@ interface LabSectionNavProps {
 }
 
 export const LabSectionNav = ({ sections }: LabSectionNavProps) => {
-  const [activeId, setActiveId] = useState(sections[0].id);
+  const [activeId, setActiveId] = useState<string>();
 
   useEffect(() => {
     const targets = sections.map(({ id }) => document.getElementById(id)).reverse();

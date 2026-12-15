@@ -1,8 +1,7 @@
 "use client";
 
 import { Button } from "@acciiio/ui/button";
-import { toast } from "@acciiio/ui/sonner";
-import { Spinner } from "@acciiio/ui/spinner";
+import { toast } from "@acciiio/ui/toast";
 import { SendIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -15,16 +14,15 @@ export const LabButtonAsync = () => {
     setIsSending(true);
     try {
       await sendDispatch();
-      toast.success("Dispatch request sent");
+      toast.add({ title: "Dispatch request sent", type: "success" });
     } finally {
       setIsSending(false);
     }
   };
 
   return (
-    <Button disabled={isSending} aria-busy={isSending} onClick={handleSend}>
-      {isSending ? <Spinner data-icon="inline-start" /> : <SendIcon data-icon="inline-start" />}
-      {isSending ? "Sending" : "Request dispatch"}
+    <Button loading={isSending} loadingText="Sending" onClick={handleSend}>
+      <SendIcon data-icon="inline-start" /> Request dispatch
     </Button>
   );
 };

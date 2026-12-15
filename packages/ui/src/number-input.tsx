@@ -65,6 +65,7 @@ export const NumberInput = ({
       step={step}
       format={{ ...format, useGrouping: formatted && format?.useGrouping !== false }}
       name={name}
+      form={props.form}
       disabled={disabled}
       readOnly={readOnly}
       required={required}

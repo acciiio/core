@@ -59,7 +59,9 @@ export const ParsedTextInput = ({
         autoComplete="off"
         {...props}
       />
-      {name && <input type="hidden" name={name} value={value} disabled={disabled} />}
+      {name && (
+        <input type="hidden" form={props.form} name={name} value={value} disabled={disabled} />
+      )}
     </>
   );
 };

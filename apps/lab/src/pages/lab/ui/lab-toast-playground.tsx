@@ -3,13 +3,12 @@ import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from "@acc
 import { Input } from "@acciiio/ui/input";
 import { NumberInput } from "@acciiio/ui/number-input";
 import { Select } from "@acciiio/ui/select";
-import { Toaster, type ToasterProps, type ToastOptions, toast } from "@acciiio/ui/sonner";
 import { Switch } from "@acciiio/ui/switch";
+import { createToastManager, Toaster, type ToasterProps } from "@acciiio/ui/toast";
 import { useState } from "react";
 
 import {
   TOAST_POSITION_OPTIONS,
-  TOAST_STYLE_CLASSNAMES,
   TOAST_STYLE_OPTIONS,
   TOAST_TYPE_OPTIONS,
   type ToastStylePreset,
@@ -18,11 +17,12 @@ import {
 import {
   buildToastCode,
   DEFAULT_TOAST_PLAYGROUND_SETTINGS,
+  previewOptions,
   type ToastPlaygroundSettings,
 } from "../lib/lab-toast-code";
 
 // The playground has its own Toaster, so its settings never change the app's toasts.
-const LAB_TOASTER_ID = "lab-playground";
+const preview = createToastManager();
 
 type BooleanSetting = {
   [K in keyof ToastPlaygroundSettings]: ToastPlaygroundSettings[K] extends boolean ? K : never;
@@ -46,28 +46,12 @@ export const LabToastPlayground = () => {
   ) => setSettings((current) => ({ ...current, [key]: value }));
 
   const handleShow = () => {
-    const options: ToastOptions = {
-      toasterId: LAB_TOASTER_ID,
-      description: settings.description || undefined,
-      duration: settings.isPersistent ? Number.POSITIVE_INFINITY : (settings.duration ?? undefined),
-      closeButton: settings.closeButton,
-      richColors: settings.richColors,
-      invert: settings.invert,
-      dismissible: settings.dismissible,
-      action: settings.hasAction
-        ? {
-            label: "Undo",
-            onClick: () => toast("Action undone", { toasterId: LAB_TOASTER_ID }),
-          }
+    preview.add({
+      ...previewOptions(settings),
+      actionProps: settings.hasAction
+        ? { children: "Undo", onClick: () => preview.add({ title: "Action undone" }) }
         : undefined,
-      cancel: settings.hasCancel ? { label: "Close", onClick: () => {} } : undefined,
-      classNames: TOAST_STYLE_CLASSNAMES[settings.stylePreset],
-    };
-    if (settings.type === "default") {
-      toast(settings.title, options);
-    } else {
-      toast[settings.type](settings.title, options);
-    }
+    });
   };
 
   return (
@@ -113,7 +97,7 @@ export const LabToastPlayground = () => {
                 min={0}
                 max={40}
                 suffix="px"
-                placeholder="14 (default)"
+                placeholder="12 (default)"
                 value={settings.gap}
                 onChange={(value) => update("gap", value)}
               />
@@ -168,8 +152,8 @@ export const LabToastPlayground = () => {
                 min={500}
                 step={500}
                 suffix="ms"
-                placeholder="4,000 (default)"
-                disabled={settings.isPersistent}
+                placeholder="5,000 (default)"
+                disabled={settings.isPersistent || settings.type === "loading"}
                 value={settings.duration}
                 onChange={(value) => update("duration", value)}
               />
@@ -198,7 +182,7 @@ export const LabToastPlayground = () => {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           <Button onClick={handleShow}>Preview</Button>
-          <Button variant="outline" onClick={() => toast.dismiss()}>
+          <Button variant="outline" onClick={() => preview.close()}>
             Dismiss all
           </Button>
           <Button variant="outline" onClick={() => setSettings(DEFAULT_TOAST_PLAYGROUND_SETTINGS)}>
@@ -210,14 +194,15 @@ export const LabToastPlayground = () => {
           {buildToastCode(settings)}
         </pre>
         <p className="text-xs text-muted-foreground">
-          Options passed to toast() override the Toaster defaults.
+          Loading notifications stay open until updated or dismissed. Persistent notifications
+          always have a close icon.
         </p>
       </div>
       <Toaster
-        id={LAB_TOASTER_ID}
+        toastManager={preview}
         position={settings.position as ToasterProps["position"]}
         expand={settings.expand}
-        visibleToasts={settings.visibleToasts ?? undefined}
+        limit={settings.visibleToasts ?? undefined}
         gap={settings.gap ?? undefined}
       />
     </div>

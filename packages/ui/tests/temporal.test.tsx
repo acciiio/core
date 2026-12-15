@@ -135,3 +135,37 @@ it("Accio! discards an unfinished calendar range and commits only a completed pa
   await user.click(next.getByText("19"));
   expect(onChange).toHaveBeenCalledExactlyOnceWith({ from: "2024-02-14", to: "2024-02-19" });
 });
+
+it("Accio! submits dates and times only with their external form and resets both endpoints", async () => {
+  render(
+    <>
+      <form id="owner" aria-label="Owner">
+        <button type="reset">Reset</button>
+      </form>
+      <form aria-label="Other">
+        <DateInput name="day" form="owner" defaultValue="2026-01-01" />
+        <DateRangeInput name="days" form="owner" />
+        <TimeInput name="time" form="owner" defaultValue="12:30" />
+        <TimeRangeInput name="hours" form="owner" />
+      </form>
+    </>,
+  );
+  const data = (name: string) => [
+    ...new FormData(screen.getByRole<HTMLFormElement>("form", { name })).values(),
+  ];
+  const inputs = screen.getAllByRole("textbox");
+  ["20260102", "20260201", "20260202", "1345", "0900", "1815"].forEach((value, index) => {
+    fireEvent.change(inputs[index], { target: { value } });
+  });
+  expect(data("Other")).toEqual([]);
+  expect(data("Owner")).toEqual([
+    "2026-01-02",
+    "2026-02-01",
+    "2026-02-02",
+    "13:45",
+    "09:00",
+    "18:15",
+  ]);
+  await userEvent.click(screen.getByText("Reset"));
+  expect(data("Owner")).toEqual(["2026-01-01", "", "", "12:30", "", ""]);
+});

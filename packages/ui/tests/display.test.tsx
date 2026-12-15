@@ -38,7 +38,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../src/sheet.js";
-import { Toaster, toast } from "../src/sonner.js";
+import { createToastManager, Toaster, toast } from "../src/toast.js";
 
 it("Accio! supports button groups, link rendering and disabled actions", async () => {
   const onClick = vi.fn();
@@ -154,11 +154,62 @@ it("Accio! opens a sheet and closes it with a custom footer", async () => {
 });
 it("Accio! updates one toast by id and dismisses it", async () => {
   render(<Toaster />);
-  const id = toast.loading("Saving");
+  const id = toast.add({ title: "Saving", type: "loading" });
   await screen.findByText("Saving");
-  toast.success("Saved", { id });
+  toast.update(id, { title: "Saved", type: "success" });
   await screen.findByText("Saved");
   expect(screen.queryByText("Saving")).toBeNull();
-  toast.dismiss(id);
+  toast.close(id);
   await waitFor(() => expect(screen.queryByText("Saved")).toBeNull());
+});
+
+it("Accio! scopes a persistent toast to its manager and handles actions and dismissal", async () => {
+  const preview = createToastManager();
+  const action = vi.fn();
+  render(
+    <>
+      <Toaster position="top-center" />
+      <Toaster toastManager={preview} position="bottom-left" expand />
+    </>,
+  );
+  const user = userEvent.setup();
+  toast.add({ title: "App notice", type: "info" });
+  preview.add({ id: "preview", title: "Draft", type: "warning", timeout: 0 });
+  const item = await screen.findByText("Draft");
+  expect(item.closest("[data-slot=toast-viewport]")?.getAttribute("data-position")).toBe(
+    "bottom-left",
+  );
+  preview.add({
+    id: "preview",
+    title: "Final",
+    type: "success",
+    actionProps: { children: "Undo", onClick: action },
+    data: { closeButton: false, cancelLabel: "Cancel", dismissible: false },
+  });
+  await user.click(await screen.findByRole("button", { name: "Undo" }));
+  expect(action).toHaveBeenCalledOnce();
+  expect(screen.queryByText("Draft")).toBeNull();
+  expect(screen.getAllByText("Final")).toHaveLength(1);
+  await user.click(screen.getByRole("button", { name: "Cancel" }));
+  await waitFor(() => expect(screen.queryByText("Final")).toBeNull());
+  await user.hover(screen.getByText("App notice"));
+  await user.click(await screen.findByRole("button", { name: "Close toast" }));
+  await waitFor(() => expect(screen.queryByText("App notice")).toBeNull());
+});
+
+it("Accio! shows a failed promise in the existing toast and preserves the rejection", async () => {
+  render(<Toaster />);
+  const request = Promise.withResolvers<void>();
+  const result = toast.promise(request.promise, {
+    loading: { title: "Saving draft" },
+    success: "Saved",
+    error: { title: "Save failed", description: "Offline" },
+  });
+  await screen.findByText("Saving draft");
+  request.reject(new Error("offline"));
+  await expect(result).rejects.toThrow("offline");
+  expect(await screen.findByText("Save failed")).toBeTruthy();
+  expect(screen.getByText("Offline")).toBeTruthy();
+  expect(screen.queryByText("Saving draft")).toBeNull();
+  toast.close();
 });

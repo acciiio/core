@@ -26,11 +26,12 @@ export interface ModalEntry {
   resolve: (value: unknown) => void;
 }
 
-// Module-level store, so `openModal()` can be called from anywhere, like `toast()`.
+// Module-level store, so `openModal()` can be called from anywhere, like `toast.add()`.
 let entries: ModalEntry[] = [];
 let nextId = 0;
 const listeners = new Set<() => void>();
 const guards = new Map<number, DismissGuard>();
+const checking = new Set<number>();
 
 const emit = () => {
   for (const listener of listeners) {
@@ -87,12 +88,18 @@ const settle = (id: number, value: unknown) => {
 export const closeModal = (id: number, value: unknown) => settle(id, value);
 
 export const dismissModal = async (id: number) => {
-  if (entries.find((item) => item.id === id)?.isPending) {
-    return;
-  }
+  const entry = entries.find((item) => item.id === id);
+  if (!entry?.isOpen || entry.isPending || checking.has(id)) return;
   const guard = guards.get(id);
-  if (guard && !(await guard())) {
-    return;
+  if (guard) {
+    checking.add(id);
+    try {
+      if (!(await guard())) return;
+      // Closing or starting a save replaces the entry while confirmation is open.
+      if (!entries.includes(entry) || guards.get(id) !== guard) return;
+    } finally {
+      checking.delete(id);
+    }
   }
   settle(id, undefined);
 };
@@ -103,6 +110,8 @@ export const setModalPending = (id: number, isPending: boolean) => {
 };
 
 export const removeModal = (id: number) => {
+  guards.delete(id);
+  checking.delete(id);
   entries = entries.filter((item) => item.id !== id);
   emit();
 };

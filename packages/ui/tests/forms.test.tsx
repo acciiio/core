@@ -228,3 +228,18 @@ it("Accio! replaces field help with an error", () => {
   expect(screen.getByRole("alert").textContent).toBe("Invalid");
   expect(screen.queryByText("Hint")).toBeNull();
 });
+
+it("Accio! sends a formatted number only to the specified form", () => {
+  render(
+    <>
+      <form aria-label="Owner" id="owner" />
+      <form aria-label="Other">
+        <NumberInput form="owner" name="amount" defaultValue={1234} />
+      </form>
+    </>,
+  );
+  const value = (name: string) =>
+    new FormData(screen.getByRole<HTMLFormElement>("form", { name })).get("amount");
+  expect(value("Other")).toBeNull();
+  expect(value("Owner")).toBe("1234");
+});

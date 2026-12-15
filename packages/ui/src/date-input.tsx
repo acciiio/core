@@ -1,15 +1,16 @@
 "use client";
 
-import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { parseDateText, toDate, toDateValue } from "@acciiio/utils/date";
 import { CalendarIcon } from "lucide-react";
 import { type ComponentProps, type ReactNode, useState } from "react";
 import type { DateRange } from "react-day-picker";
 
+import { Button } from "./button.js";
 import { Calendar } from "./calendar.js";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "./input-group.js";
 import { ParsedTextInput } from "./parsed-text-input.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
+import { useInputValue } from "./use-input-reset.js";
 
 const DATE_PLACEHOLDER = "YYYY-MM-DD";
 // The year dropdown otherwise stops at the current year, which rules out due dates next year.
@@ -40,7 +41,10 @@ const CalendarPopover = ({ open, onOpenChange, disabled, children }: CalendarPop
         >
           <CalendarIcon />
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-auto p-0">
+        <PopoverContent
+          align="end"
+          className="max-h-(--available-height) w-auto max-w-(--available-width) gap-0 overflow-auto p-0"
+        >
           {children}
         </PopoverContent>
       </Popover>
@@ -66,10 +70,15 @@ export const DateInput = ({
   readOnly,
   placeholder = DATE_PLACEHOLDER,
   className,
+  ref,
   ...props
 }: DateInputProps) => {
-  const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
   const [isOpen, setIsOpen] = useState(false);
+  const [currentValue, handleChange, input] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+    onReset: () => setIsOpen(false),
+  });
   const selectedDate = toDate(currentValue);
 
   const handleSelect = (date: Date) => {
@@ -80,6 +89,7 @@ export const DateInput = ({
   return (
     <InputGroup data-disabled={disabled || undefined} className={className}>
       <ParsedTextInput
+        ref={input}
         value={currentValue}
         parse={parseDateText}
         onValueChange={handleChange}
@@ -114,6 +124,7 @@ type DateRangeInputProps = Omit<
   ComponentProps<"input">,
   "value" | "defaultValue" | "onChange" | "type"
 > & {
+  presets?: { label: string; range: () => DateRangeValue }[];
   value?: DateRangeValue;
   defaultValue?: DateRangeValue;
   onChange?: (value: DateRangeValue) => void;
@@ -126,6 +137,7 @@ type DateRangeInputProps = Omit<
 export const DateRangeInput = ({
   value,
   defaultValue = EMPTY_DATE_RANGE,
+  presets,
   onChange,
   name,
   disabled,
@@ -133,21 +145,26 @@ export const DateRangeInput = ({
   placeholder = DATE_PLACEHOLDER,
   className,
   onBlur,
+  ref,
   ...props
 }: DateRangeInputProps) => {
-  const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
   const [isOpen, setIsOpen] = useState(false);
   // The first click in the calendar picks the start; the value changes only after the second.
   const [pendingRange, setPendingRange] = useState<DateRange>();
-  const fromDate = toDate(currentValue.from);
-  const selectedRange =
-    pendingRange ?? (fromDate && { from: fromDate, to: toDate(currentValue.to) });
-  const boxProps = { name, disabled, readOnly, placeholder, onBlur };
-
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
     setPendingRange(undefined);
   };
+
+  const [currentValue, handleChange, input] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+    onReset: () => handleOpenChange(false),
+  });
+  const fromDate = toDate(currentValue.from);
+  const selectedRange =
+    pendingRange ?? (fromDate && { from: fromDate, to: toDate(currentValue.to) });
+  const boxProps = { name, form: props.form, disabled, readOnly, placeholder, onBlur };
 
   const handleSelect = (range: DateRange | undefined) => {
     if (range?.from && range.to) {
@@ -161,6 +178,7 @@ export const DateRangeInput = ({
   return (
     <InputGroup data-disabled={disabled || undefined} className={className}>
       <ParsedTextInput
+        ref={input}
         value={currentValue.from}
         parse={parseDateText}
         onValueChange={(from) => handleChange({ ...currentValue, from })}
@@ -181,6 +199,24 @@ export const DateRangeInput = ({
         onOpenChange={handleOpenChange}
         disabled={disabled || readOnly}
       >
+        {presets && (
+          <div className="flex flex-wrap gap-1 border-b p-2">
+            {presets.map(({ label, range }) => (
+              <Button
+                key={label}
+                size="sm"
+                type="button"
+                variant="ghost"
+                onClick={() => {
+                  handleChange(range());
+                  handleOpenChange(false);
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        )}
         <Calendar
           {...CALENDAR_PROPS}
           mode="range"

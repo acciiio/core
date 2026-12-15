@@ -1,8 +1,4 @@
-import {
-  TOAST_STYLE_CLASSNAMES,
-  type ToastStylePreset,
-  type ToastType,
-} from "../config/lab-toast-options";
+import { type ToastStylePreset, type ToastType, toastClasses } from "../config/lab-toast-options";
 
 export interface ToastPlaygroundSettings {
   // Toaster (app-wide) props
@@ -10,7 +6,7 @@ export interface ToastPlaygroundSettings {
   expand: boolean;
   visibleToasts: number | null;
   gap: number | null;
-  // toast() call options
+  // toast.add() options
   type: ToastType;
   title: string;
   description: string;
@@ -35,7 +31,7 @@ export const DEFAULT_TOAST_PLAYGROUND_SETTINGS: ToastPlaygroundSettings = {
   description: "Order ORD-2026-0142",
   duration: null,
   isPersistent: false,
-  closeButton: false,
+  closeButton: true,
   richColors: false,
   invert: false,
   dismissible: true,
@@ -44,33 +40,31 @@ export const DEFAULT_TOAST_PLAYGROUND_SETTINGS: ToastPlaygroundSettings = {
   stylePreset: "default",
 };
 
-const formatProps = (entries: [string, string][]) =>
-  entries.map(([key, value]) => `  ${key}={${value}}`).join("\n");
+export const previewOptions = (settings: ToastPlaygroundSettings) => ({
+  type: settings.type,
+  title: settings.title,
+  description: settings.description || undefined,
+  timeout: settings.isPersistent ? 0 : (settings.duration ?? undefined),
+  data: {
+    className:
+      toastClasses(settings.type, settings.stylePreset, settings.richColors, settings.invert) ||
+      undefined,
+    closeButton: settings.closeButton || settings.isPersistent || settings.type === "loading",
+    dismissible: settings.dismissible,
+    cancelLabel: settings.hasCancel ? "Close" : undefined,
+  },
+});
 
-/** The code that reproduces the playground settings; only non-default options are listed. */
 export const buildToastCode = (settings: ToastPlaygroundSettings) => {
-  const toasterProps: [string, string][] = [[`position`, JSON.stringify(settings.position)]];
-  if (settings.expand) toasterProps.push(["expand", "true"]);
-  if (settings.visibleToasts !== null)
-    toasterProps.push(["visibleToasts", String(settings.visibleToasts)]);
-  if (settings.gap !== null) toasterProps.push(["gap", String(settings.gap)]);
-
-  const options: string[] = [];
-  if (settings.description) options.push(`description: ${JSON.stringify(settings.description)}`);
-  if (settings.isPersistent) options.push("duration: Infinity");
-  else if (settings.duration !== null) options.push(`duration: ${settings.duration}`);
-  if (settings.closeButton) options.push("closeButton: true");
-  if (settings.richColors) options.push("richColors: true");
-  if (settings.invert) options.push("invert: true");
-  if (!settings.dismissible) options.push("dismissible: false");
-  if (settings.hasAction) options.push(`action: { label: "Undo", onClick: () => {} }`);
-  if (settings.hasCancel) options.push(`cancel: { label: "Close", onClick: () => {} }`);
-  const classNames = TOAST_STYLE_CLASSNAMES[settings.stylePreset];
-  if (classNames) options.push(`classNames: ${JSON.stringify(classNames)}`);
-
-  const call = settings.type === "default" ? "toast" : `toast.${settings.type}`;
-  const args = [JSON.stringify(settings.title)];
-  if (options.length > 0) args.push(`{\n  ${options.join(",\n  ")},\n}`);
-
-  return `<Toaster\n${formatProps(toasterProps)}\n/>\n\n${call}(${args.join(", ")});`;
+  const props = [
+    `position="${settings.position}"`,
+    settings.expand && "expand",
+    settings.visibleToasts !== null && `limit={${settings.visibleToasts}}`,
+    settings.gap !== null && `gap={${settings.gap}}`,
+  ].filter(Boolean);
+  const options = JSON.stringify(previewOptions(settings), null, 2);
+  const action = settings.hasAction
+    ? ',\n  actionProps: { children: "Undo", onClick: () => toast.add({ title: "Action undone" }) }'
+    : "";
+  return `<Toaster ${props.join(" ")} />\n\ntoast.add(${options.slice(0, -2)}${action}\n});`;
 };

@@ -1,6 +1,5 @@
 "use client";
 
-import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { getMinuteOptions, HOUR_OPTIONS, isTimeValue, parseTimeText } from "@acciiio/utils/time";
 import { ClockIcon } from "lucide-react";
 import {
@@ -17,6 +16,7 @@ import { Button } from "./button.js";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from "./input-group.js";
 import { ParsedTextInput } from "./parsed-text-input.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
+import { useInputValue } from "./use-input-reset.js";
 
 const TIME_PLACEHOLDER = "HH:mm";
 const DEFAULT_TIME_STEP = 5;
@@ -179,13 +179,18 @@ export const TimeInput = ({
   readOnly,
   placeholder = TIME_PLACEHOLDER,
   className,
+  ref,
   ...props
 }: TimeInputProps) => {
-  const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
+  const [currentValue, handleChange, input] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+  });
 
   return (
     <InputGroup data-disabled={disabled || undefined} className={className}>
       <ParsedTextInput
+        ref={input}
         value={currentValue}
         parse={parseTimeText}
         onValueChange={handleChange}
@@ -242,10 +247,14 @@ export const TimeRangeInput = ({
   placeholder = TIME_PLACEHOLDER,
   className,
   onBlur,
+  ref,
   ...props
 }: TimeRangeInputProps) => {
-  const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
-  const boxProps = { name, disabled, readOnly, placeholder, onBlur };
+  const [currentValue, handleChange, input] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+  });
+  const boxProps = { name, form: props.form, disabled, readOnly, placeholder, onBlur };
 
   const handleFromChange = (from: string) => handleChange({ ...currentValue, from });
   const handleToChange = (to: string) => handleChange({ ...currentValue, to });
@@ -253,6 +262,7 @@ export const TimeRangeInput = ({
   return (
     <InputGroup data-disabled={disabled || undefined} className={className}>
       <ParsedTextInput
+        ref={input}
         value={currentValue.from}
         parse={parseTimeText}
         onValueChange={handleFromChange}

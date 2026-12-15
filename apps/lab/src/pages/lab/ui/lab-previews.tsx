@@ -1,12 +1,17 @@
+import { Badge } from "@acciiio/ui/badge";
+import { cn } from "cn";
 import {
   CalendarDaysIcon,
   CheckIcon,
   ChevronDownIcon,
   CircleCheckIcon,
   ClockIcon,
+  CopyIcon,
+  InboxIcon,
   MinusIcon,
   PlusIcon,
   SearchIcon,
+  UploadIcon,
   XIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -22,6 +27,94 @@ const ACTION =
 
 // Static previews keep each card a single link with a single focus target.
 export const LAB_PREVIEWS: Record<LabRoute, ReactNode> = {
+  "/lab/foundations": (
+    <span className="flex -space-x-1">
+      {[
+        "bg-primary",
+        "bg-success-foreground",
+        "bg-info-foreground",
+        "bg-warning-foreground",
+        "bg-destructive",
+      ].map((color) => (
+        <span key={color} className={cn("size-8 rounded-full ring-2 ring-background", color)} />
+      ))}
+    </span>
+  ),
+  "/lab/notices": (
+    <>
+      <Badge variant="success">Paid</Badge>
+      <Badge variant="warning">Due</Badge>
+      <Badge variant="info">Draft</Badge>
+    </>
+  ),
+  "/lab/utilities": (
+    <span className="inline-flex items-center gap-2 rounded-lg border bg-background px-3 py-2">
+      orders-24… <CopyIcon className="size-4" />
+    </span>
+  ),
+  "/lab/states": (
+    <span className="flex items-center gap-2 rounded-lg border border-dashed bg-card px-5 py-3">
+      <InboxIcon className="size-4" />
+      No messages
+    </span>
+  ),
+  "/lab/records": (
+    <div className="flex items-center gap-3 rounded-lg border bg-background px-4 py-2">
+      <span className="text-lg font-semibold">1,248</span>
+      <Badge variant="success">+12%</Badge>
+    </div>
+  ),
+  "/lab/menus": (
+    <span className={FIELD}>
+      Actions
+      <ChevronDownIcon className="ml-auto size-4" />
+    </span>
+  ),
+  "/lab/navigation": (
+    <span className="flex items-center gap-3 rounded-md bg-muted p-1 pr-3">
+      <span className="rounded bg-background px-3 py-1 shadow-xs">Overview</span>Activity
+    </span>
+  ),
+  "/lab/entry": (
+    <span className={FIELD}>
+      <SearchIcon className="size-4" />
+      Find orders
+    </span>
+  ),
+  "/lab/controls": (
+    <span className="flex h-1.5 w-40 items-center rounded-full bg-muted">
+      <span className="h-full w-3/5 rounded-l-full bg-primary" />
+      <span className="size-4 rounded-full border-2 border-primary bg-background" />
+    </span>
+  ),
+  "/lab/editing": (
+    <span className={FIELD}>
+      <strong>B</strong>
+      <em>I</em>
+      <span className="border-l pl-2 text-muted-foreground">Start writing…</span>
+    </span>
+  ),
+  "/lab/files": (
+    <span className="flex gap-2 rounded-lg border border-dashed bg-card px-4 py-3">
+      <UploadIcon className="size-4" />
+      Drop files
+    </span>
+  ),
+  "/lab/layout": (
+    <span className="flex h-14 w-36 overflow-hidden rounded-lg border bg-card">
+      <span className="w-1/3 border-r-4 bg-muted" />
+    </span>
+  ),
+  "/lab/hierarchy": (
+    <span className="grid gap-1">
+      <span className="flex gap-2">
+        <ChevronDownIcon className="size-4" />
+        Workspace
+      </span>
+      <span className="ml-2 border-l pl-4">Projects</span>
+    </span>
+  ),
+
   "/lab/input": (
     <span className={FIELD}>
       <span className="border-r border-foreground pr-0.5">Gildong Hong</span>

@@ -10,9 +10,9 @@ import {
   useModalDiscardGuard,
 } from "@acciiio/ui/modal";
 import { NumberInput } from "@acciiio/ui/number-input";
-import { toast } from "@acciiio/ui/sonner";
 import { Spinner } from "@acciiio/ui/spinner";
 import { Textarea } from "@acciiio/ui/textarea";
+import { toast } from "@acciiio/ui/toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -51,7 +51,11 @@ export const LabModalOrderForm = ({ order }: LabModalOrderFormProps) => {
   const handleSave = async (values: LabModalOrderValues) => {
     await wait(800); // Stands in for the save API call.
     if (shouldFail) {
-      toast.error("Save failed", { description: "Your input has been preserved." });
+      toast.add({
+        title: "Save failed",
+        type: "error",
+        description: "Your input has been preserved.",
+      });
       return;
     }
     modal.close({ type: "saved", values });

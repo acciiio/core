@@ -8,7 +8,7 @@ test("Accio! all Lab links render a page without browser exceptions", async ({ p
   const urls = await page
     .locator('a[href^="/lab/"]')
     .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href")))]);
-  expect(urls.length).toBeGreaterThanOrEqual(13);
+  expect(urls.length).toBeGreaterThanOrEqual(26);
   for (const url of urls) {
     if (!url) throw Error("Lab link has no target");
     const response = await page.goto(url);
