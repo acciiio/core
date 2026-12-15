@@ -106,6 +106,9 @@ export const Autocomplete = <T extends AutocompleteOption, G extends object = ob
   return <AutocompleteSingle<T, G> {...rest} />;
 };
 
+const useRemoteLookup = <T extends AutocompleteOption>(options?: T[]) =>
+  useMemo(() => options && createOptionLookup<T, object>(options), [options]);
+
 const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
   options,
   renderOption,
@@ -138,8 +141,9 @@ const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
     disabled,
     onKeyDown,
   });
+  const lookupRemote = useRemoteLookup(remote?.selectedOptions);
   const selectedOption =
-    local ?? remote?.selectedOptions?.find((item) => item.value === currentValue) ?? null;
+    currentValue === "" ? null : (local ?? lookupRemote?.(currentValue) ?? null);
   const { listProps, virtualizerRef } = useComboboxItems<T, G>(options, remote);
 
   return (
@@ -148,6 +152,7 @@ const AutocompleteSingle = <T extends AutocompleteOption, G extends object>({
       value={selectedOption}
       onValueChange={(option) => handleChange(option?.value ?? "")}
       name={name}
+      form={props.form}
       disabled={disabled}
     >
       <div
@@ -211,10 +216,7 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
   const [currentValue, handleChange] = useControllableValue(value, defaultValue, onChange);
   const { listProps, virtualizerRef } = useComboboxItems<T, G>(options, remote);
   const lookup = useMemo(() => createOptionLookup<T, G>(options), [options]);
-  const lookupRemote = useMemo(
-    () => remote?.selectedOptions && createOptionLookup<T, G>(remote.selectedOptions),
-    [remote?.selectedOptions],
-  );
+  const lookupRemote = useRemoteLookup(remote?.selectedOptions);
   const selectedOptions = useMemo(
     () =>
       currentValue
@@ -243,7 +245,7 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event);
-    if (!isClearable) {
+    if (event.defaultPrevented || event.nativeEvent.isComposing || !isClearable) {
       return;
     }
     if (event.key === "Backspace") {
@@ -262,6 +264,7 @@ const AutocompleteMultiple = <T extends AutocompleteOption, G extends object>({
       value={selectedOptions}
       onValueChange={(nextOptions) => handleChange(nextOptions.map((option) => option.value))}
       name={name}
+      form={props.form}
       disabled={disabled}
     >
       {/* The trigger fills the box behind the chips: chips have remove buttons, and a button

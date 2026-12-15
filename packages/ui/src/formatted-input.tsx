@@ -1,8 +1,7 @@
 "use client";
 
-import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
-
 import { Input } from "./input.js";
+import { useInputValue } from "./use-input-reset.js";
 
 type FormattedInputProps = Omit<
   React.ComponentProps<"input">,
@@ -26,13 +25,18 @@ export const FormattedInput = ({
   maxDigits,
   name,
   disabled,
+  ref,
   ...props
 }: FormattedInputProps) => {
-  const [raw, setRaw] = useControllableValue(value, defaultValue, onChange);
+  const [raw, setRaw, inputRef] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+  });
   const digits = digitsOnly(raw).slice(0, maxDigits);
   return (
     <>
       <Input
+        ref={inputRef}
         inputMode="numeric"
         disabled={disabled}
         value={format(digits)}

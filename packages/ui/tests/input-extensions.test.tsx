@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { createRef } from "react";
 import { expect, it, vi } from "vitest";
 
 import {
@@ -26,7 +27,7 @@ import { Slider } from "../src/slider.js";
 import { TagInput } from "../src/tag-input.js";
 import { CountedTextarea } from "../src/textarea.js";
 
-it("matches field heights, counts typing and disables the pending action", async () => {
+it("Accio! matches field heights, counts typing and disables the pending action", async () => {
   const onClick = vi.fn();
   render(
     <>
@@ -47,7 +48,7 @@ it("matches field heights, counts typing and disables the pending action", async
   expect(onClick).not.toHaveBeenCalled();
 });
 
-it("ignores composition Enter and restores focus after clearing", async () => {
+it("Accio! ignores composition Enter and restores focus after clearing", async () => {
   const onSearch = vi.fn();
   render(<SearchInput onSearch={onSearch} />);
   const input = screen.getByRole("searchbox");
@@ -62,7 +63,7 @@ it("ignores composition Enter and restores focus after clearing", async () => {
   expect(screen.getByDisplayValue("")).toBe(input);
 });
 
-it("formats only the visible field and submits bounded digits", async () => {
+it("Accio! formats only the visible field and submits bounded digits", async () => {
   const { container } = render(
     <form>
       <FormattedInput
@@ -77,7 +78,7 @@ it("formats only the visible field and submits bounded digits", async () => {
   expect(new FormData(container.getElementsByTagName("form")[0]).get("tax")).toBe("12345");
 });
 
-it("trims, deduplicates and removes tags without submitting the pending input", async () => {
+it("Accio! trims, deduplicates and removes tags without submitting the pending input", async () => {
   const { container } = render(
     <form>
       <TagInput name="tag" />
@@ -94,7 +95,7 @@ it("trims, deduplicates and removes tags without submitting the pending input", 
   expect(screen.queryByText("one")).toBeNull();
 });
 
-it("accepts a pasted code and reports completion", async () => {
+it("Accio! accepts a pasted code and reports completion", async () => {
   const complete = vi.fn();
   render(
     <>
@@ -108,7 +109,7 @@ it("accepts a pasted code and reports completion", async () => {
   await waitFor(() => expect(complete.mock.calls[0]?.[0]).toBe("1234"));
 });
 
-it("moves one handle of a range independently", async () => {
+it("Accio! moves one handle of a range independently", async () => {
   const onChange = vi.fn();
   render(
     <>
@@ -123,7 +124,7 @@ it("moves one handle of a range independently", async () => {
   expect(onChange.mock.calls[0][0]).toEqual([11, 90]);
 });
 
-it("normalizes hex codes and rolls invalid edits back on blur", async () => {
+it("Accio! normalizes hex codes and rolls invalid edits back on blur", async () => {
   const change = vi.fn();
   render(<ColorPicker label="Ink" onChange={change} />);
   const hex = screen.getByRole("textbox");
@@ -143,7 +144,80 @@ const transferFiles = (files: File[]) => {
   return transfer;
 };
 
-it("validates dropped files, syncs form data and releases preview URLs", async () => {
+it("Accio! rejects unknown file types even with empty accept entries and describes the error", () => {
+  const change = vi.fn();
+  render(<FileUpload accept=".pdf, " onChange={change} />);
+  const input = screen.getByLabelText("Choose or drop files");
+  const drop = (name: string) =>
+    fireEvent(
+      screen.getByText("Choose or drop files"),
+      new DragEvent("drop", { bubbles: true, dataTransfer: transferFiles([new File([], name)]) }),
+    );
+  drop("other.bin");
+  expect(change).not.toHaveBeenCalled();
+  const alert = screen.getByRole("alert");
+  expect(alert.textContent).toContain("unsupported type");
+  expect(input.getAttribute("aria-invalid")).toBe("true");
+  expect(input.getAttribute("aria-describedby")).toBe(alert.id);
+  drop("valid.PDF");
+  expect(change).toHaveBeenCalledOnce();
+  expect(input.hasAttribute("aria-describedby")).toBe(false);
+});
+
+it("Accio! preserves the forwarded ref and only resets with the current form owner", async () => {
+  const input = createRef<HTMLInputElement>();
+  const fields = (form: string) => (
+    <>
+      <form id="first">
+        <button type="reset">Reset first</button>
+      </form>
+      <form id="second">
+        <button type="reset">Reset second</button>
+      </form>
+      <SearchInput ref={input} form={form} defaultValue="base" />
+      <FormattedInput form={form} value="42" format={(s) => s} readOnly />
+    </>
+  );
+  const view = render(fields("first"));
+  const user = userEvent.setup();
+  expect(input.current).toBe(screen.getByRole("searchbox"));
+  await user.type(screen.getByRole("searchbox"), "!");
+  view.rerender(fields("second"));
+  await user.click(screen.getByText("Reset first"));
+  expect(input.current?.value).toBe("base!");
+  await user.click(screen.getByText("Reset second"));
+  expect(input.current?.value).toBe("base");
+  expect(screen.getByDisplayValue("42")).toBeTruthy();
+});
+
+it("Accio! honors cancelled resets and restores submitted values and pending input", async () => {
+  const { container } = render(
+    <form>
+      <SearchInput defaultValue="first" name="q" />
+      <FormattedInput aria-label="Code" name="code" defaultValue="12" format={(s) => s} />
+      <TagInput aria-label="Labels" defaultValue={["A"]} name="labels" />
+      <ColorPicker label="Ink" name="color" defaultValue="#112233" />
+      <button type="reset">Reset</button>
+    </form>,
+  );
+  const user = userEvent.setup();
+  const form = container.getElementsByTagName("form")[0];
+  await user.type(screen.getByRole("searchbox"), "!");
+  await user.type(screen.getByLabelText("Code"), "3");
+  await user.type(screen.getByLabelText("Labels"), "B,pending");
+  fireEvent.change(screen.getByLabelText("Ink hex"), { target: { value: "#abcdef" } });
+  const data = () => [...new FormData(form).values()];
+  const reset = screen.getByText("Reset");
+  form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+  await user.click(reset);
+  expect(data()).toEqual(["first!", "123", "A", "B", "#abcdef"]);
+  await user.click(reset);
+  await waitFor(() => expect(data()).toEqual(["first", "12", "A", "#112233"]));
+  expect(screen.getByLabelText<HTMLInputElement>("Labels").value).toBe("");
+  expect(screen.getByLabelText<HTMLInputElement>("Ink hex").value).toBe("#112233");
+});
+
+it("Accio! validates dropped files, syncs form data and releases preview URLs", async () => {
   const { container } = render(
     <form>
       <FileUpload
@@ -189,7 +263,7 @@ it("validates dropped files, syncs form data and releases preview URLs", async (
   expect(new FormData(form).getAll("files")).toHaveLength(1);
 });
 
-it("replaces a single selection and blocks drops when disabled", async () => {
+it("Accio! replaces a single selection and blocks drops when disabled", async () => {
   const onChange = vi.fn();
   const view = render(<FileUpload onChange={onChange} />);
   const file = new File(["text"], "notes.txt");
@@ -202,7 +276,7 @@ it("replaces a single selection and blocks drops when disabled", async () => {
   expect(onChange).toHaveBeenCalledOnce();
 });
 
-it("applies date presets at click time and closes the calendar", async () => {
+it("Accio! applies date presets at click time and closes the calendar", async () => {
   const change = vi.fn();
   const range = { from: "2026-01-01", to: "2026-01-07" };
   render(<DateRangeInput onChange={change} presets={[{ label: "Week", range: () => range }]} />);
@@ -213,7 +287,7 @@ it("applies date presets at click time and closes the calendar", async () => {
   expect(screen.getByDisplayValue(range.to)).toBeTruthy();
 });
 
-it("shows server hits without local filtering and keeps selected labels across pages", async () => {
+it("Accio! shows server hits without local filtering and keeps selected labels across pages", async () => {
   const onSearch = vi.fn();
   const remote = { onSearch, selectedOptions: [{ value: "k", label: "Seoul" }] };
   const props = { defaultValue: "k", "aria-label": "City" };
@@ -232,11 +306,13 @@ it("shows server hits without local filtering and keeps selected labels across p
     <Autocomplete {...props} remote={{ ...remote, error: "Offline" }} options={options} />,
   );
   expect(screen.getByRole("alert").textContent).toContain("Offline");
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull());
   view.rerender(<Autocomplete multiple defaultValue={["k"]} remote={remote} options={options} />);
   expect(screen.getByLabelText("Remove Seoul")).toBeTruthy();
 });
 
-it("deletes adjacent digits at a format separator in either direction", () => {
+it("Accio! deletes adjacent digits at a format separator in either direction", () => {
   const change = vi.fn();
   render(
     <FormattedInput
@@ -259,7 +335,7 @@ it("deletes adjacent digits at a format separator in either direction", () => {
   expect(input.value).toBe("124");
 });
 
-it("restores the counter, file list and native submission on form reset", async () => {
+it("Accio! restores the counter, file list and native submission on form reset", async () => {
   const original = new File(["initial"], "initial.txt");
   const { container } = render(
     <form>
@@ -306,4 +382,16 @@ it("Accio! keeps preview and remove actions independent in an attachment group",
   expect(
     screen.getByText("Brief").closest("[data-slot=attachment]")?.getAttribute("data-state"),
   ).toBe("processing");
+});
+
+it("Accio! respects a zero file limit in single mode without replacing the original", () => {
+  const original = new File(["original"], "original.txt");
+  const onChange = vi.fn();
+  render(<FileUpload maxFiles={0} defaultValue={[original]} onChange={onChange} />);
+  const input = screen.getByLabelText<HTMLInputElement>("Choose or drop files");
+  input.files = transferFiles([new File(["new"], "new.txt")]).files;
+  fireEvent.change(input);
+  expect(onChange).not.toHaveBeenCalled();
+  expect(screen.getByRole("alert").textContent).toContain("too many files");
+  expect(input.files?.item(0)?.name).toBe(original.name);
 });

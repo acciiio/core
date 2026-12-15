@@ -8,7 +8,7 @@ const openLab = async (page: Page, path: string) => {
   ).toBeVisible();
 };
 
-test("shows click, disabled and pending cursors on buttons", async ({ page }) => {
+test("Accio! shows click, disabled and pending cursors on buttons", async ({ page }) => {
   await openLab(page, "/lab/button");
   await expect(page.locator("#variants button").first()).toHaveCSS("cursor", "pointer");
   const states = page.locator("#states");
@@ -21,7 +21,9 @@ test("shows click, disabled and pending cursors on buttons", async ({ page }) =>
   await expect(saving).toHaveCSS("cursor", "progress");
 });
 
-test("shows the running badge source and changes status colors in dark mode", async ({ page }) => {
+test("Accio! shows the running badge source and changes status colors in dark mode", async ({
+  page,
+}) => {
   await openLab(page, "/lab/notices");
   const paid = page.getByText("Paid", { exact: true });
   const color = () => paid.evaluate((node) => getComputedStyle(node).backgroundColor);
@@ -34,7 +36,7 @@ test("shows the running badge source and changes status colors in dark mode", as
   await page.locator("#alert").getByLabel("Dismiss").click();
   await expect(page.getByText("Storage almost full", { exact: true })).toHaveCount(0);
 });
-test("only truncated text opens a tooltip and copying keeps the full value", async ({
+test("Accio! only truncated text opens a tooltip and copying keeps the full value", async ({
   page,
   context,
 }) => {
@@ -51,7 +53,7 @@ test("only truncated text opens a tooltip and copying keeps the full value", asy
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(email);
 });
-test("opens a submenu by pointer and runs a command by keyboard", async ({ page }) => {
+test("Accio! opens a submenu by pointer and runs a command by keyboard", async ({ page }) => {
   await openLab(page, "/lab/menus");
   await page.getByRole("button", { name: "Actions", exact: true }).click();
   const submenu = page.getByRole("menuitem", { name: "Export" });
@@ -77,7 +79,9 @@ test("opens a submenu by pointer and runs a command by keyboard", async ({ page 
   await search.press("Enter");
   await expect(page.getByText("Command: open", { exact: true })).toBeVisible();
 });
-test("shows a grab cursor on the slider thumb and grabbing during a drag", async ({ page }) => {
+test("Accio! shows a grab cursor on the slider thumb and grabbing during a drag", async ({
+  page,
+}) => {
   await openLab(page, "/lab/controls");
   const thumb = page.locator('#slider [data-index="0"]').first();
   await expect(thumb).toHaveCSS("cursor", "grab");
@@ -88,7 +92,7 @@ test("shows a grab cursor on the slider thumb and grabbing during a drag", async
   await expect(thumb).toHaveCSS("cursor", "grab");
 });
 
-test("switches tree selection and restores focus on close", async ({ page }) => {
+test("Accio! switches tree selection and restores focus on close", async ({ page }) => {
   await openLab(page, "/lab/hierarchy");
   const trigger = page.getByRole("button", { name: "Destination: Archive" });
   await trigger.click();
@@ -99,7 +103,7 @@ test("switches tree selection and restores focus on close", async ({ page }) => 
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Destination: Shared" })).toBeFocused();
 });
-test("formats rich text and handles asynchronous matches and errors", async ({ page }) => {
+test("Accio! formats rich text and handles asynchronous matches and errors", async ({ page }) => {
   await openLab(page, "/lab/editing");
   const editor = page.getByRole("textbox", { name: "Project notes" });
   await editor.fill("Order received");
@@ -114,7 +118,7 @@ test("formats rich text and handles asynchronous matches and errors", async ({ p
   await page.getByRole("option", { name: "Busan" }).click();
   await expect(page.getByLabel("Airport", { exact: true })).toContainText("Busan");
 });
-test("checks files, previews and removes a local selection", async ({ page }) => {
+test("Accio! checks files, previews and removes a local selection", async ({ page }) => {
   await openLab(page, "/lab/files");
   const picker = page.locator('input[type="file"]');
   await picker.setInputFiles({
@@ -136,7 +140,7 @@ test("checks files, previews and removes a local selection", async ({ page }) =>
   await page.keyboard.press("ArrowRight");
   await expect(page.getByAltText("Dusk")).toBeVisible();
 });
-test("resizes panels and uses a bounded scrolling modal on phones", async ({ page }) => {
+test("Accio! resizes panels and uses a bounded scrolling modal on phones", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await openLab(page, "/lab/layout");
   const handle = page.locator('[data-slot="resizable-handle"]');
@@ -152,7 +156,7 @@ test("resizes panels and uses a bounded scrolling modal on phones", async ({ pag
   await dialog.getByText("Done").click();
   await expect(dialog).toHaveCount(0);
 });
-test("keeps new example pages within phone width", async ({ page }) => {
+test("Accio! keeps new example pages within phone width", async ({ page }) => {
   test.setTimeout(120000);
   await page.setViewportSize({ width: 360, height: 800 });
   const overflow: string[] = [];
@@ -188,7 +192,9 @@ test("keeps new example pages within phone width", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("opens a real pagination link and preserves the button-based picker", async ({ page }) => {
+test("Accio! opens a real pagination link and preserves the button-based picker", async ({
+  page,
+}) => {
   await openLab(page, "/lab/navigation");
   const picker = page.getByRole("navigation", { name: "Pagination", exact: true });
   await picker.getByRole("button", { name: "Next page" }).click();
@@ -203,7 +209,9 @@ test("opens a real pagination link and preserves the button-based picker", async
   await expect(page).toHaveURL(/#steps$/);
 });
 
-test("keeps toast previews isolated and updates asynchronous errors in place", async ({ page }) => {
+test("Accio! keeps toast previews isolated and updates asynchronous errors in place", async ({
+  page,
+}) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await openLab(page, "/lab/toast");

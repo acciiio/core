@@ -151,3 +151,36 @@ it("Accio! keeps a dirty form on cancel and dismisses it only after confirmation
   await user.click(within(await screen.findByRole("alertdialog")).getByText("Close"));
   expect(await result).toBeUndefined();
 });
+
+it("Accio! asks once for simultaneous dismissals and ignores a reply after saving starts", async () => {
+  const result = openModal<string>(() => null);
+  const [{ id }] = getModals();
+  const answer = Promise.withResolvers<boolean>();
+  const guard = vi.fn(() => answer.promise);
+  setModalGuard(id, guard);
+  const first = dismissModal(id);
+  const second = dismissModal(id);
+  setModalPending(id, true);
+  answer.resolve(true);
+  await Promise.all([first, second]);
+  expect(guard).toHaveBeenCalledTimes(1);
+  expect(getModals()[0].isOpen).toBe(true);
+  closeModal(id, "saved");
+  expect(await result).toBe("saved");
+});
+
+it("Accio! discards an outdated dismissal and asks the new guard before closing", async () => {
+  const result = openModal(() => null);
+  const [{ id }] = getModals();
+  const answer = Promise.withResolvers<boolean>();
+  setModalGuard(id, () => answer.promise);
+  const pending = dismissModal(id);
+  const current = vi.fn(() => true);
+  setModalGuard(id, current);
+  answer.resolve(true);
+  await pending;
+  expect(getModals()[0].isOpen).toBe(true);
+  await dismissModal(id);
+  expect(current).toHaveBeenCalledOnce();
+  expect(await result).toBeUndefined();
+});

@@ -258,6 +258,7 @@ export const Select = <T extends SelectOption, G extends object = object>({
       value={currentValue === "" ? null : currentValue}
       onValueChange={(nextValue) => handleChange(nextValue ?? "")}
       name={name}
+      form={props.form}
       disabled={disabled}
     >
       <div

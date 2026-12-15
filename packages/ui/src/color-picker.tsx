@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { useState } from "react";
 
 import { Input } from "./input.js";
+import { useInputValue } from "./use-input-reset.js";
 
 interface ColorPickerProps {
   label: string;
@@ -22,11 +22,14 @@ export const ColorPicker = ({
   disabled,
   onChange,
 }: ColorPickerProps) => {
-  const [color, setColor] = useControllableValue(value, defaultValue, onChange);
   const [draft, setDraft] = useState<string>();
+  const [color, setColor, input] = useInputValue(value, defaultValue, onChange, {
+    onReset: () => setDraft(undefined),
+  });
   return (
     <div data-slot="color-picker" className="flex items-center gap-2">
       <Input
+        ref={input}
         type="color"
         aria-label={label}
         className="size-9 shrink-0 cursor-pointer bg-background p-1"

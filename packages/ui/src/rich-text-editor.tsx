@@ -2,6 +2,7 @@
 
 import { Toolbar } from "@base-ui/react/toolbar";
 import { Editor, type JSONContent } from "@tiptap/core";
+import { EditorState } from "@tiptap/pm/state";
 import { StarterKit } from "@tiptap/starter-kit";
 import { cn } from "cn";
 import {
@@ -16,6 +17,7 @@ import {
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 
 import { Button } from "./button.js";
+import { useFormReset } from "./use-input-reset.js";
 
 export type RichTextValue = JSONContent;
 
@@ -64,6 +66,9 @@ const actions = [
   { label: "Redo", icon: RedoIcon, run: (editor: Editor) => editor.chain().focus().redo().run() },
 ];
 
+const activeMarks = (editor: Editor) =>
+  actions.flatMap(({ mark }) => (mark && editor.isActive(mark) ? [mark] : []));
+
 /** Stores a structured document. Does not render arbitrary application HTML. */
 export const RichTextEditor = ({
   label,
@@ -76,6 +81,7 @@ export const RichTextEditor = ({
 }: RichTextEditorProps) => {
   const container = useRef<HTMLDivElement>(null);
   const instance = useRef<Editor | null>(null);
+  const lastEdit = useRef<{ json: RichTextValue; doc: EditorState["doc"] } | null>(null);
   const [draft, setDraft] = useState(value ?? defaultValue);
   const [active, setActive] = useState<string[]>([]);
   const formValue = useMemo(
@@ -86,9 +92,33 @@ export const RichTextEditor = ({
     if (!name && !onChange) return;
     const doc = editor.getJSON();
     if (name && !value) setDraft(doc);
-    onChange?.(doc);
+    if (onChange) {
+      lastEdit.current = { json: doc, doc: editor.state.doc };
+      onChange(doc);
+    }
   });
   const initial = useRef(value ?? defaultValue);
+  const replaceDocument = useEffectEvent(
+    (editor: Editor, content?: RichTextValue, reset = false) => {
+      // A controlled parent often returns the exact JSON we just emitted.
+      const edit = lastEdit.current;
+      if (!reset && edit && content === edit.json && edit.doc === editor.state.doc) return;
+      lastEdit.current = null;
+      // Start a fresh history so Undo never restores an earlier record or a discarded draft.
+      const doc = content ? editor.schema.nodeFromJSON(content) : undefined;
+      if (!reset && doc && editor.state.doc.eq(doc)) return;
+      editor.view.updateState(
+        EditorState.create({ schema: editor.schema, doc, plugins: editor.state.plugins }),
+      );
+      setActive(activeMarks(editor));
+    },
+  );
+  useFormReset(container, () => {
+    const editor = instance.current;
+    if (value !== undefined || !editor) return;
+    replaceDocument(editor, defaultValue, true);
+    if (name) setDraft(editor.getJSON());
+  });
   useEffect(() => {
     if (!container.current) return;
     const editor = new Editor({
@@ -115,7 +145,7 @@ export const RichTextEditor = ({
       },
       onUpdate: ({ editor }) => handleUpdate(editor),
       onTransaction: ({ editor }) => {
-        const next = actions.flatMap(({ mark }) => (mark && editor.isActive(mark) ? [mark] : []));
+        const next = activeMarks(editor);
         setActive((prev) =>
           prev.length === next.length && prev.every((mark, i) => mark === next[i]) ? prev : next,
         );
@@ -137,8 +167,7 @@ export const RichTextEditor = ({
   }, [label, readOnly]);
   useEffect(() => {
     const editor = instance.current;
-    if (value && editor && !editor.state.doc.eq(editor.schema.nodeFromJSON(value)))
-      editor.commands.setContent(value, { emitUpdate: false });
+    if (value && editor) replaceDocument(editor, value);
   }, [value]);
   return (
     <div

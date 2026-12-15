@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { SearchIcon, XIcon } from "lucide-react";
 
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group.js";
+import { useInputValue } from "./use-input-reset.js";
 
 type SearchInputProps = Omit<
   React.ComponentProps<"input">,
@@ -24,15 +24,20 @@ export const SearchInput = ({
   clearLabel = "Clear search",
   className,
   onKeyDown,
+  ref,
   ...props
 }: SearchInputProps) => {
-  const [text, setText] = useControllableValue(value, defaultValue, onChange);
+  const [text, setText, input] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+  });
   return (
     <InputGroup className={className} data-disabled={props.disabled}>
       <InputGroupAddon>
         <SearchIcon />
       </InputGroupAddon>
       <InputGroupInput
+        ref={input}
         type="search"
         className="[&::-webkit-search-cancel-button]:hidden"
         value={text}
@@ -51,9 +56,9 @@ export const SearchInput = ({
           <InputGroupButton
             aria-label={clearLabel}
             size="icon-xs"
-            onClick={(e) => {
+            onClick={() => {
               setText("");
-              e.currentTarget.closest('[data-slot="input-group"]')?.querySelector("input")?.focus();
+              input.current?.focus();
             }}
           >
             <XIcon />

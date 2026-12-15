@@ -1,6 +1,5 @@
 "use client";
 
-import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { cn } from "cn";
 import { XIcon } from "lucide-react";
 import { useState } from "react";
@@ -8,6 +7,7 @@ import { useState } from "react";
 import { Badge } from "./badge.js";
 import { Button } from "./button.js";
 import { InputGroup, InputGroupInput } from "./input-group.js";
+import { useInputValue } from "./use-input-reset.js";
 
 type TagInputProps = Omit<
   React.ComponentProps<"input">,
@@ -23,10 +23,15 @@ export const TagInput = ({
   onKeyDown,
   disabled,
   readOnly,
+  ref,
   ...props
 }: TagInputProps) => {
-  const [tags, setTags] = useControllableValue(value, defaultValue, onChange);
   const [text, setText] = useState("");
+  const [tags, setTags, input] = useInputValue(value, defaultValue, onChange, {
+    ref,
+    form: props.form,
+    onReset: () => setText(""),
+  });
   const remove = (tag: string) => setTags(tags.filter((t) => t !== tag));
   return (
     <InputGroup
@@ -55,6 +60,7 @@ export const TagInput = ({
         </Badge>
       ))}
       <InputGroupInput
+        ref={input}
         className="h-auto w-auto min-w-20 px-1.5 py-0 text-sm"
         disabled={disabled}
         readOnly={readOnly}

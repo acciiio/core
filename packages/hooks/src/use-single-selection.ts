@@ -31,6 +31,7 @@ export const useSingleSelection = <T extends { value: string }, G>({
   const isClearable = currentValue !== "" && !disabled;
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event);
+    if (event.defaultPrevented || event.nativeEvent.isComposing) return;
     if (isClearable && (event.key === "Backspace" || event.key === "Delete")) {
       event.preventDefault();
       handleChange("");

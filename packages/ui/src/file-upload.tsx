@@ -3,7 +3,7 @@
 import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { cn } from "cn";
 import { FileIcon, UploadIcon, XIcon } from "lucide-react";
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from "react";
 
 import {
   Attachment,
@@ -16,6 +16,7 @@ import {
 } from "./attachment.js";
 import { FieldError } from "./field.js";
 import { Label } from "./label.js";
+import { useFormReset } from "./use-input-reset.js";
 
 interface FileUploadProps {
   label?: string;
@@ -43,16 +44,12 @@ const FileThumbnail = ({ file }: { file: File }) => {
   );
 };
 
-const matches = (file: File, accept: string) =>
-  accept
-    .toLowerCase()
-    .split(",")
-    .some((token) => {
-      const type = token.trim();
-      if (type.startsWith(".")) return file.name.toLowerCase().endsWith(type);
-      if (type.endsWith("/*")) return file.type.startsWith(type.slice(0, -1));
-      return file.type === type;
-    });
+const matches = (file: File, types: string[]) =>
+  types.some((type) => {
+    if (type.startsWith(".")) return file.name.toLowerCase().endsWith(type);
+    if (type.endsWith("/*")) return file.type.startsWith(type.slice(0, -1));
+    return file.type === type;
+  });
 
 const keyOf = (file: File) => [file.name, file.size, file.lastModified].join(":");
 
@@ -72,6 +69,7 @@ export const FileUpload = ({
 }: FileUploadProps) => {
   const [files, setFiles] = useControllableValue(value, defaultValue, onChange);
   const [errors, setErrors] = useState<string[]>([]);
+  const errorId = useId();
   const input = useRef<HTMLInputElement>(null);
   const syncFiles = (selection = files) => {
     const transfer = new DataTransfer();
@@ -80,23 +78,29 @@ export const FileUpload = ({
   };
 
   const add = (incoming: FileList) => {
+    const limit = multiple ? maxFiles : Math.min(1, maxFiles);
     const next = multiple ? [...files] : [];
     const seen = new Set(next.map(keyOf));
     const rejected: string[] = [];
-    for (const file of Array.from(incoming)) {
+    const types = accept
+      ?.toLowerCase()
+      .split(",")
+      .map((type) => type.trim())
+      .filter(Boolean);
+    for (const file of incoming) {
       const key = keyOf(file);
       if (seen.has(key)) continue;
-      if (accept && !matches(file, accept)) rejected.push(`${file.name}: unsupported type`);
+      if (types?.length && !matches(file, types)) rejected.push(`${file.name}: unsupported type`);
       else if (file.size > maxBytes) rejected.push(`${file.name}: file too large`);
-      else if (next.length >= (multiple ? maxFiles : 1))
-        rejected.push(`${file.name}: too many files`);
+      else if (next.length >= limit) rejected.push(`${file.name}: too many files`);
       else {
         seen.add(key);
         next.push(file);
       }
     }
     setErrors(rejected);
-    syncFiles();
+    // A native picker changes the input before validation. A drop leaves it intact.
+    if (incoming === input.current?.files) syncFiles();
     if (next.length > (multiple ? files.length : 0)) setFiles(next);
   };
   // Preserve a selection made while the server HTML was still hydrating.
@@ -104,21 +108,13 @@ export const FileUpload = ({
     const incoming = input.current?.files;
     if (!files.length && incoming?.length) add(incoming);
   });
-  const reset = useEffectEvent(() => {
+  useFormReset(input, () => {
     setErrors([]);
     if (value === undefined) setFiles(defaultValue);
     syncFiles(value ?? defaultValue);
   });
   useLayoutEffect(() => {
     hydrate();
-    const form = input.current?.form;
-    if (!form) return;
-    const handleReset = (event: Event) =>
-      queueMicrotask(() => {
-        if (!event.defaultPrevented) reset();
-      });
-    form.addEventListener("reset", handleReset);
-    return () => form.removeEventListener("reset", handleReset);
   }, []);
   useLayoutEffect(syncFiles, [files]);
   return (
@@ -136,6 +132,8 @@ export const FileUpload = ({
         <input
           ref={input}
           type="file"
+          aria-invalid={errors.length > 0 || undefined}
+          aria-describedby={errors.length > 0 ? errorId : undefined}
           className="sr-only"
           name={name}
           accept={accept}
@@ -146,7 +144,9 @@ export const FileUpload = ({
           }}
         />
       </Label>
-      <FieldError className="break-words">{errors.join(", ")}</FieldError>
+      <FieldError id={errorId} className="break-words">
+        {errors.join(", ")}
+      </FieldError>
       {files.map((file) => (
         <Attachment key={keyOf(file)} className="w-full">
           <AttachmentMedia variant={file.type.startsWith("image/") ? "image" : "icon"}>

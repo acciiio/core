@@ -11,7 +11,7 @@ import { RichTextEditor } from "../src/rich-text-editor.js";
 import { ScrollArea } from "../src/scroll-area.js";
 import { Statistic } from "../src/statistic.js";
 import { Timeline } from "../src/timeline.js";
-import { Tree } from "../src/tree.js";
+import { Tree, type TreeNode } from "../src/tree.js";
 import { TreeSelect } from "../src/tree-select.js";
 
 const nodes = [
@@ -19,7 +19,87 @@ const nodes = [
   { label: "Other", value: "other" },
 ];
 
-it("navigates visible nodes, moves to the parent and toggles disclosure separately from selection", async () => {
+it("Accio! moves focus in a large tree without rescanning the whole list", async () => {
+  let reads = 0;
+  const files = Array.from({ length: 5000 }, (_, i) => ({
+    get value() {
+      reads++;
+      return String(i);
+    },
+    label: `File ${i}`,
+  }));
+  render(<Tree label="Files" nodes={files} />);
+  const tree = screen.getByRole("tree");
+  tree.style.height = "256px";
+  tree.style.overflow = "auto";
+  const user = userEvent.setup();
+  await user.tab();
+  reads = 0;
+  await user.keyboard("{End}{ArrowUp}");
+  expect(document.activeElement?.textContent).toBe("File 4998");
+  expect(reads).toBeLessThan(files.length);
+});
+
+it("Accio! does not undo an external document replacement into the previous record", async () => {
+  const doc = (text: string) => ({
+    type: "doc",
+    content: [{ type: "paragraph", content: [{ type: "text", text }] }],
+  });
+  const view = render(<RichTextEditor label="Notes" value={doc("First record")} />);
+  view.rerender(<RichTextEditor label="Notes" value={doc("Next record")} />);
+  const user = userEvent.setup();
+  await user.click(screen.getByLabelText("Undo"));
+  expect(screen.getByRole("textbox").textContent).toBe("Next record");
+});
+
+it("Accio! keeps local undo when the parent echoes an edit", async () => {
+  const changed = vi.fn();
+  const view = render(<RichTextEditor label="Notes" onChange={changed} />);
+  const user = userEvent.setup();
+  const input = screen.getByRole("textbox");
+  // Vitest renders without the Lab's generated Tailwind styles.
+  input.style.whiteSpace = "pre-wrap";
+  await user.click(input);
+  await user.keyboard("x");
+  expect(input.textContent).toBe("x");
+  const edit = changed.mock.lastCall?.[0];
+  const content = edit.content;
+  const read = vi.fn(() => content);
+  Object.defineProperty(edit, "content", { get: read });
+  view.rerender(<RichTextEditor label="Notes" value={edit} onChange={changed} />);
+  expect(read).not.toHaveBeenCalled();
+  await user.click(screen.getByLabelText("Undo"));
+  expect(input.textContent).toBe("");
+});
+
+it("Accio! resets the tree selection and editor without reviving discarded edits", async () => {
+  const { container } = render(
+    <form>
+      <TreeSelect nodes={nodes} label="Folder" name="folder" defaultValue="home" />
+      <RichTextEditor label="Notes" name="body" />
+      <button type="reset">Reset</button>
+    </form>,
+  );
+  const form = container.getElementsByTagName("form")[0];
+  const original = [...new FormData(form).values()];
+  const user = userEvent.setup();
+  await user.click(screen.getByLabelText("Folder: Home"));
+  await user.click(await screen.findByText("Other"));
+  const editor = screen.getByRole("textbox");
+  editor.style.whiteSpace = "pre-wrap";
+  await user.click(editor);
+  await user.keyboard("draft");
+  expect(new FormData(form).get("folder")).toBe("other");
+  expect(new FormData(form).get("body")).toContain("draft");
+  await user.click(screen.getByText("Reset"));
+  expect([...new FormData(form).values()]).toEqual(original);
+  await user.click(screen.getByLabelText("Undo"));
+  expect([...new FormData(form).values()]).toEqual(original);
+  expect(screen.getByRole("textbox").textContent).toBe("");
+  expect(screen.getByLabelText("Folder: Home")).toBeTruthy();
+});
+
+it("Accio! navigates visible nodes, moves to the parent and toggles disclosure separately from selection", async () => {
   const select = vi.fn();
   render(<Tree nodes={nodes} label="Files" onChange={select} />);
   const user = userEvent.setup();
@@ -41,7 +121,7 @@ it("navigates visible nodes, moves to the parent and toggles disclosure separate
   expect(screen.queryByText("Readme")).toBeNull();
 });
 
-it("keeps focus when expansion switches to a virtual list and back", async () => {
+it("Accio! keeps focus when expansion switches to a virtual list and back", async () => {
   const children = Array.from({ length: 1000 }, (_, i) => ({
     value: String(i),
     label: `File ${i}`,
@@ -70,7 +150,7 @@ it("keeps focus when expansion switches to a virtual list and back", async () =>
   expect(remaining[0].getAttribute("aria-expanded")).toBe("false");
 });
 
-it("opens ancestors of a selected leaf and submits a new selection", async () => {
+it("Accio! opens ancestors of a selected leaf and submits a new selection", async () => {
   const user = userEvent.setup();
   const { container } = render(
     <form>
@@ -84,12 +164,12 @@ it("opens ancestors of a selected leaf and submits a new selection", async () =>
   expect(new FormData(container.getElementsByTagName("form")[0]).get("folder")).toBe("other");
 });
 
-it("starts with an unselected tree and placeholder", () => {
+it("Accio! starts with an unselected tree and placeholder", () => {
   render(<TreeSelect label="Folder" nodes={nodes} />);
   expect(screen.getByLabelText("Folder: Choose an item")).toBeTruthy();
 });
 
-it("saves structured text, supports all format actions, updates external values and hides controls in read-only mode", async () => {
+it("Accio! saves structured text, supports all format actions, updates external values and hides controls in read-only mode", async () => {
   const doc = (text: string) => ({
     type: "doc",
     content: [{ type: "paragraph", content: [{ type: "text", text }] }],
@@ -136,7 +216,7 @@ it("saves structured text, supports all format actions, updates external values 
   expect(screen.queryByLabelText("Bold")).toBeNull();
 });
 
-it("supports full screen and mobile-only dialogs", async () => {
+it("Accio! supports full screen and mobile-only dialogs", async () => {
   const view = render(
     <Dialog open>
       <ModalLayout fullScreen title="Full">
@@ -155,7 +235,7 @@ it("supports full screen and mobile-only dialogs", async () => {
   expect(screen.getByRole("dialog").className).toContain("max-sm:h-dvh");
 });
 
-it("shows key values, time and signed trends inside panels", async () => {
+it("Accio! shows key values, time and signed trends inside panels", async () => {
   render(
     <Resizable>
       <ResizablePanel>
@@ -186,7 +266,7 @@ it("shows key values, time and signed trends inside panels", async () => {
   expect(screen.getByRole("separator")).toBeTruthy();
 });
 
-it("wraps a gallery with buttons and arrow keys and resets zoom on navigation", async () => {
+it("Accio! wraps a gallery with buttons and arrow keys and resets zoom on navigation", async () => {
   const user = userEvent.setup();
   const images = ["One", "Two"].map((alt) => ({ src: "data:,", alt }));
   const view = render(
@@ -211,4 +291,70 @@ it("wraps a gallery with buttons and arrow keys and resets zoom on navigation", 
     </ImagePreview>,
   );
   expect(screen.queryByText("Preview")).toBeNull();
+});
+
+it("Accio! reuses tree paths until the data changes", () => {
+  let reads = 0;
+  const children = Array.from({ length: 5000 }, (_, i) => ({
+    get value() {
+      reads++;
+      return String(i);
+    },
+    label: `File ${i}`,
+  }));
+  const files = [{ value: "root", label: "Root", children }];
+  const view = render(<TreeSelect label="File" nodes={files} value="4999" />);
+  expect(screen.getByText("File 4999")).toBeTruthy();
+  reads = 0;
+  for (const value of ["4998", "3890", "missing", "4999"]) {
+    view.rerender(<TreeSelect label="File" nodes={files} value={value} />);
+    expect(screen.getByText(value === "missing" ? "Choose an item" : `File ${value}`)).toBeTruthy();
+  }
+  expect(reads).toBeLessThan(50);
+  view.rerender(
+    <TreeSelect label="File" nodes={[{ value: "4999", label: "Updated" }]} value="4999" />,
+  );
+  expect(screen.getByText("Updated")).toBeTruthy();
+});
+
+it("Accio! resolves deeply nested selections without recursive stack overflow", () => {
+  let branch: TreeNode = { label: "Last", value: "leaf" };
+  for (let i = 0; i < 12000; i++) {
+    branch = { label: "Folder", value: String(i), children: [branch] };
+  }
+  const view = render(<TreeSelect label="Folder" nodes={[branch]} value="leaf" />);
+  expect(screen.getByLabelText("Folder: Last")).toBeTruthy();
+  view.rerender(
+    <Tree
+      label="Folders"
+      nodes={[branch]}
+      value="leaf"
+      expanded={Array.from({ length: 12000 }, (_, i) => String(i))}
+    />,
+  );
+  expect(screen.getByText("Last").closest('[role="treeitem"]')?.getAttribute("aria-level")).toBe(
+    "12001",
+  );
+});
+
+it("Accio! skips reprocessing an unchanged tree when a sibling input updates", () => {
+  let reads = 0;
+  const files = Array.from({ length: 150 }, (_, i) => ({
+    get value() {
+      reads++;
+      return String(i);
+    },
+    label: `Item ${i}`,
+  }));
+  const form = (text: string) => (
+    <form>
+      <input readOnly value={text} />
+      <Tree label="Files" nodes={files} />
+    </form>
+  );
+  const view = render(form("first"));
+  reads = 0;
+  view.rerender(form("next"));
+  expect(screen.getByDisplayValue("next")).toBeTruthy();
+  expect(reads).toBe(0);
 });

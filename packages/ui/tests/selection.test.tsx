@@ -148,3 +148,77 @@ it.each([199, 200])(
     expect(onChange).toHaveBeenCalledExactlyOnceWith(String(count - 1));
   },
 );
+
+it("Accio! submits selects and remote choices to the requested form", () => {
+  render(
+    <>
+      <form aria-label="Owner" id="owner" />
+      <form aria-label="Other">
+        <Select form="owner" name="one" options={OPTIONS} defaultValue="s" />
+        <Autocomplete form="owner" name="two" options={OPTIONS} defaultValue="b" />
+        <Autocomplete
+          form="owner"
+          name="many"
+          multiple
+          options={[]}
+          remote={{ onSearch: vi.fn(), selectedOptions: OPTIONS }}
+          defaultValue={["s", "b"]}
+        />
+      </form>
+    </>,
+  );
+  const data = (name: string) => [
+    ...new FormData(screen.getByRole<HTMLFormElement>("form", { name })).values(),
+  ];
+  expect(data("Other")).toEqual([]);
+  expect(data("Owner")).toEqual(["s", "b", "s", "b"]);
+});
+
+it("Accio! keeps single and multiple choices when the caller cancels keyboard clearing", () => {
+  const prevent = (event: React.KeyboardEvent) => event.preventDefault();
+  const changed = vi.fn();
+  render(
+    <>
+      <Select onKeyDown={prevent} options={OPTIONS} defaultValue="s" onChange={changed} />
+      <Autocomplete
+        onKeyDown={prevent}
+        multiple
+        options={OPTIONS}
+        defaultValue={["b"]}
+        onChange={changed}
+      />
+    </>,
+  );
+  const fields = screen.getAllByRole("combobox");
+  expect(fields).toHaveLength(2);
+  for (const field of fields) fireEvent.keyDown(field, { key: "Delete" });
+  expect(changed).not.toHaveBeenCalled();
+});
+
+it("Accio! keeps the original selection labels without repeatedly scanning remote pages", () => {
+  let reads = 0;
+  const selectedOptions = Array.from({ length: 2500 }, (_, i) => ({
+    get value() {
+      reads++;
+      return String(i);
+    },
+    label: `City ${i}`,
+  }));
+  const remote = { selectedOptions, onSearch: vi.fn() };
+  const options: typeof selectedOptions = [];
+  const field = (value: string) => <Autocomplete options={options} value={value} remote={remote} />;
+  const view = render(field("2499"));
+  view.rerender(field("2498"));
+  reads = 0;
+  view.rerender(field("2350"));
+  expect(screen.getByText("City 2350")).toBeTruthy();
+  expect(reads).toBeLessThan(50);
+  view.rerender(
+    <Autocomplete
+      options={options}
+      value=""
+      remote={{ ...remote, selectedOptions: [{ value: "", label: "Reserved" }] }}
+    />,
+  );
+  expect(screen.getByText("Select an option")).toBeTruthy();
+});

@@ -2,11 +2,12 @@
 
 import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { ChevronDownIcon } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { Button } from "./button.js";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover.js";
 import { Tree, type TreeNode, type TreeProps } from "./tree.js";
+import { useFormReset } from "./use-input-reset.js";
 
 interface TreeSelectProps extends TreeProps {
   name?: string;
@@ -14,13 +15,36 @@ interface TreeSelectProps extends TreeProps {
   placeholder?: string;
 }
 
-const pathTo = (nodes: TreeNode[], value: string): TreeNode[] => {
-  for (const node of nodes) {
-    if (node.value === value) return [node];
-    const path = node.children && pathTo(node.children, value);
-    if (path?.length) return [node, ...path];
-  }
-  return [];
+interface Entry {
+  node: TreeNode;
+  parent?: Entry;
+}
+
+// Index only as far as the requested node. Later selections resume the same traversal.
+const createTreeLookup = (nodes: TreeNode[]) => {
+  const index = new Map<string, Entry>();
+  const stack: { nodes: TreeNode[]; next: number; parent?: Entry }[] = [{ nodes, next: 0 }];
+  return (value: string) => {
+    let entry = index.get(value);
+    while (!entry && stack.length) {
+      const frame = stack[stack.length - 1];
+      const node = frame.nodes[frame.next++];
+      if (!node) {
+        stack.pop();
+        continue;
+      }
+      const current = { node, parent: frame.parent };
+      index.set(node.value, current);
+      if (node.children?.length) stack.push({ nodes: node.children, next: 0, parent: current });
+      if (node.value === value) entry = current;
+    }
+    const path: TreeNode[] = [];
+    while (entry) {
+      path.push(entry.node);
+      entry = entry.parent;
+    }
+    return path.reverse();
+  };
 };
 
 export const TreeSelect = ({
@@ -35,13 +59,17 @@ export const TreeSelect = ({
 }: TreeSelectProps) => {
   const [selected, select] = useControllableValue(value, defaultValue, onChange);
   const [open, setOpen] = useState(false);
-  const path = useMemo(
-    () => (selected ? pathTo(props.nodes, selected) : []),
-    [props.nodes, selected],
-  );
+  const container = useRef<HTMLDivElement>(null);
+  useFormReset(container, () => {
+    setOpen(false);
+    if (value === undefined && selected !== defaultValue) select(defaultValue);
+  });
+  const lookup = useMemo(() => createTreeLookup(props.nodes), [props.nodes]);
+  const path = useMemo(() => (selected ? lookup(selected) : []), [lookup, selected]);
+  const ancestors = useMemo(() => path.slice(0, -1).map((item) => item.value), [path]);
   const text = path.at(-1)?.label ?? placeholder;
   return (
-    <div className={className} data-slot="tree-select">
+    <div ref={container} className={className} data-slot="tree-select">
       {name && <input type="hidden" disabled={disabled} name={name} value={selected} />}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
@@ -54,7 +82,7 @@ export const TreeSelect = ({
         </PopoverTrigger>
         <PopoverContent align="start" className="max-h-72 w-(--anchor-width) overflow-auto p-1">
           <Tree
-            defaultExpanded={path.slice(0, -1).map((item) => item.value)}
+            defaultExpanded={ancestors}
             {...props}
             value={selected}
             onChange={(next) => {

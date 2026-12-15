@@ -4,7 +4,7 @@ import { useControllableValue } from "@acciiio/hooks/use-controllable-value";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { cn } from "cn";
 import { ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { rangeWithActive, VIRTUAL_LIST_THRESHOLD } from "./virtual-list.js";
 
@@ -36,22 +36,38 @@ interface Row {
 
 const visibleRows = (nodes: TreeNode[], open: Set<string>) => {
   const rows: Row[] = [];
-  const visit = (siblings: TreeNode[], level: number, parent?: number) => {
-    siblings.forEach((node, index) => {
-      const rowIndex = rows.length;
-      rows.push({ node, level, parent, position: index + 1, count: siblings.length });
-      if (node.children && open.has(node.value)) visit(node.children, level + 1, rowIndex);
+  const indices = new Map<string, number>();
+  const stack: { siblings: TreeNode[]; next: number; parent?: number }[] = [
+    { siblings: nodes, next: 0 },
+  ];
+  while (stack.length) {
+    const frame = stack[stack.length - 1];
+    const node = frame.siblings[frame.next++];
+    if (!node) {
+      stack.pop();
+      continue;
+    }
+    const index = rows.length;
+    indices.set(node.value, index);
+    rows.push({
+      node,
+      level: stack.length,
+      parent: frame.parent,
+      position: frame.next,
+      count: frame.siblings.length,
     });
-  };
-  visit(nodes, 1);
-  return rows;
+    if (node.children?.length && open.has(node.value)) {
+      stack.push({ siblings: node.children, next: 0, parent: index });
+    }
+  }
+  return { rows, indices };
 };
 
 const FILE_ICON = <FileIcon className="ml-7 size-4 shrink-0" />;
 const FOLDER_ICON = <FolderIcon className="size-4 shrink-0" />;
 
 /** Single selection with independent branch expansion. Use unique, nonempty values. */
-export const Tree = ({
+const TreeView = ({
   label,
   nodes,
   className,
@@ -66,11 +82,8 @@ export const Tree = ({
   const [branches, setBranches] = useControllableValue(expanded, defaultExpanded, onExpandedChange);
   const [focus, setFocus] = useState(selected);
   const open = useMemo(() => new Set(branches), [branches]);
-  const rows = useMemo(() => visibleRows(nodes, open), [nodes, open]);
-  const active = useMemo(() => {
-    const index = rows.findIndex((row) => row.node.value === focus);
-    return Math.max(0, index);
-  }, [rows, focus]);
+  const { rows, indices } = useMemo(() => visibleRows(nodes, open), [nodes, open]);
+  const active = indices.get(focus) ?? 0;
   const viewport = useRef<HTMLDivElement>(null);
   const activeRow = useRef<HTMLDivElement>(null);
   const moveFocus = useRef(false);
@@ -195,3 +208,5 @@ export const Tree = ({
     </div>
   );
 };
+
+export const Tree = memo(TreeView);

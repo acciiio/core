@@ -23,7 +23,7 @@ import { Result } from "../src/result.js";
 import { TooltipProvider } from "../src/tooltip.js";
 import { TruncatedText } from "../src/truncated-text.js";
 
-it("keeps actions independent of dismissing notices", async () => {
+it("Accio! keeps actions independent of dismissing notices", async () => {
   const dismiss = vi.fn(),
     action = vi.fn();
   render(
@@ -60,7 +60,7 @@ it("keeps actions independent of dismissing notices", async () => {
   expect(screen.getByText("Maintenance").closest("[data-slot=banner]")).toBeTruthy();
 });
 
-it("announces measured and indeterminate progress", () => {
+it("Accio! announces measured and indeterminate progress", () => {
   const view = render(<Progress label="Sync" value={25} />);
   expect(screen.getByRole("progressbar", { name: "Sync" }).getAttribute("aria-valuenow")).toBe(
     "25",
@@ -69,7 +69,7 @@ it("announces measured and indeterminate progress", () => {
   expect(screen.getByRole("progressbar").hasAttribute("aria-valuenow")).toBe(false);
 });
 
-it("uses initials or a custom fallback and renders grouped avatars", () => {
+it("Accio! uses initials or a custom fallback and renders grouped avatars", () => {
   render(
     <AvatarGroup>
       <Avatar name="Hana Kim" />
@@ -80,7 +80,7 @@ it("uses initials or a custom fallback and renders grouped avatars", () => {
   expect(screen.getByText("?")).toBeTruthy();
 });
 
-it("presents an empty state, retry and a result", async () => {
+it("Accio! presents an empty state, retry and a result", async () => {
   const retry = vi.fn();
   render(
     <>
@@ -97,7 +97,7 @@ it("presents an empty state, retry and a result", async () => {
   expect(screen.getByText("Continue")).toBeTruthy();
 });
 
-it("skips inert controls and retains child state while busy", async () => {
+it("Accio! skips inert controls and retains child state while busy", async () => {
   const view = render(
     <LoadingOverlay loading>
       <input defaultValue="Draft" />
@@ -114,7 +114,7 @@ it("skips inert controls and retains child state while busy", async () => {
   expect(screen.queryByRole("status")).toBeNull();
 });
 
-it("copies the original string, resets feedback and reports denied access", async () => {
+it("Accio! copies the original string, resets feedback and reports denied access", async () => {
   const result = vi.fn();
   const write = vi
     .spyOn(navigator.clipboard, "writeText")
@@ -136,7 +136,7 @@ it("copies the original string, resets feedback and reports denied access", asyn
   await screen.findByLabelText("Copy");
 });
 
-it("only shows the tooltip when content actually overflows and tracks resizes", async () => {
+it("Accio! only shows the tooltip when content actually overflows and tracks resizes", async () => {
   const view = render(
     <TooltipProvider>
       <TruncatedText>Invoice</TruncatedText>

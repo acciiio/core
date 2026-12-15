@@ -27,7 +27,7 @@ import { SegmentedControl } from "../src/segmented-control.js";
 import { Steps } from "../src/steps.js";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../src/tabs.js";
 
-it("supports checkbox, radio and nested menu actions", async () => {
+it("Accio! supports checkbox, radio and nested menu actions", async () => {
   const choose = vi.fn();
   render(
     <DropdownMenu>
@@ -63,7 +63,7 @@ it("supports checkbox, radio and nested menu actions", async () => {
   expect(choose).toHaveBeenCalledOnce();
 });
 
-it("opens contextual actions on right click", async () => {
+it("Accio! opens contextual actions on right click", async () => {
   render(
     <ContextMenu>
       <ContextMenuTrigger>Target</ContextMenuTrigger>
@@ -76,7 +76,7 @@ it("opens contextual actions on right click", async () => {
   expect(await screen.findByRole("menuitem")).toBeTruthy();
 });
 
-it("switches tab panels and view options", async () => {
+it("Accio! switches tab panels and view options", async () => {
   const onChange = vi.fn();
   render(
     <>
@@ -109,7 +109,7 @@ it("switches tab panels and view options", async () => {
   expect(onChange.mock.calls[0][0]).toBe("list");
 });
 
-it("keeps both accordion panels open in multiple mode", async () => {
+it("Accio! keeps both accordion panels open in multiple mode", async () => {
   render(
     <Accordion multiple>
       {["First", "Second"].map((text) => (
@@ -125,7 +125,7 @@ it("keeps both accordion panels open in multiple mode", async () => {
   expect(screen.getAllByRole("button", { expanded: true })).toHaveLength(2);
 });
 
-it("identifies the current step and pages over large collections without rendering every page", async () => {
+it("Accio! identifies the current step and pages over large collections without rendering every page", async () => {
   const size = vi.fn(),
     change = vi.fn();
   render(
@@ -163,7 +163,7 @@ it("identifies the current step and pages over large collections without renderi
   expect(change).toHaveBeenLastCalledWith(1);
 });
 
-it("filters commands and runs the keyboard selection", async () => {
+it("Accio! filters commands and runs the keyboard selection", async () => {
   const run = vi.fn();
   render(
     <Command
@@ -181,7 +181,7 @@ it("filters commands and runs the keyboard selection", async () => {
   expect(run).toHaveBeenCalledWith("open");
 });
 
-it("filters virtual commands and selects a previously unmounted item", async () => {
+it("Accio! filters virtual commands and selects a previously unmounted item", async () => {
   const items = Array.from({ length: 500 }, (_, i) => ({ value: String(i), label: `Task ${i}` }));
   const run = vi.fn();
   render(<Command items={items} onSelect={run} />);
