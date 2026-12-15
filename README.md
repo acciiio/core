@@ -270,6 +270,14 @@ The Actions bot manages version pull requests and tags. A separate job publishes
 
 Workflows pin every action to a commit SHA, and the repository refuses unpinned actions. Dependabot proposes pin updates weekly, a week after each release. Review the action's release notes before merging one.
 
+### Pull request descriptions
+
+Open a pull request with the default **Summary** and **Test** headings or an empty body. When checks start and finish, GitHub Actions fills in the commit subjects, changed paths, version changes and a link to the run. The Test table shows the status of each check, Vitest and Playwright totals, and line, branch, function and statement coverage. Failed suites list up to three test names each. The run link opens the logs. Missing reports leave the counts unavailable. A compatibility reminder flags changes worth reviewing, including major upgrades and minor upgrades before 1.0.
+
+Write your own bullets outside the `<!-- acciiio:... -->` blocks. The workflow replaces only those blocks on later pushes and retries. It skips forks, bot authors, custom descriptions without both headings, and runs for older commits. The workflow uses the default branch and the built-in GitHub token. No extra secrets are required.
+
+Run `node --test .github/scripts/pr-body.test.mjs` to check the formatting and update rules locally.
+
 ### Every change
 
 1. Work on a branch. If the change touches `packages/ui`, `packages/hooks` or `packages/utils`, run `pnpm changeset` in a terminal, pick the packages and the bump type, write one line for the changelog, and commit the generated `.changeset/*.md` file with the code. Changes to the Lab, tests, docs or CI need no changeset.
