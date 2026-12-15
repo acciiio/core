@@ -1,5 +1,11 @@
 # @acciiio/hooks
 
+## 0.1.3
+
+### Patch Changes
+
+- 9ab73f5: Keep the current selection when a keyboard event is cancelled or text composition is active.
+
 ## 0.1.2
 
 ### Patch Changes
